@@ -1,5 +1,6 @@
 ---
-import { pageArt } from "../../lib/cover-specs.ts";
+import { pageArt, pageCover } from "../../lib/cover-specs.ts";
+import Tile from "../../components/Tile.astro";
 import Base from "../../layouts/Base.astro";
 import { TRACKER_IDS, TRACKER_TITLES, isTrackerVisible } from "../../lib/trackers.ts";
 const description = "Les trackers de Mécanthrope : des tableaux tenus à jour depuis notre base de faits, chaque ligne avec sa source.";
@@ -16,15 +17,20 @@ const planned = ["Prix publics par modèle", "Déploiements chez des clients", "
   {visible.length === 0 ? (
     <p class="muted">Aucun tracker publié pour l'instant.</p>
   ) : (
-    <ul class="list">
+    <ul class="grid grid-3" style="margin-top:32px">
       {visible.map((id) => (
-        <li>
-          <h2><a href={`/trackers/${id}/`}>{TRACKER_TITLES[id].title}</a></h2>
-          <p>{TRACKER_TITLES[id].text}</p>
-        </li>
+        <Tile href={`/trackers/${id}/`} title={TRACKER_TITLES[id].title} cover={pageCover("Tracker", TRACKER_TITLES[id].title, id === "financement" ? "bourse" : "usine")} text={TRACKER_TITLES[id].text} level="h2" />
       ))}
+      <li class="planned">
+        <h2>En préparation</h2>
+        <ul>{planned.map((p) => <li>{p}</li>)}</ul>
+      </li>
     </ul>
   )}
-  <h2>En préparation</h2>
-  <ul class="prose">{planned.map((p) => <li>{p}</li>)}</ul>
+  {visible.length === 0 && (
+    <>
+      <h2>En préparation</h2>
+      <ul class="prose">{planned.map((p) => <li>{p}</li>)}</ul>
+    </>
+  )}
 </Base>

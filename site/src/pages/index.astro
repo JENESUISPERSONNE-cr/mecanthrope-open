@@ -33,7 +33,20 @@ const wire = [
 ]
   .sort((a, b) => b.date.getTime() - a.date.getTime() || Number(b.timed) - Number(a.timed))
   .slice(0, 6);
-const moreArticles = articles.slice(1, 4);
+// Sous la une : trois publications. Les articles d'abord ; s'il en manque, les guides les plus récents complètent.
+const leadHref = lead?.href;
+const wireHrefs = new Set(wire.map((w) => w.href));
+const rows = [
+  ...articles.map((a) => ({ href: articleHref(a), title: a.data.title, text: a.data.description, kicker: TYPE_LABELS[a.data.type], date: a.data.published_at, cover: articleCover(a), article: true })),
+  ...[...guides]
+    .sort((a, b) => (b.data.updated_at ?? b.data.published_at).getTime() - (a.data.updated_at ?? a.data.published_at).getTime())
+    .map((g) => ({ href: `/guides/${g.id}/`, title: g.data.title, text: g.data.description, kicker: "Guide", date: g.data.updated_at ?? g.data.published_at, cover: guideCover(g), article: false })),
+]
+  .filter((r) => r.href !== leadHref)
+  // Un guide déjà visible dans le fil, juste à côté, n'est pas répété ici tant qu'il en reste d'autres.
+  .sort((a, b) => Number(b.article) - Number(a.article) || Number(wireHrefs.has(a.href)) - Number(wireHrefs.has(b.href)))
+  .slice(0, 3);
+const rowsTitle = rows.every((r) => r.article) ? "Actualité" : "À lire";
 
 // Sans mesure d'audience, pas de « plus consultés » : les fiches vérifiées le plus récemment, puis les plus complètes.
 const checked = (r: (typeof robots)[number]) => String(r.last_checked_at ?? r.updated_at);
@@ -85,17 +98,17 @@ const schema = [
         <div><dt>Dernière vérification</dt><dd>{lastCheck ? <time datetime={toDate(lastCheck)?.toISOString()}>{fmtDateShort(lastCheck)}</time> : "aucune"}</dd></div>
         <div><dt>Erreurs au dernier audit</dt><dd>{audit ? `${audit.errors} sur ${audit.sampled}` : "pas encore d'audit"}</dd></div>
       </dl>
-      {moreArticles.length > 0 && (
+      {rows.length > 0 && (
         <section aria-labelledby="h-actu" class="also">
-          <div class="section-head"><h2 id="h-actu">Actualité</h2><a href="/actu/">Tous les articles →</a></div>
+          <div class="section-head"><h2 id="h-actu">{rowsTitle}</h2><a href="/actu/">Tous les articles →</a></div>
           <ul class="rows">
-            {moreArticles.map((a) => (
+            {rows.map((a) => (
               <li>
-                <a class="row-media" href={articleHref(a)} tabindex="-1" aria-hidden="true"><Cover spec={articleCover(a)} /></a>
+                <a class="row-media" href={a.href} tabindex="-1" aria-hidden="true"><Cover spec={a.cover} /></a>
                 <div>
-                  <p class="kicker">{TYPE_LABELS[a.data.type]} · <time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></p>
-                  <h3><a href={articleHref(a)}>{a.data.title}</a></h3>
-                  <p>{a.data.description}</p>
+                  <p class="kicker">{a.kicker} · <time datetime={a.date.toISOString()}>{fmtDate(a.date)}</time></p>
+                  <h3><a href={a.href}>{a.title}</a></h3>
+                  <p>{a.text}</p>
                 </div>
               </li>
             ))}
@@ -126,7 +139,7 @@ const schema = [
       <div class="section-head"><h2 id="h-robots">Les robots</h2><a href="/robots/">Tout le registre ({robots.length}) →</a></div>
       <ul class="grid">
         {featuredRobots.map((r) => (
-          <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={companyName(r.company_id)} meta={`${label("lifecycle", r.lifecycle)} · vérifiée le ${fmtDateShort(checked(r))}`} />
+          <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={companyName(r.company_id)} tag={label("lifecycle", r.lifecycle)} meta={`Vérifiée le ${fmtDateShort(checked(r))}`} />
         ))}
       </ul>
     </section>
@@ -154,7 +167,7 @@ const schema = [
     <div class="section-head"><h2 id="h-investir">Investir</h2><a href="/investir/">La rubrique →</a></div>
     <p class="small">Quelles sociétés du secteur sont cotées, sur quelles places, et où lire leurs documents officiels. Information générale uniquement : aucune recommandation, aucun conseil. Tout investissement comporte un risque de perte en capital.</p>
     <div class={chart ? "two-col" : undefined}>
-      <ul class="list" style="margin:0">
+      <ul class={chart ? "list" : "band-links"} style={chart ? "margin:0" : undefined}>
         {investGuide && <li><h3><a href={`/guides/${investGuide.id}/`}>{investGuide.data.title}</a></h3><p>{investGuide.data.description}</p></li>}
         {isTrackerVisible("financement") && <li><h3><a href="/trackers/financement/">Tracker des financements</a></h3><p>Levées de fonds et valorisations, chiffre par chiffre, avec leur source.</p></li>}
         <li><h3><a href="/entreprises/">Fiches entreprises</a></h3><p>Statut boursier, levées, résultats publiés et robots de chaque société.</p></li>

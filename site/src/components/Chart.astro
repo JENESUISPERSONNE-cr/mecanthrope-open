@@ -10,7 +10,7 @@ interface Props {
 const { spec, width = 640 } = Astro.props;
 const svg = renderChart({ ...spec, inline: true, width });
 ---
-<figure class="chart">
+<figure class="chart" style={`max-width:${width}px`}>
   <p class="small"><strong>{spec.title}</strong></p>
   <Fragment set:html={svg} />
   <figcaption>{spec.subtitle && <>{spec.subtitle}. </>}Source : {spec.source}.</figcaption>

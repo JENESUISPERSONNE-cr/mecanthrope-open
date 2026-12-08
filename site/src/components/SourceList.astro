@@ -8,7 +8,7 @@ interface Props {
 }
 const { facts, heading = "Sources" } = Astro.props;
 ---
-<section aria-labelledby="sources-titre">
+<section class="sources-block" aria-labelledby="sources-titre">
   <h2 id="sources-titre">{heading}</h2>
   {facts.length === 0 ? (
     <p class="muted">Aucune source enregistrée pour cette page.</p>

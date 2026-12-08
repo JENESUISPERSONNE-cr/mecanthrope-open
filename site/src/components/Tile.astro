@@ -9,14 +9,16 @@ interface Props {
   kicker?: string;
   text?: string;
   meta?: string;
+  /** Étiquette encadrée (statut d'un robot), sur sa propre ligne. */
+  tag?: string;
   level?: "h2" | "h3";
 }
-const { href, title, cover, kicker, text, meta, level: H = "h3" } = Astro.props;
+const { href, title, cover, kicker, text, meta, tag, level: H = "h3" } = Astro.props;
 ---
 <li class="tile">
   <a class="tile-media" href={href} tabindex="-1" aria-hidden="true"><Cover spec={cover} /></a>
   {kicker && <p class="kicker">{kicker}</p>}
   <H><a href={href}>{title}</a></H>
   {text && <p>{text}</p>}
-  {meta && <p class="tile-meta">{meta}</p>}
+  {(tag || meta) && <p class="tile-meta">{tag && <span class="tag">{tag}</span>}{meta && <span>{meta}</span>}</p>}
 </li>

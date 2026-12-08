@@ -36,7 +36,11 @@ const sourceNumber = (id: string): number | null => {
   const i = sources.findIndex((f) => String(f.source_url) === String(url));
   return i === -1 ? null : i + 1;
 };
-const body = html ? annotationsToLinks(html, sourceNumber) : null;
+// Un intertitre « Sources » laissé vide en fin de texte ferait doublon avec la liste générée juste dessous.
+const trimmed = html?.replace(/<h2[^>]*>\s*Sources\s*<\/h2>(?:\s|<!--[\s\S]*?-->)*$/, "");
+// Un tableau du texte défile dans son propre cadre : il ne pousse jamais la page en largeur sur téléphone.
+const framed = trimmed?.replace(/<table/g, '<div class="table-wrap"><table').replace(/<\/table>/g, "</table></div>");
+const body = framed ? annotationsToLinks(framed, sourceNumber) : null;
 const cited = [
   ...data.robots.map((id) => ({ href: `/robots/${id}/`, name: robotById.get(id)?.name })),
   ...data.companies.map((id) => ({ href: `/entreprises/${id}/`, name: companyById.get(id)?.name })),
@@ -62,10 +66,10 @@ const toc = [...(body ?? "").matchAll(/<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/
     <p class="small muted">Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a> · <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}`}>Signaler une erreur</a>.</p>
   </article>
   <aside class="article-rail" data-pagefind-ignore>
-    {toc.length > 1 && (
+    {toc.length > 0 && (
       <nav class="rail-box rail-toc" aria-labelledby="h-sommaire">
         <h2 id="h-sommaire">Sommaire</h2>
-        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+        <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}<li><a href="#sources-titre">Sources</a></li></ol>
       </nav>
     )}
     {cited.length > 0 && (

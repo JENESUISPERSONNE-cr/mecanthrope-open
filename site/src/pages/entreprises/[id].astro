@@ -1,12 +1,11 @@
 ---
-import { pageCover } from "../../lib/cover-specs.ts";
-import ArticleItem from "../../components/ArticleItem.astro";
+import { pageCover, robotCover } from "../../lib/cover-specs.ts";
+import Tile from "../../components/Tile.astro";
 import Refs from "../../components/Refs.astro";
-import RobotCard from "../../components/RobotCard.astro";
 import SourceList from "../../components/SourceList.astro";
 import Base from "../../layouts/Base.astro";
-import { allArticles } from "../../lib/content.ts";
-import { Sources, companies, companyName, isClaim, label, money, robots, type Company, type Sourced } from "../../lib/data.ts";
+import { allArticles, articleHref } from "../../lib/content.ts";
+import { Sources, companies, companyName, headlinePrice, isClaim, label, money, priceText, robots, type Company, type Sourced } from "../../lib/data.ts";
 import { NC, country, fmtDate, fmtNum, fmtValue } from "../../lib/format.ts";
 import { SITE } from "../../lib/site.ts";
 
@@ -70,62 +69,86 @@ const links = [
 
 
   <section aria-labelledby="h-cles">
-    <h2 id="h-cles">Chiffres clés</h2>
-    <div class="table-wrap">
-      <table><tbody>{facts.map((r) => <tr><th scope="row">{r.name}</th><td class={r.known ? undefined : "nc"}>{r.text}<Refs n={r.n} /></td></tr>)}</tbody></table>
-    </div>
-    {links.length > 0 && <p>{links.map(([name, href], i) => <>{i > 0 && " · "}<a href={href} rel="noopener">{name}</a></>)}</p>}
+    <h2 id="h-cles" class="vh">Chiffres clés</h2>
+    <dl class="keyfacts facts-grid">
+      {facts.map((r) => <div><dt>{r.name}</dt><dd class={r.known ? undefined : "nc"}>{r.text}<Refs n={r.n} /></dd></div>)}
+    </dl>
   </section>
 
   <section aria-labelledby="h-robots">
-    <h2 id="h-robots">Robots</h2>
-    {models.length === 0 ? <p class="muted">Aucune fiche publiée pour l'instant.</p> : <ul class="cards">{models.map((r) => <li><RobotCard robot={r} level="h3" /></li>)}</ul>}
-  </section>
-
-  <section aria-labelledby="h-fonds">
-    <h2 id="h-fonds">Levées de fonds</h2>
-    {rounds.length === 0 ? (
-      <p class="nc">Levées de fonds : {NC}.</p>
+    <div class="section-head"><h2 id="h-robots">Robots</h2>{models.length > 0 && <span class="small muted">{models.length} {models.length > 1 ? "fiches publiées" : "fiche publiée"}</span>}</div>
+    {models.length === 0 ? (
+      <p class="muted">Aucune fiche publiée pour l'instant.</p>
     ) : (
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Date</th><th scope="col">Tour</th><th scope="col">Montant</th><th scope="col">Valorisation</th><th scope="col">Investisseurs</th></tr></thead>
-          <tbody>
-            {rounds.map(({ r, n }) => (
-              <tr>
-                <td>{fmtDate(r.date)}</td>
-                <td>{r.round ?? "—"}</td>
-                <td class={r.amount !== undefined ? undefined : "nc"}>{r.amount !== undefined && r.currency ? money(r.amount, r.currency, r.date) : NC}<Refs n={n} /></td>
-                <td class={r.valuation !== undefined ? undefined : "nc"}>{r.valuation !== undefined && r.currency ? money(r.valuation, r.currency, r.date) : NC}</td>
-                <td class={r.investors?.length ? undefined : "nc"}>{r.investors?.length ? r.investors.join(", ") : NC}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    )}
-    <p class="small muted">Information générale, qui ne constitue pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
-  </section>
-
-  <section aria-labelledby="h-fin">
-    <h2 id="h-fin">Résultats et volumes</h2>
-    {financials.length === 0 ? (
-      <p class="nc">Résultats financiers et volumes : {NC}.</p>
-    ) : (
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Période</th><th scope="col">Indicateur</th><th scope="col">Valeur</th></tr></thead>
-          <tbody>{financials.map(({ f, n, claim }) => <tr><td>{f.period}</td><td>{label("metric", f.metric)}{claim && <>, {label("status", "declare")}</>}</td><td>{f.currency ? money(f.value, f.currency) : fmtNum(f.value)}<Refs n={n} /></td></tr>)}</tbody>
-        </table>
-      </div>
+      <ul class="grid">
+        {models.map((r) => <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={label("category", r.category)} tag={label("lifecycle", r.lifecycle)} meta={`Prix : ${priceText(headlinePrice(r)) ?? NC}`} />)}
+      </ul>
     )}
   </section>
 
-  <section aria-labelledby="h-lies" data-pagefind-ignore>
-    <h2 id="h-lies">Articles liés</h2>
-    {related.length === 0 ? <p class="muted">Aucun article lié pour l'instant.</p> : <ul class="list">{related.map((a) => <ArticleItem article={a} level="h3" />)}</ul>}
-  </section>
+  <div class="two-col fiche-body">
+    <div>
+      <section aria-labelledby="h-fonds">
+        <h2 id="h-fonds">Levées de fonds</h2>
+        {rounds.length === 0 ? (
+          <p class="nc">Levées de fonds : {NC}.</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Date</th><th scope="col">Tour</th><th scope="col">Montant</th><th scope="col">Valorisation</th><th scope="col">Investisseurs</th></tr></thead>
+              <tbody>
+                {rounds.map(({ r, n }) => (
+                  <tr>
+                    <td>{fmtDate(r.date)}</td>
+                    <td>{r.round ?? "—"}</td>
+                    <td class={r.amount !== undefined ? undefined : "nc"}>{r.amount !== undefined && r.currency ? money(r.amount, r.currency, r.date) : NC}<Refs n={n} /></td>
+                    <td class={r.valuation !== undefined ? undefined : "nc"}>{r.valuation !== undefined && r.currency ? money(r.valuation, r.currency, r.date) : NC}</td>
+                    <td class={r.investors?.length ? undefined : "nc"}>{r.investors?.length ? r.investors.join(", ") : NC}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p class="small muted">Information générale, qui ne constitue pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
+      </section>
+
+      <section aria-labelledby="h-fin">
+        <h2 id="h-fin">Résultats et volumes</h2>
+        {financials.length === 0 ? (
+          <p class="nc">Résultats financiers et volumes : {NC}.</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Période</th><th scope="col">Indicateur</th><th scope="col">Valeur</th></tr></thead>
+              <tbody>{financials.map(({ f, n, claim }) => <tr><td>{f.period}</td><td>{label("metric", f.metric)}{claim && <>, {label("status", "declare")}</>}</td><td>{f.currency ? money(f.value, f.currency) : fmtNum(f.value)}<Refs n={n} /></td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+
+    <aside class="article-rail" data-pagefind-ignore>
+      {links.length > 0 && (
+        <section class="rail-box" aria-labelledby="h-liens">
+          <h2 id="h-liens">Liens officiels</h2>
+          <ul>{links.map(([name, href]) => <li><a href={href} rel="noopener">{name} ↗</a></li>)}</ul>
+        </section>
+      )}
+      <section class="rail-box" aria-labelledby="h-lies">
+        <h2 id="h-lies">Articles liés</h2>
+        {related.length === 0 ? (
+          <p>Aucun article lié pour l'instant.</p>
+        ) : (
+          <ul>{related.map((a) => <li><a href={articleHref(a)}>{a.data.title}</a><span class="rail-sub"><time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></span></li>)}</ul>
+        )}
+      </section>
+      <section class="rail-box" aria-labelledby="h-fiche">
+        <h2 id="h-fiche">Cette fiche</h2>
+        <p class="small">Produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${company.name}`)}`}>Signaler une erreur</a>.</p>
+      </section>
+    </aside>
+  </div>
 
   <SourceList facts={src.list()} />
-  <p class="box small">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>. Signaler une erreur : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
 </Base>

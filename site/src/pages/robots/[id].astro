@@ -1,11 +1,10 @@
 ---
 import { getCollection } from "astro:content";
-import ArticleItem from "../../components/ArticleItem.astro";
 import SourceList from "../../components/SourceList.astro";
 import Src from "../../components/Src.astro";
 import { annotationsToLinks } from "../../lib/annotations.ts";
 import Base from "../../layouts/Base.astro";
-import { allArticles } from "../../lib/content.ts";
+import { allArticles, articleHref } from "../../lib/content.ts";
 import {
   COMPARE_MIN, LABELS, QUOTE, Sources, companyById, companyName, compareHref, factStatus, hasAmount, headlinePrice, isClaim, isQuote, label,
   money, priceHistory, priceOffer, priceText as textOf, robots,
@@ -114,6 +113,15 @@ const keyFacts = [
   { name: "Prix public", text: shortPrice, known: shortPrice !== NC },
   ...["height_cm", "weight_kg", "degrees_of_freedom"].map((k) => spec(k)).filter(Boolean).map((r) => ({ name: r.name, text: r.text, known: r.known })),
 ];
+// Tableau : les valeurs relevées d'abord ; les champs sans valeur sont regroupés par mention, sur une ligne chacune.
+const extraRows = [
+  { name: "Usages visés", text: robot.target_use?.length ? robot.target_use.map((u) => label("use", u)).join(", ") : NC, fact: undefined as string | undefined, known: Boolean(robot.target_use?.length), note: "" },
+  { name: "Annoncé le", text: announced.known ? fmtDate(robot.announced_on?.value) : NC, fact: announced.fact, known: announced.known, note: "" },
+  { name: "Première livraison", text: firstDelivery.known ? fmtDate(robot.first_delivery_on?.value) : NC, fact: firstDelivery.fact, known: firstDelivery.known, note: firstDeliveryClaim ? ` (${CLAIM})` : "" },
+];
+const tableRows = [...specRows.map((r) => ({ ...r, note: "" })), ...extraRows];
+const knownRows = tableRows.filter((r) => r.known);
+const missing = [NC, NV].map((mention) => ({ mention, names: tableRows.filter((r) => !r.known && r.text === mention).map((r) => r.name) })).filter((g) => g.names.length > 0);
 const title = `${robot.name} : prix, caractéristiques, disponibilité en Europe`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [
@@ -155,21 +163,69 @@ const schema = [
   <p class="art-note small muted">Illustration du bandeau : pictogramme générique{typeof robot.specs?.height_cm?.value === "number" ? ", à l'échelle de la taille relevée" : ""} ; ce n'est pas un dessin du robot.</p>
 
   <div class="two-col">
-    <section aria-labelledby="h-specs">
-      <h2 id="h-specs">Caractéristiques</h2>
-      <div class="table-wrap">
-        <table class="specs">
-          <thead class="vh"><tr><th scope="col">Caractéristique</th><th scope="col">Valeur</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Statut</th><td class="val">{status}</td><td class="src"><Src fact={robot.lifecycle_fact} /></td></tr>
-            {specRows.map((r) => <tr><th scope="row">{r.name}</th><td class={r.known ? "val" : "nc"}>{r.text}</td><td class="src"><Src fact={r.fact} /></td></tr>)}
-            <tr><th scope="row">Usages visés</th><td class={robot.target_use?.length ? "val" : "nc"}>{robot.target_use?.length ? robot.target_use.map((u) => label("use", u)).join(", ") : NC}</td><td class="src"></td></tr>
-            <tr><th scope="row">Annoncé le</th><td class={announced.known ? "val" : "nc"}>{announced.known ? fmtDate(robot.announced_on?.value) : NC}</td><td class="src"><Src fact={announced.fact} /></td></tr>
-            <tr><th scope="row">Première livraison</th><td class={firstDelivery.known ? "val" : "nc"}>{firstDelivery.known ? fmtDate(robot.first_delivery_on?.value) : NC}{firstDeliveryClaim && <> ({CLAIM})</>}</td><td class="src"><Src fact={firstDelivery.fact} /></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div>
+      <section aria-labelledby="h-specs">
+        <h2 id="h-specs">Caractéristiques</h2>
+        <div class="table-wrap">
+          <table class="specs">
+            <thead class="vh"><tr><th scope="col">Caractéristique</th><th scope="col">Valeur</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Statut</th><td class="val">{status}</td><td class="src"><Src fact={robot.lifecycle_fact} /></td></tr>
+              {knownRows.map((r) => <tr><th scope="row">{r.name}</th><td class="val">{r.text}{r.note}</td><td class="src"><Src fact={r.fact} /></td></tr>)}
+              {missing.map((g) => <tr class="missing"><th scope="row">{g.mention.charAt(0).toUpperCase() + g.mention.slice(1)}</th><td colspan="2">{g.names.join(" · ")}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      {priceChart && (
+        <section aria-labelledby="h-historique-prix">
+          <h2 id="h-historique-prix">Historique des prix</h2>
+          <Chart spec={priceChart} width={760} />
+        </section>
+      )}
+
+      <section aria-labelledby="h-analyse" class="prose-wide">
+        <h2 id="h-analyse">Analyse</h2>
+        {analysisHtml ? <Fragment set:html={analysisHtml} /> : <p class="nc">Analyse à venir.</p>}
+      </section>
+
+      <section aria-labelledby="h-livraisons">
+        <h2 id="h-livraisons">Livraisons et déploiements</h2>
+        {deliveries.length === 0 ? (
+          <p class="nc">Chiffres de livraison : {NC}.</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <caption>Livraisons par période</caption>
+              <thead><tr><th scope="col">Période</th><th scope="col">Unités</th><th scope="col">Ce que le chiffre couvre</th><th scope="col">Nature</th><th scope="col">Source</th></tr></thead>
+              <tbody>{deliveries.map(({ d, nature }) => <tr><td>{d.period}</td><td class="num">{fmtValue(d.units)}</td><td>{d.scope ?? <span class="nc">périmètre {NC}</span>}</td><td class={nature ? undefined : "nc"}>{nature ?? NC}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {deployments.length === 0 ? (
+          <p class="nc">Déploiements chez des clients nommés : {NC}.</p>
+        ) : (
+          <div class="table-wrap">
+            <table>
+              <caption>Déploiements chez des clients nommés</caption>
+              <thead><tr><th scope="col">Client</th><th scope="col">Site</th><th scope="col">Unités</th><th scope="col">Stade</th><th scope="col">Source</th></tr></thead>
+              <tbody>{deployments.map(({ d, claim }) => <tr><th scope="row">{d.customer}</th><td>{d.site ?? "—"}</td><td class={d.units !== undefined ? "num" : "nc"}>{d.units !== undefined ? fmtValue(d.units) : NC}</td><td><span class="tag">{label("stage", d.stage)}</span>{claim && <> <span class="small">{CLAIM}</span></>}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="h-autonomie" class="prose-wide">
+        <h2 id="h-autonomie">Autonomie réelle</h2>
+        {autonomy.length === 0 ? (
+          <p class="nc">Degré d'autonomie et part de téléopération : {NC}.</p>
+        ) : (
+          <ul>{autonomy.map((a) => <li>{a.text} <Src fact={a.fact} /></li>)}</ul>
+        )}
+      </section>
+    </div>
 
     <aside>
       <section aria-labelledby="h-prix">
@@ -198,82 +254,47 @@ const schema = [
           <div><dt>Distributeurs dans l'UE</dt><dd class={distributors.length ? undefined : "nc"}>{distributors.length ? distributors.map((d, i) => <>{i > 0 && ", "}{d.text} <Src fact={d.fact} /></>) : NC}</dd></div>
         </dl>
       </section>
+
+      <div class="rail-stack" data-pagefind-ignore>
+      {neighbours.length > 0 && (
+        <section class="rail-box" aria-labelledby="h-comparer">
+          <h2 id="h-comparer">Comparer avec</h2>
+          <ul>
+            {neighbours.map((r) => (
+              <li>
+                <a href={`/robots/${r.id}/`}>{r.name}</a>
+                <span class="rail-sub">{companyName(r.company_id)}{h(r) !== null && <> · {fmtValue(h(r), "cm")}</>}</span>
+                {canCompare(r) && <a class="rail-sub" href={compareHref(robot, r)}>Comparaison côte à côte →</a>}
+              </li>
+            ))}
+          </ul>
+          <p class="small">Modèles de la même catégorie, classés par taille la plus proche. Ce choix ne dépend d'aucun partenariat commercial.</p>
+        </section>
+      )}
+
+      <section class="rail-box" aria-labelledby="h-lies">
+        <h2 id="h-lies">Articles liés</h2>
+        {related.length === 0 ? (
+          <p>Aucun article lié pour l'instant.</p>
+        ) : (
+          <ul>{related.map((a) => <li><a href={articleHref(a)}>{a.data.title}</a><span class="rail-sub"><time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></span></li>)}</ul>
+        )}
+      </section>
+
+      <section class="rail-box" aria-labelledby="h-modifs">
+        <h2 id="h-modifs">Cette fiche</h2>
+        <dl class="rail-kv">
+          <div><dt>Mise à jour</dt><dd><time datetime={toDate(robot.updated_at)?.toISOString()}>{fmtDateShort(robot.updated_at)}</time></dd></div>
+          <div><dt>Faits sourcés</dt><dd>{robot.stats.fact_count}</dd></div>
+          <div><dt>Champs renseignés</dt><dd>{Math.round(robot.stats.completeness * 100)} %</dd></div>
+        </dl>
+        <p class="small">Les corrections factuelles sont listées sur la page <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${robot.name}`)}`}>Signaler une erreur</a>.</p>
+      </section>
+      </div>
     </aside>
   </div>
 
-  {priceChart && (
-    <section aria-labelledby="h-historique-prix" class="prose-wide">
-      <h2 id="h-historique-prix">Historique des prix</h2>
-      <Chart spec={priceChart} width={760} />
-    </section>
-  )}
-
-  <section aria-labelledby="h-analyse" class="prose-wide">
-    <h2 id="h-analyse">Analyse</h2>
-    {analysisHtml ? <Fragment set:html={analysisHtml} /> : <p class="nc">Analyse à venir.</p>}
-  </section>
-
-  <section aria-labelledby="h-livraisons">
-    <h2 id="h-livraisons">Livraisons et déploiements</h2>
-    {deliveries.length === 0 ? (
-      <p class="nc">Chiffres de livraison : {NC}.</p>
-    ) : (
-      <div class="table-wrap">
-        <table>
-          <caption>Livraisons par période</caption>
-          <thead><tr><th scope="col">Période</th><th scope="col">Unités</th><th scope="col">Ce que le chiffre couvre</th><th scope="col">Nature</th><th scope="col">Source</th></tr></thead>
-          <tbody>{deliveries.map(({ d, nature }) => <tr><td>{d.period}</td><td class="num">{fmtValue(d.units)}</td><td>{d.scope ?? <span class="nc">périmètre {NC}</span>}</td><td class={nature ? undefined : "nc"}>{nature ?? NC}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
-        </table>
-      </div>
-    )}
-    {deployments.length === 0 ? (
-      <p class="nc">Déploiements chez des clients nommés : {NC}.</p>
-    ) : (
-      <div class="table-wrap">
-        <table>
-          <caption>Déploiements chez des clients nommés</caption>
-          <thead><tr><th scope="col">Client</th><th scope="col">Site</th><th scope="col">Unités</th><th scope="col">Stade</th><th scope="col">Source</th></tr></thead>
-          <tbody>{deployments.map(({ d, claim }) => <tr><th scope="row">{d.customer}</th><td>{d.site ?? "—"}</td><td class={d.units !== undefined ? "num" : "nc"}>{d.units !== undefined ? fmtValue(d.units) : NC}</td><td><span class="tag">{label("stage", d.stage)}</span>{claim && <> <span class="small">{CLAIM}</span></>}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
-        </table>
-      </div>
-    )}
-  </section>
-
-  <section aria-labelledby="h-autonomie" class="prose-wide">
-    <h2 id="h-autonomie">Autonomie réelle</h2>
-    {autonomy.length === 0 ? (
-      <p class="nc">Degré d'autonomie et part de téléopération : {NC}.</p>
-    ) : (
-      <ul>{autonomy.map((a) => <li>{a.text} <Src fact={a.fact} /></li>)}</ul>
-    )}
-  </section>
-
-  {neighbours.length > 0 && (
-    <section aria-labelledby="h-comparer" class="prose-wide" data-pagefind-ignore>
-      <h2 id="h-comparer">Comparer avec</h2>
-      <ul>
-        {neighbours.map((r) => (
-          <li>
-            <a href={`/robots/${r.id}/`}>{r.name}</a> ({companyName(r.company_id)})
-            {canCompare(r) && <> — <a href={compareHref(robot, r)}>comparaison côte à côte</a></>}
-          </li>
-        ))}
-      </ul>
-      <p class="small muted">Modèles de la même catégorie, classés par taille la plus proche. Ce choix ne dépend d'aucun partenariat commercial.</p>
-    </section>
-  )}
-
-  <section aria-labelledby="h-lies" data-pagefind-ignore>
-    <h2 id="h-lies">Articles liés</h2>
-    {related.length === 0 ? <p class="muted">Aucun article lié pour l'instant.</p> : <ul class="list prose-wide">{related.map((a) => <ArticleItem article={a} level="h3" />)}</ul>}
-  </section>
-
-  <section aria-labelledby="h-modifs" class="prose-wide" data-pagefind-ignore>
-    <h2 id="h-modifs">Historique des modifications</h2>
-    <p class="small muted">Données mises à jour le <time datetime={toDate(robot.updated_at)?.toISOString()}>{fmtDate(robot.updated_at)}</time>. Complétude : {Math.round(robot.stats.completeness * 100)} % des champs suivis, {robot.stats.fact_count} faits sourcés. Les corrections factuelles sont listées sur la page <a href="/corrections/">Corrections</a>.</p>
-  </section>
-
   <SourceList facts={src.list()} />
 
-  <p class="small muted prose-wide">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${robot.name}`)}`}>Signaler une erreur</a>.</p>
+  <p class="small muted prose-wide">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>.</p>
 </Base>

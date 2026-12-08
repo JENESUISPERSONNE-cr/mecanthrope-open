@@ -20,9 +20,13 @@ const view = rows.map((r) => ({ ...r, n: src.ref(r.fact) }));
 const chart = trackerChart(id);
 ---
 {!isTrackerPublished(id) && <p class="notice" data-pagefind-ignore>Page en projet, non publiée. Elle n'est visible qu'en mode brouillon et n'est pas proposée aux moteurs de recherche.</p>}
-<p class="lede">{rows.length === 0 ? "Aucun chiffre n'est encore enregistré." : `${rows.length} ${rows.length > 1 ? "lignes" : "ligne"}, mise à jour le ${fmtDate(tracker.updated_at)}.`}</p>
-<slot name="intro" />
-{chart ? <Chart spec={chart} /> : rows.length > 0 && <p class="box small">{noChart}</p>}
+<div class={chart ? "tracker-top" : undefined}>
+  <div class="prose">
+    <p class="lede">{rows.length === 0 ? "Aucun chiffre n'est encore enregistré." : `${rows.length} ${rows.length > 1 ? "lignes" : "ligne"}, mise à jour le ${fmtDate(tracker.updated_at)}.`}</p>
+    <slot name="intro" />
+  </div>
+  {chart ? <Chart spec={chart} width={520} /> : rows.length > 0 && <p class="box small">{noChart}</p>}
+</div>
 {view.length > 0 && (
   <div class="table-wrap tracker">
     <table>
