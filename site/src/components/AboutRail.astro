@@ -1,0 +1,23 @@
+---
+// Colonne latérale des pages d'information : les autres pages de transparence du site.
+import { SITE } from "../lib/site.ts";
+const links = [
+  { href: "/methode/", label: "Charte et méthode" },
+  { href: "/corrections/", label: "Corrections" },
+  { href: "/donnees/", label: "Données ouvertes" },
+  { href: "/glossaire/", label: "Glossaire" },
+  { href: "/mentions-legales/", label: "Mentions légales" },
+  { href: "/confidentialite/", label: "Confidentialité" },
+];
+const here = Astro.url.pathname;
+---
+<aside class="article-rail" data-pagefind-ignore>
+  <nav class="rail-box" aria-labelledby="h-apropos">
+    <h2 id="h-apropos">À propos</h2>
+    <ul>{links.map((l) => <li><a href={l.href} aria-current={here.startsWith(l.href) ? "page" : undefined}>{l.label}</a></li>)}</ul>
+  </nav>
+  <div class="rail-box">
+    <h2>Une erreur ?</h2>
+    <p><a href={`mailto:${SITE.email}`}>Écrivez-nous</a> : toute correction factuelle est datée et publiée sur la page Corrections.</p>
+  </div>
+</aside>

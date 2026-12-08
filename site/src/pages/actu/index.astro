@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 import Tile from "../../components/Tile.astro";
 import Base from "../../layouts/Base.astro";
 import { TYPE_LABELS, allArticles, articleHref } from "../../lib/content.ts";
@@ -10,10 +11,12 @@ const others = articles.filter((a) => a.data.type !== "flash");
 const paris = (d: Date) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d).replace(":", " h ");
 const description = "Les actualités de la robotique humanoïde, écrites à partir de sources primaires : annonces, prix, livraisons, financements, réglementation.";
 ---
-<Base title="Actualités de la robotique humanoïde" description={description} crumbs={[{ name: "Actualités" }]} image={ogPath.page("actu")}>
-  <p class="kicker">Actualité</p>
-  <h1>Actualités</h1>
-  <p class="lede">Chaque article part de faits enregistrés dans notre base, avec leur source. Pas d'actualité vérifiable, pas d'article. <a href="/rss.xml">Flux RSS</a>.</p>
+<Base title="Actualités de la robotique humanoïde" description={description} crumbs={[{ name: "Actualités" }]} image={ogPath.page("actu")} art={pageArt("actu")}>
+  <Fragment slot="head">
+    <p class="kicker">Actualité</p>
+    <h1>Actualités</h1>
+    <p class="lede">Chaque article part de faits enregistrés dans notre base, avec leur source. Pas d'actualité vérifiable, pas d'article. <a href="/rss.xml">Flux RSS</a>.</p>
+  </Fragment>
   {articles.length === 0 && <p class="muted">Aucun article publié pour l'instant.</p>}
   <div class={flashes.length > 0 ? "front" : undefined}>
     {others.length > 0 && (

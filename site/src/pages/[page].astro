@@ -1,4 +1,5 @@
 ---
+import AboutRail from "../components/AboutRail.astro";
 // Pages fixes rédigées dans content/pages/ : mentions légales, confidentialité.
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
@@ -13,10 +14,15 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 <Base title={page.data.title} description={page.data.description} noindex={Boolean(page.data.notice)} crumbs={[{ name: page.data.title }]}>
-  <article class="prose">
+  <Fragment slot="head">
     <h1>{page.data.title}</h1>
+  </Fragment>
+  <div class="article-layout">
+  <article class="prose">
     {page.data.notice && <p class="notice">{page.data.notice}</p>}
     <Content />
     <p class="small muted">Dernière mise à jour : {fmtDate(page.data.updated_at)}.</p>
   </article>
+  <AboutRail />
+  </div>
 </Base>

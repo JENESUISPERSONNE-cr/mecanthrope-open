@@ -1,4 +1,6 @@
 ---
+import AboutRail from "../../components/AboutRail.astro";
+import { pageCover } from "../../lib/cover-specs.ts";
 import Base from "../../layouts/Base.astro";
 import { companies, publicFactCount, robots } from "../../lib/data.ts";
 import { TRACKER_IDS, TRACKER_TITLES, isTrackerPublished } from "../../lib/trackers.ts";
@@ -15,11 +17,14 @@ const schema = [{
   ],
 }];
 ---
-<Base title="Données ouvertes" description={description} crumbs={[{ name: "Données ouvertes" }]} schema={schema} searchable>
-  <article class="prose">
+<Base title="Données ouvertes" description={description} crumbs={[{ name: "Données ouvertes" }]} schema={schema} searchable art={pageCover("Données", "Données ouvertes", "registre")}>
+  <Fragment slot="head">
     <p class="kicker">Données ouvertes</p>
     <h1>Données ouvertes</h1>
     <p class="lede">La base derrière le site : {robots.length} fiches robots, {companies.length} fiches entreprises, {publicFactCount} faits sourcés. Les exports sont régénérés à chaque mise à jour du site.</p>
+  </Fragment>
+  <div class="article-layout">
+  <article class="prose">
     <h2>Exports</h2>
     <ul>
       <li>Registre des robots : <a href="/donnees/robots.csv">CSV</a> · <a href="/donnees/robots.json">JSON</a></li>
@@ -33,4 +38,6 @@ const schema = [{
     <p>Les exports de cette page sont publiés sous licence <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Vous pouvez les copier, les redistribuer et les adapter, y compris pour un usage commercial, à condition de citer la source et de signaler vos modifications.</p>
     <p>Pour citer : « Mécanthrope », avec un lien vers la page de la fiche ou vers cette page, et la date de l'export. Une erreur ? <a href="/corrections/">Dites-le-nous</a> : nous corrigeons publiquement.</p>
   </article>
+  <AboutRail />
+  </div>
 </Base>

@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 // Calcul sur les hypothèses du lecteur. Aucune durée de vie ni coût d'entretien n'est fourni par nous : nous n'en avons pas de sourcés.
 import Base from "../../layouts/Base.astro";
 import { ogPath } from "../../lib/cover-specs.ts";
@@ -13,11 +14,13 @@ const priced = robots
 const description = "Ramener le prix d'achat d'un robot humanoïde à un coût par heure d'usage, à partir de vos propres hypothèses de durée et d'entretien.";
 ---
 <Base title="Calculateur de coût horaire d'un robot humanoïde" description={description} image={ogPath.page("cout-horaire")}
-  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Coût horaire" }]}>
-  <div class="tool">
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Coût horaire" }]} art={pageArt("cout-horaire")}>
+  <Fragment slot="head">
     <p class="kicker">Outil</p>
     <h1>Calculateur de coût horaire</h1>
     <p class="lede">Un prix d'achat ne dit pas ce que coûte une heure de travail d'un robot. Ce calcul le ramène à l'heure d'usage, avec vos hypothèses.</p>
+  </Fragment>
+  <div class="tool">
     <p class="notice">Seul le prix public vient de notre base. La durée d'usage, les heures par jour et le coût d'entretien sont <strong>vos</strong> hypothèses : nous n'avons pas de chiffre sourcé sur la durée de vie ou l'entretien de ces robots, et nous n'en proposons donc aucun par défaut.</p>
     <form id="cout" onsubmit="return false">
       <div class="field"><label for="h-robot">Robot (prix public relevé)</label><select id="h-robot"><option value="">Saisir un prix moi-même</option>{priced.map((r) => <option value={r.eur}>{r.name} — {new Intl.NumberFormat("fr-FR").format(r.eur)} €</option>)}</select></div>

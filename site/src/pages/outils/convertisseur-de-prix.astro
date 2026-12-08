@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 // Conversion en euros avec le dernier taux de référence enregistré (data/rates). Le calcul se fait dans la page.
 import Base from "../../layouts/Base.astro";
 import { ogPath } from "../../lib/cover-specs.ts";
@@ -11,11 +12,13 @@ const currencies = sheet ? Object.keys(sheet.rates).sort((a, b) => (names.of(a) 
 const description = "Convertir en euros un prix affiché en dollars, en yuans ou dans une autre devise, avec le taux de change de référence de la BCE et sa date.";
 ---
 <Base title="Convertisseur de prix en euros (taux de référence BCE)" description={description} image={ogPath.page("convertisseur-de-prix")}
-  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Convertisseur de prix" }]}>
-  <div class="tool">
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Convertisseur de prix" }]} art={pageArt("convertisseur-de-prix")}>
+  <Fragment slot="head">
     <p class="kicker">Outil</p>
     <h1>Convertisseur de prix</h1>
     <p class="lede">Les constructeurs affichent leurs prix en dollars ou en yuans. Cet outil les convertit en euros comme le font nos fiches : avec le taux de change de référence de la Banque centrale européenne, daté.</p>
+  </Fragment>
+  <div class="tool">
     {sheet ? (
       <Fragment>
         <form id="conv" onsubmit="return false">

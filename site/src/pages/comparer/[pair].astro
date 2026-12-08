@@ -64,7 +64,10 @@ const description = `${a.name} (${companyName(a.company_id)}) et ${b.name} (${co
 ---
 <Base title={title} description={description} searchable
   crumbs={[{ name: "Comparer", href: "/comparer/" }, { name: `${a.name} et ${b.name}` }]}>
-  <h1>{a.name} ou {b.name} : comparaison</h1>
+  <Fragment slot="head">
+    <p class="kicker">Comparaison</p>
+    <h1>{a.name} ou {b.name} : comparaison</h1>
+  </Fragment>
   <div class="prose">
     <p>{sentences.join(" ")}</p>
     <p class="small muted">Ce paragraphe est calculé à partir des valeurs sourcées du tableau. Il ne constitue ni un classement ni une recommandation d'achat.</p>

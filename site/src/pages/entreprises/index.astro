@@ -1,12 +1,16 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 import Base from "../../layouts/Base.astro";
 import { companies, label, robots } from "../../lib/data.ts";
 import { NC, country } from "../../lib/format.ts";
 const description = "Les entreprises de la robotique humanoïde suivies par Mécanthrope : constructeurs, fournisseurs de composants, éditeurs de modèles d'IA.";
 ---
-<Base title="Entreprises de la robotique humanoïde" description={description} crumbs={[{ name: "Entreprises" }]}>
-  <h1>Entreprises de la robotique humanoïde</h1>
-  <p class="lede">{companies.length} {companies.length > 1 ? "fiches publiées" : "fiche publiée"}.</p>
+<Base title="Entreprises de la robotique humanoïde" description={description} crumbs={[{ name: "Entreprises" }]} art={pageArt("entreprises")}>
+  <Fragment slot="head">
+    <p class="kicker">Entreprises</p>
+    <h1>Entreprises de la robotique humanoïde</h1>
+    <p class="lede">{companies.length} {companies.length > 1 ? "fiches publiées" : "fiche publiée"}.</p>
+  </Fragment>
   {companies.length === 0 ? (
     <p class="muted">Aucune fiche publiée pour l'instant.</p>
   ) : (

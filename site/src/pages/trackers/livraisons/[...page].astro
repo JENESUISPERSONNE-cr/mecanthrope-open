@@ -1,6 +1,7 @@
 ---
 import TrackerPage from "../../../components/TrackerPage.astro";
 import Base from "../../../layouts/Base.astro";
+import { pageCover } from "../../../lib/cover-specs.ts";
 import { SITE } from "../../../lib/site.ts";
 import { isTrackerPublished, isTrackerVisible, loadTracker } from "../../../lib/trackers.ts";
 
@@ -29,8 +30,11 @@ const schema = [
 ];
 ---
 <Base title="Livraisons de robots humanoïdes : le tracker" description={description} noindex={!published} searchable={published} schema={schema}
-  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Livraisons" }]}>
-  <h1>Livraisons de robots humanoïdes</h1>
+  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Livraisons" }]} art={pageCover("Tracker", "Livraisons", "usine")}>
+  <Fragment slot="head">
+    <p class="kicker">Tracker</p>
+    <h1>Livraisons de robots humanoïdes</h1>
+  </Fragment>
   <TrackerPage id="livraisons" valueHeading="Unités"
     noChart="Pas de graphique : les chiffres officiels de livraison ne portent pas sur la même période pour au moins deux constructeurs. Les comparer dans une même figure serait trompeur.">
     <p class="prose" slot="intro">Chaque ligne est un chiffre publié, avec sa source. La colonne « Mesure » sépare les livraisons des ventes, des expéditions, de la production, des déploiements, des commandes et des objectifs. La colonne « Nature » dit qui parle : le constructeur dans un document officiel, un dirigeant, ou un tiers : cabinet d'analystes, ou concurrent qui cite un chiffre dans son propre prospectus.</p>

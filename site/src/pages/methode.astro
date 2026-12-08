@@ -1,4 +1,5 @@
 ---
+import AboutRail from "../components/AboutRail.astro";
 // Page « Méthode » : partie publique de docs/04-charte-editoriale.md, publiée telle quelle.
 import Base from "../layouts/Base.astro";
 import { readRepoFile, toHtml } from "../lib/markdown.ts";
@@ -14,9 +15,15 @@ const body = (match[1] as string)
 const description = "Comment Mécanthrope travaille : production avec l'IA Claude, sources primaires, vérification indépendante, corrections publiques, indépendance.";
 ---
 <Base title="Notre méthode et notre charte" description={description} searchable crumbs={[{ name: "Méthode" }]}>
-  <article class="prose">
+  <Fragment slot="head">
+    <p class="kicker">Charte et méthode</p>
     <h1>Notre méthode</h1>
+  </Fragment>
+  <div class="article-layout">
+  <article class="prose">
     <Fragment set:html={toHtml(body)} />
     <p><a href="/corrections/">Voir la page Corrections</a> · <a href="/mentions-legales/">Mentions légales</a></p>
   </article>
+  <AboutRail />
+  </div>
 </Base>

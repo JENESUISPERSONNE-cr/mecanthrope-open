@@ -2,7 +2,9 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base title="Recherche" description="Rechercher un robot, une entreprise, un article ou un terme sur Mécanthrope." noindex crumbs={[{ name: "Recherche" }]}>
-  <h1>Recherche</h1>
+  <Fragment slot="head">
+    <h1>Recherche</h1>
+  </Fragment>
   <div id="recherche" class="prose"></div>
   <noscript><p class="notice">La recherche demande JavaScript. Sans lui, parcourez les <a href="/robots/">robots</a>, les <a href="/entreprises/">entreprises</a>, les <a href="/actu/">actualités</a> et le <a href="/glossaire/">glossaire</a>.</p></noscript>
   <p id="recherche-absente" class="notice" hidden>L'index de recherche n'est disponible que sur le site construit (<code>npm run build</code>), pas en mode développement.</p>
@@ -21,6 +23,10 @@ import Base from "../layouts/Base.astro";
     document.head.appendChild(script);
   </script>
   <style is:global>
-    #recherche { --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--bg-soft); --pagefind-ui-font: var(--font); }
+    #recherche { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--bg); --pagefind-ui-border: var(--ink); --pagefind-ui-tag: var(--soft); --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 0; --pagefind-ui-font: var(--sans); max-width: 760px; }
+    #recherche .pagefind-ui__search-input { font-weight: 500; }
+    #recherche .pagefind-ui__search-input::placeholder { color: var(--muted); opacity: 1; }
+    #recherche .pagefind-ui__result-link { color: var(--ink); }
+    #recherche .pagefind-ui__message { font: 400 13px/1.5 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
   </style>
 </Base>

@@ -13,7 +13,6 @@ import {
 } from "../../lib/data.ts";
 import { NC, NV, country, fmtDate, fmtDateShort, fmtValue, toDate } from "../../lib/format.ts";
 import Chart from "../../components/Chart.astro";
-import Cover from "../../components/Cover.astro";
 import { ogPath, robotCover } from "../../lib/cover-specs.ts";
 import type { ChartSpec } from "../../../../scripts/charts.ts";
 import { SITE } from "../../lib/site.ts";
@@ -108,6 +107,13 @@ const canCompare = (r: Robot) => robot.stats.completeness >= COMPARE_MIN && r.st
 const related = (await allArticles()).filter((a) => a.data.robots.includes(robot.id)).slice(0, 10);
 
 const checkedAt = robot.last_checked_at ?? robot.updated_at;
+// Bandeau de chiffres : les mêmes valeurs sourcées que le tableau, sans rien ajouter.
+const shortPrice = isQuote(price) ? QUOTE : hasAmount(price) ? `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(price.amount)} ${price.currency}` : NC;
+const spec = (key: string) => specRows[Object.keys(LABELS.spec).indexOf(key)];
+const keyFacts = [
+  { name: "Prix public", text: shortPrice, known: shortPrice !== NC },
+  ...["height_cm", "weight_kg", "degrees_of_freedom"].map((k) => spec(k)).filter(Boolean).map((r) => ({ name: r.name, text: r.text, known: r.known })),
+];
 const title = `${robot.name} : prix, caractéristiques, disponibilité en Europe`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [
@@ -127,29 +133,26 @@ const schema = [
 ];
 ---
 <Base title={title} description={answer} noindex={!robot.stats.indexable} searchable schema={schema} image={ogPath.robot(robot.id)}
-  crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]}>
-  <div class="fiche-head">
-    <div>
-      <h1>{robot.name}</h1>
-      <p class="meta">
-        <span>{company ? <a href={`/entreprises/${company.id}/`}>{company.name}</a> : companyName(robot.company_id)}</span>
-        {company && <span>{country(company.country)}</span>}
-        <span>{cat}</span>
-      </p>
-    </div>
+  crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]} art={robotCover(robot)}>
+  <Fragment slot="head">
+    <p class="kicker">Fiche robot · {cat}</p>
+    <h1>{robot.name}</h1>
+    <p class="lede">{answer}</p>
+    <p class="meta">
+      <span>{company ? <a href={`/entreprises/${company.id}/`}>{company.name}</a> : companyName(robot.company_id)}</span>
+      {company && <span>{country(company.country)}</span>}
+      <span>{cat}</span>
+    </p>
     <p class="tags">
       <span class="tag tag-strong">Statut : {status}</span>
       <span class="tag">VÉRIFIÉ LE <time datetime={toDate(checkedAt)?.toISOString()}>{fmtDateShort(checkedAt)}</time></span>
     </p>
-  </div>
+  </Fragment>
   {!robot.stats.indexable && <p class="notice">Fiche en cours de constitution : {robot.stats.fact_count} faits sourcés pour l'instant. Elle n'est pas encore proposée aux moteurs de recherche.</p>}
-  <div class="fiche-top">
-    <p class="answer">{answer}</p>
-    <figure class="fiche-cover">
-      <Cover spec={robotCover(robot)} />
-      <figcaption class="small muted">Pictogramme générique{typeof robot.specs?.height_cm?.value === "number" ? ", à l'échelle de la taille relevée" : ""} : ce n'est pas un dessin du robot.</figcaption>
-    </figure>
-  </div>
+  <dl class="keyfacts" aria-label="L'essentiel en chiffres">
+    {keyFacts.map((k) => <div><dt>{k.name}</dt><dd class={k.known ? undefined : "nc"}>{k.text}</dd></div>)}
+  </dl>
+  <p class="art-note small muted">Illustration du bandeau : pictogramme générique{typeof robot.specs?.height_cm?.value === "number" ? ", à l'échelle de la taille relevée" : ""} ; ce n'est pas un dessin du robot.</p>
 
   <div class="two-col">
     <section aria-labelledby="h-specs">

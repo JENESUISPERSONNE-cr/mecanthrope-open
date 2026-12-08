@@ -2,7 +2,10 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base title="Page introuvable" description="Cette page n'existe pas ou a été déplacée." noindex>
-  <h1>Page introuvable</h1>
-  <p class="lede">Cette adresse ne correspond à aucune page.</p>
-  <p><a href="/">Retour à l'accueil</a> · <a href="/robots/">Fiches robots</a> · <a href="/recherche/">Recherche</a></p>
+  <Fragment slot="head">
+    <p class="kicker">Erreur 404</p>
+    <h1>Page introuvable</h1>
+    <p class="lede">Cette adresse ne correspond à aucune page.</p>
+  </Fragment>
+  <p class="actions"><a class="btn" href="/">Retour à l'accueil</a> <a class="btn btn-secondary" href="/robots/">Fiches robots</a> <a class="btn btn-secondary" href="/recherche/">Recherche</a></p>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
+import EditorialHead from "../../components/EditorialHead.astro";
 import Editorial from "../../components/Editorial.astro";
 import Base from "../../layouts/Base.astro";
 import { guideCover, ogPath } from "../../lib/cover-specs.ts";
@@ -32,6 +33,7 @@ const schema = [
 ];
 ---
 <Base title={data.title} description={data.description} ogType="article" searchable schema={schema} image={image}
-  crumbs={[{ name: "Guides", href: "/guides/" }, { name: data.title }]}>
-  <Editorial kicker="Guide" data={data} html={guide.rendered?.html} cover={guideCover(guide)}><Content /></Editorial>
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: data.title }]} art={guideCover(guide)}>
+  <EditorialHead slot="head" kicker="Guide" data={data} />
+  <Editorial data={data} html={guide.rendered?.html}><Content /></Editorial>
 </Base>

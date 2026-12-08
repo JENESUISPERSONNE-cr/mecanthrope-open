@@ -1,6 +1,7 @@
 ---
 import TrackerPage from "../../../components/TrackerPage.astro";
 import Base from "../../../layouts/Base.astro";
+import { pageCover } from "../../../lib/cover-specs.ts";
 import { SITE } from "../../../lib/site.ts";
 import { isTrackerPublished, isTrackerVisible, loadTracker } from "../../../lib/trackers.ts";
 
@@ -29,8 +30,11 @@ const schema = [
 ];
 ---
 <Base title="Financement des constructeurs de robots humanoïdes : le tracker" description={description} noindex={!published} searchable={published} schema={schema}
-  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Financement" }]}>
-  <h1>Financement des constructeurs de robots humanoïdes</h1>
+  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Financement" }]} art={pageCover("Tracker", "Financement", "bourse")}>
+  <Fragment slot="head">
+    <p class="kicker">Tracker</p>
+    <h1>Financement des constructeurs de robots humanoïdes</h1>
+  </Fragment>
   <p class="notice">Information générale. Cette page n'est pas un conseil en investissement et ne recommande aucun achat ni aucune vente. Investir dans des sociétés non cotées ou des valeurs technologiques comporte un risque de perte en capital. Cette page ne contient aucun lien d'affiliation.</p>
   <TrackerPage id="financement" valueHeading="Montant" showInvestors
     noChart="Pas de graphique : il faut au moins deux levées annoncées avec un montant dans la même devise.">

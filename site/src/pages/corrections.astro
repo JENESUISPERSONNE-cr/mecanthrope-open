@@ -1,12 +1,19 @@
 ---
+import AboutRail from "../components/AboutRail.astro";
 import Base from "../layouts/Base.astro";
 import { readRepoFile, toHtml } from "../lib/markdown.ts";
 const body = readRepoFile("content", "corrections.md").replace(/^# .*\n/, "");
 const description = "Toutes les corrections factuelles apportées aux contenus de Mécanthrope, datées et publiques.";
 ---
 <Base title="Corrections" description={description} crumbs={[{ name: "Corrections" }]}>
-  <article class="prose">
+  <Fragment slot="head">
+    <p class="kicker">Transparence</p>
     <h1>Corrections</h1>
+  </Fragment>
+  <div class="article-layout">
+  <article class="prose">
     <Fragment set:html={toHtml(body)} />
   </article>
+  <AboutRail />
+  </div>
 </Base>

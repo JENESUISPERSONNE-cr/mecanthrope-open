@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import EditorialHead from "../../../../components/EditorialHead.astro";
 import Editorial from "../../../../components/Editorial.astro";
 import Base from "../../../../layouts/Base.astro";
 import { TYPE_LABELS, allArticles, articleSlug, type Article } from "../../../../lib/content.ts";
@@ -40,6 +41,7 @@ const schema = [
 ];
 ---
 <Base title={data.title} description={data.description} ogType="article" searchable schema={schema} image={image}
-  crumbs={[{ name: "Actualités", href: "/actu/" }, { name: data.title }]}>
-  <Editorial kicker={TYPE_LABELS[data.type]} data={data} html={article.rendered?.html} cover={articleCover(article)}><Content /></Editorial>
+  crumbs={[{ name: "Actualités", href: "/actu/" }, { name: data.title }]} art={articleCover(article)}>
+  <EditorialHead slot="head" kicker={TYPE_LABELS[data.type]} data={data} />
+  <Editorial data={data} html={article.rendered?.html}><Content /></Editorial>
 </Base>

@@ -1,0 +1,19 @@
+---
+// Bandeau de tête d'un article ou d'un guide : surtitre, titre, chapô, dates, signature.
+import { fmtDate } from "../lib/format.ts";
+import { SIGNATURE } from "../lib/site.ts";
+interface Props {
+  kicker: string;
+  data: { title: string; description: string; published_at: Date; updated_at?: Date | null };
+}
+const { kicker, data } = Astro.props;
+const updated = data.updated_at && data.updated_at.getTime() !== data.published_at.getTime() ? data.updated_at : null;
+---
+<p class="kicker">{kicker}</p>
+<h1>{data.title}</h1>
+<p class="lede">{data.description}</p>
+<p class="meta">
+  <span>Publié le <time datetime={data.published_at.toISOString()}>{fmtDate(data.published_at)}</time></span>
+  {updated && <span>Mis à jour le <time datetime={updated.toISOString()}>{fmtDate(updated)}</time></span>}
+</p>
+<p class="small muted byline">{SIGNATURE}. <a href="/methode/">Notre méthode</a>.</p>

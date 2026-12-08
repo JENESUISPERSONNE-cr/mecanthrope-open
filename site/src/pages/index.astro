@@ -32,8 +32,8 @@ const wire = [
   ...guides.map((g) => ({ href: `/guides/${g.id}/`, title: g.data.title, kicker: "Guide", date: g.data.updated_at ?? g.data.published_at, timed: false })),
 ]
   .sort((a, b) => b.date.getTime() - a.date.getTime() || Number(b.timed) - Number(a.timed))
-  .slice(0, 7);
-const moreArticles = articles.slice(1, 5);
+  .slice(0, 6);
+const moreArticles = articles.slice(1, 4);
 
 // Sans mesure d'audience, pas de « plus consultés » : les fiches vérifiées le plus récemment, puis les plus complètes.
 const checked = (r: (typeof robots)[number]) => String(r.last_checked_at ?? r.updated_at);
@@ -57,20 +57,50 @@ const schema = [
   },
 ];
 ---
-<Base title={SITE.name} description={SITE.description} schema={schema} home>
+<Base title={SITE.name} description={SITE.description} schema={schema} home art={lead?.cover}>
+  <Fragment slot="head">
+    <h1 class="vh">{HERO.title}</h1>
+    {lead ? (
+      <article class="lead-story">
+        <p class="kicker">À la une · {lead.kicker} · <time datetime={lead.date.toISOString()}>{fmtDate(lead.date)}</time></p>
+        <h2 class="head-title"><a href={lead.href}>{lead.title}</a></h2>
+        <p class="lede">{lead.text}</p>
+        <p class="head-more"><a class="btn" href={lead.href}>Lire l'article</a></p>
+      </article>
+    ) : (
+      <p class="lede">Aucun contenu publié pour l'instant.</p>
+    )}
+  </Fragment>
+
   <div class="front">
     <div>
-      <p class="kicker">{HERO.kicker}</p>
-      <h1 class="vh">{HERO.title}</h1>
-      {lead ? (
-        <article class="lead-story">
-          <a href={lead.href} tabindex="-1" aria-hidden="true"><Cover spec={lead.cover} /></a>
-          <p class="kicker">À la une · {lead.kicker} · <time datetime={lead.date.toISOString()}>{fmtDate(lead.date)}</time></p>
-          <h2 class="h1"><a href={lead.href}>{lead.title}</a></h2>
-          <p class="lede">{lead.text}</p>
-        </article>
-      ) : (
-        <p class="muted">Aucun contenu publié pour l'instant.</p>
+      <div class="pitch">
+        <p class="kicker">{HERO.kicker}</p>
+        <h2>{HERO.title}</h2>
+        <p class="lede">{HERO.lede} <a href="/methode/">Notre méthode</a>.</p>
+      </div>
+      <dl class="trust" aria-label="État de la base">
+        <div><dt>Robots fichés</dt><dd>{robots.length}</dd></div>
+        <div><dt>Faits sourcés</dt><dd>{new Intl.NumberFormat("fr-FR").format(publicFactCount)}</dd></div>
+        <div><dt>Dernière vérification</dt><dd>{lastCheck ? <time datetime={toDate(lastCheck)?.toISOString()}>{fmtDateShort(lastCheck)}</time> : "aucune"}</dd></div>
+        <div><dt>Erreurs au dernier audit</dt><dd>{audit ? `${audit.errors} sur ${audit.sampled}` : "pas encore d'audit"}</dd></div>
+      </dl>
+      {moreArticles.length > 0 && (
+        <section aria-labelledby="h-actu" class="also">
+          <div class="section-head"><h2 id="h-actu">Actualité</h2><a href="/actu/">Tous les articles →</a></div>
+          <ul class="rows">
+            {moreArticles.map((a) => (
+              <li>
+                <a class="row-media" href={articleHref(a)} tabindex="-1" aria-hidden="true"><Cover spec={articleCover(a)} /></a>
+                <div>
+                  <p class="kicker">{TYPE_LABELS[a.data.type]} · <time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></p>
+                  <h3><a href={articleHref(a)}>{a.data.title}</a></h3>
+                  <p>{a.data.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
     <aside class="wire" aria-labelledby="h-fil">
@@ -90,28 +120,6 @@ const schema = [
       <p class="more"><a href="/actu/">Toute l'actualité →</a></p>
     </aside>
   </div>
-
-  <dl class="trust" aria-label="État de la base">
-    <div><dt>Robots fichés</dt><dd>{robots.length}</dd></div>
-    <div><dt>Faits sourcés</dt><dd>{publicFactCount}</dd></div>
-    <div><dt>Dernière vérification</dt><dd>{lastCheck ? <time datetime={toDate(lastCheck)?.toISOString()}>{fmtDateShort(lastCheck)}</time> : "aucune"}</dd></div>
-    <div><dt>Erreurs au dernier audit</dt><dd>{audit ? `${audit.errors} sur ${audit.sampled}` : "pas encore d'audit"}</dd></div>
-  </dl>
-  <div class="pitch">
-    <h2>{HERO.title}</h2>
-    <p class="lede">{HERO.lede} <a href="/methode/">Notre méthode</a>.</p>
-  </div>
-
-  {moreArticles.length > 0 && (
-    <section aria-labelledby="h-actu">
-      <div class="section-head"><h2 id="h-actu">Actualité</h2><a href="/actu/">Tous les articles →</a></div>
-      <ul class="grid">
-        {moreArticles.map((a) => (
-          <Tile href={articleHref(a)} title={a.data.title} cover={articleCover(a)} kicker={TYPE_LABELS[a.data.type]} meta={fmtDate(a.data.published_at)} />
-        ))}
-      </ul>
-    </section>
-  )}
 
   {featuredRobots.length > 0 && (
     <section aria-labelledby="h-robots">
@@ -138,7 +146,7 @@ const schema = [
   <section aria-labelledby="h-outils">
     <div class="section-head"><h2 id="h-outils">Les outils</h2><a href="/outils/">Tous les outils →</a></div>
     <ul class="grid">
-      {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif)} text={t.text} />)}
+      {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif, undefined, "accent")} text={t.text} />)}
     </ul>
   </section>
 

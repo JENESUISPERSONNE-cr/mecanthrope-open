@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 // Rubrique Investir : information générale uniquement (règle 9 de CLAUDE.md). Aucun conseil, aucune appréciation d'une valeur.
 import { getCollection } from "astro:content";
 import Src from "../../components/Src.astro";
@@ -17,10 +18,12 @@ const listed = companies
   .map((c) => ({ c, n: src.ref(c.listing?.fact), models: robots.filter((r) => r.company_id === c.id).length }));
 const description = "Quelles sociétés de la robotique humanoïde sont cotées en bourse, sur quelles places, et où lire leurs documents officiels. Information générale, sans conseil.";
 ---
-<Base title="Investir dans la robotique humanoïde : sociétés cotées et documents officiels" description={description} crumbs={[{ name: "Investir" }]} image={ogPath.page("investir")} searchable>
-  <p class="kicker">Investir</p>
-  <h1>Investir : les sociétés, leurs places de cotation, leurs documents</h1>
-  <p class="lede">Cette rubrique dit qui est coté, où, et renvoie aux documents officiels. Elle ne dit pas quoi acheter.</p>
+<Base title="Investir dans la robotique humanoïde : sociétés cotées et documents officiels" description={description} crumbs={[{ name: "Investir" }]} image={ogPath.page("investir")} searchable art={pageArt("investir")}>
+  <Fragment slot="head">
+    <p class="kicker">Investir</p>
+    <h1>Investir : les sociétés, leurs places de cotation, leurs documents</h1>
+    <p class="lede">Cette rubrique dit qui est coté, où, et renvoie aux documents officiels. Elle ne dit pas quoi acheter.</p>
+  </Fragment>
   <p class="notice"><strong>Information générale, pas un conseil.</strong> Mécanthrope ne recommande l'achat ou la vente d'aucun titre et ne porte aucune appréciation sur une valeur. Investir comporte un risque de perte en capital, qui peut être totale. Les performances passées ne préjugent pas des performances futures. Avant toute décision, lisez les documents officiels de la société et, si besoin, consultez un conseiller en investissements financiers enregistré.</p>
   {AFFILIATE_LINKS.length > 0 && <p class="notice"><strong>Liens affiliés.</strong> Cette page contient des liens rémunérés : nous touchons une commission si vous ouvrez un compte via eux, sans surcoût pour vous. Cela ne modifie ni les faits ni l'ordre des sociétés.</p>}
 

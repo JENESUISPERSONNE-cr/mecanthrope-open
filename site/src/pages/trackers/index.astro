@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 import Base from "../../layouts/Base.astro";
 import { TRACKER_IDS, TRACKER_TITLES, isTrackerVisible } from "../../lib/trackers.ts";
 const description = "Les trackers de Mécanthrope : des tableaux tenus à jour depuis notre base de faits, chaque ligne avec sa source.";
@@ -6,9 +7,12 @@ const description = "Les trackers de Mécanthrope : des tableaux tenus à jour d
 const visible = TRACKER_IDS.filter(isTrackerVisible);
 const planned = ["Prix publics par modèle", "Déploiements chez des clients", "Disponibilité dans l'Union européenne", "Promesses des dirigeants et réalisations"];
 ---
-<Base title="Trackers" description={description} crumbs={[{ name: "Trackers" }]}>
-  <h1>Trackers</h1>
-  <p class="lede">Des tableaux générés depuis la base de faits. Chaque ligne renvoie à sa source.</p>
+<Base title="Trackers" description={description} crumbs={[{ name: "Trackers" }]} art={pageArt("trackers")}>
+  <Fragment slot="head">
+    <p class="kicker">Trackers</p>
+    <h1>Trackers</h1>
+    <p class="lede">Des tableaux générés depuis la base de faits. Chaque ligne renvoie à sa source.</p>
+  </Fragment>
   {visible.length === 0 ? (
     <p class="muted">Aucun tracker publié pour l'instant.</p>
   ) : (

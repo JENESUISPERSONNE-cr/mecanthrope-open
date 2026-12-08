@@ -12,6 +12,9 @@ import { DEMO, QUOTE, SHOW_ALL, SHOW_DRAFTS, registryPrice, robots, toEur } from
 import { newsletterEnabled } from "../lib/publication.ts";
 import { jsonLd } from "../lib/format.ts";
 import { NAV, SITE } from "../lib/site.ts";
+import Cover from "../components/Cover.astro";
+import { headArt } from "../lib/cover-specs.ts";
+import type { CoverSpec } from "../lib/covers.ts";
 
 interface Crumb {
   name: string;
@@ -32,8 +35,11 @@ interface Props {
   image?: string;
   /** Pleine largeur : la page gère elle-même ses conteneurs (accueil). */
   wide?: boolean;
+  /** Illustration du bandeau de tête (affichée seulement si la page remplit le slot « head »). */
+  art?: CoverSpec;
 }
-const { title, description, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false } = Astro.props;
+const { title, description, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false, art } = Astro.props;
+const hasHead = Astro.slots.has("head");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (href: string) => new URL(href, Astro.site).href;
 const fullTitle = home ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
@@ -118,7 +124,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
         </div>
       </div>
     )}
-    <header class="site-header">
+    <header class="site-header dark-zone">
       <div class="wrap">
         <a class="brand" href="/">{SITE.name}</a>
         <nav class="site-nav" aria-label="Navigation principale">
@@ -130,31 +136,68 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
         {newsletterEnabled() && <a class="btn" href="/newsletter/">Recevoir la newsletter</a>}
       </div>
     </header>
-    <main id="contenu" class={wide ? "wide" : "wrap"} data-pagefind-body={searchable ? "" : undefined}>
-      {crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="Fil d'Ariane" data-pagefind-ignore>
-          <ol>
-            {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
-          </ol>
-        </nav>
+    <main id="contenu" data-pagefind-body={searchable ? "" : undefined}>
+      {hasHead && (
+        <div class="page-head dark-zone">
+          <div class="wrap">
+            {crumbs.length > 0 && (
+              <nav class="crumbs" aria-label="Fil d'Ariane" data-pagefind-ignore>
+                <ol>
+                  {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+                </ol>
+              </nav>
+            )}
+            <div class={art ? "page-head-grid" : undefined}>
+              <div class="page-head-text"><slot name="head" /></div>
+              {art && <div class="page-head-art" data-pagefind-ignore><Cover spec={headArt(art)} /></div>}
+            </div>
+          </div>
+        </div>
       )}
-      <slot />
+      <div class={wide ? "main-body" : "wrap main-body"}>
+        {!hasHead && crumbs.length > 0 && (
+          <nav class="crumbs" aria-label="Fil d'Ariane" data-pagefind-ignore>
+            <ol>
+              {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+            </ol>
+          </nav>
+        )}
+        <slot />
+      </div>
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer dark-zone">
       <div class="wrap">
-        <p>Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre charte et notre méthode</a>.</p>
-        <ul>
-          <li><a href="/methode/">Méthode</a></li>
-          <li><a href="/corrections/">Corrections</a></li>
-          <li><a href="/outils/">Outils</a></li>
-          <li><a href="/donnees/">Données ouvertes</a></li>
-          <li><a href="/glossaire/">Glossaire</a></li>
-          <li><a href="/recherche/">Recherche</a></li>
-          <li><a href="/rss.xml">Flux RSS</a></li>
-          <li><a href="/mentions-legales/">Mentions légales</a></li>
-          <li><a href="/confidentialite/">Confidentialité</a></li>
-          <li><a href={`mailto:${SITE.email}`}>Signaler une erreur</a></li>
-        </ul>
+        <div class="footer-grid">
+          <div class="footer-about">
+            <p class="brand" aria-hidden="true">{SITE.name}</p>
+            <p>{SITE.tagline}.</p>
+            <p>Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre charte et notre méthode</a>.</p>
+          </div>
+          <nav aria-label="Rubriques">
+            <h2>Rubriques</h2>
+            <ul>{NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+          </nav>
+          <nav aria-label="Données et outils">
+            <h2>Données</h2>
+            <ul>
+              <li><a href="/outils/">Outils</a></li>
+              <li><a href="/donnees/">Données ouvertes</a></li>
+              <li><a href="/glossaire/">Glossaire</a></li>
+              <li><a href="/recherche/">Recherche</a></li>
+              <li><a href="/rss.xml">Flux RSS</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="À propos">
+            <h2>À propos</h2>
+            <ul>
+              <li><a href="/methode/">Méthode</a></li>
+              <li><a href="/corrections/">Corrections</a></li>
+              <li><a href="/mentions-legales/">Mentions légales</a></li>
+              <li><a href="/confidentialite/">Confidentialité</a></li>
+              <li><a href={`mailto:${SITE.email}`}>Signaler une erreur</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   </body>

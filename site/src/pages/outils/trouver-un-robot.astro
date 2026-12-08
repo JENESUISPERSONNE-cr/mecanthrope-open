@@ -1,4 +1,5 @@
 ---
+import { pageArt } from "../../lib/cover-specs.ts";
 // Filtre des fiches. Sans JavaScript, toutes les fiches restent affichées.
 import Tile from "../../components/Tile.astro";
 import Base from "../../layouts/Base.astro";
@@ -16,10 +17,12 @@ const stages = Object.keys(LABELS.lifecycle).filter((k) => robots.some((r) => r.
 const makers = [...new Set(robots.map((r) => r.company_id))].sort((a, b) => companyName(a).localeCompare(companyName(b), "fr"));
 ---
 <Base title="Trouver un robot humanoïde : filtre par prix, statut, catégorie" description={description} image={ogPath.page("trouver-un-robot")}
-  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Trouver un robot" }]}>
-  <p class="kicker">Outil</p>
-  <h1>Trouver un robot</h1>
-  <p class="lede">{robots.length} fiches publiées. Le statut est notre classement, expliqué dans <a href="/methode/">la méthode</a> ; le prix est le prix public relevé chez le constructeur, converti en euros au taux de la BCE.</p>
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Trouver un robot" }]} art={pageArt("trouver-un-robot")}>
+  <Fragment slot="head">
+    <p class="kicker">Outil</p>
+    <h1>Trouver un robot</h1>
+    <p class="lede">{robots.length} fiches publiées. Le statut est notre classement, expliqué dans <a href="/methode/">la méthode</a> ; le prix est le prix public relevé chez le constructeur, converti en euros au taux de la BCE.</p>
+  </Fragment>
   <div class="tool" style="max-width:none">
     <form id="filtre" onsubmit="return false">
       <div class="field"><label for="f-cat">Catégorie</label><select id="f-cat"><option value="">Toutes</option>{cats.map((c) => <option value={c}>{label("category", c)}</option>)}</select></div>

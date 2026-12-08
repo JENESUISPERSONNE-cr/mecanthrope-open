@@ -1,4 +1,5 @@
 ---
+import { pageCover } from "../../lib/cover-specs.ts";
 import ArticleItem from "../../components/ArticleItem.astro";
 import Refs from "../../components/Refs.astro";
 import RobotCard from "../../components/RobotCard.astro";
@@ -55,14 +56,18 @@ const links = [
 ].filter((l): l is [string, string] => typeof l[1] === "string");
 ---
 <Base title={`${company.name} : robots, financement, chiffres clés`} description={answer} searchable schema={schema}
-  crumbs={[{ name: "Entreprises", href: "/entreprises/" }, { name: company.name }]}>
-  <h1>{company.name}</h1>
-  <p class="meta">
-    <span>{country(company.country)}</span>
-    {roles && <span>{roles}</span>}
-    <span>Dernière vérification : <time datetime={String(company.last_checked_at ?? company.updated_at)}>{fmtDate(company.last_checked_at ?? company.updated_at)}</time></span>
-  </p>
-  <p class="answer">{answer}</p>
+  crumbs={[{ name: "Entreprises", href: "/entreprises/" }, { name: company.name }]} art={pageCover("Entreprise", company.name, "monde")}>
+  <Fragment slot="head">
+    <p class="kicker">Entreprise</p>
+    <h1>{company.name}</h1>
+    <p class="lede">{answer}</p>
+    <p class="meta">
+      <span>{country(company.country)}</span>
+      {roles && <span>{roles}</span>}
+      <span>Dernière vérification : <time datetime={String(company.last_checked_at ?? company.updated_at)}>{fmtDate(company.last_checked_at ?? company.updated_at)}</time></span>
+    </p>
+  </Fragment>
+
 
   <section aria-labelledby="h-cles">
     <h2 id="h-cles">Chiffres clés</h2>

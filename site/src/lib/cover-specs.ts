@@ -1,21 +1,28 @@
 // Ce que montre la couverture de chaque contenu. Uniquement des valeurs déjà publiées sur la page.
 import type { CollectionEntry } from "astro:content";
 import { TYPE_LABELS, articleHref, type Article } from "./content.ts";
-import { type CoverSpec, type Motif, motifFromCategory, motifFromSlug } from "./covers.ts";
+import { type CoverSpec, type Motif, type Tone, motifFromCategory, motifFromSlug } from "./covers.ts";
 import { QUOTE, companyName, label, registryPrice, robotById, type Robot } from "./data.ts";
 import { fmtDate, fmtDateShort } from "./format.ts";
+import { PAGE_COVERS } from "./site.ts";
 
 const plain = (s: string) => s.replace(/[  ]/g, " ");
 const amount = (n: number, currency: string) => plain(`${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(n)} ${currency}`);
 
+const CATEGORY_MARK: Partial<Record<Motif, string>> = { bipede: "Bipède", roues: "À roues", buste: "Buste", quadrupede: "Quadrupède" };
+
 export function robotCover(robot: Robot): CoverSpec {
   const price = registryPrice(robot);
+  const motif = motifFromCategory(robot.category);
   const height = robot.specs?.height_cm?.value;
   const checked = robot.last_checked_at ?? robot.updated_at;
   return {
     kicker: `Fiche robot · ${companyName(robot.company_id)}`,
     title: robot.name,
-    motif: motifFromCategory(robot.category),
+    motif,
+    mark: CATEGORY_MARK[motif],
+    // Grande valeur de l'illustration : le prix public chiffré, quand il est dans la base.
+    big: price && price !== QUOTE ? amount(price.amount, price.currency) : undefined,
     heightCm: typeof height === "number" ? height : undefined,
     chips: [label("lifecycle", robot.lifecycle), ...(price === QUOTE ? [QUOTE] : price ? [amount(price.amount, price.currency)] : [])],
     foot: plain(`Vérifiée le ${fmtDateShort(checked)}`),
@@ -25,6 +32,8 @@ export function robotCover(robot: Robot): CoverSpec {
 export function guideCover(guide: CollectionEntry<"guides">): CoverSpec {
   return {
     kicker: "Guide",
+    tone: "paper",
+    mark: "Guide",
     title: guide.data.title,
     motif: motifFromSlug(guide.id),
     foot: plain(`Mis à jour le ${fmtDate(guide.data.updated_at ?? guide.data.published_at)}`),
@@ -37,13 +46,17 @@ export function articleCover(article: Article): CoverSpec {
   const motif: Motif = article.data.type === "flash" ? "fil" : robot ? motifFromCategory(robot.category) : motifFromSlug(article.id);
   return {
     kicker: TYPE_LABELS[article.data.type],
+    tone: article.data.type === "flash" ? "accent" : "dark",
+    mark: article.data.type === "flash" ? "Flash" : "Actu",
     title: article.data.title,
     motif: motif === "registre" ? "fil" : motif,
     foot: plain(fmtDate(article.data.published_at)),
   };
 }
 
-export const pageCover = (kicker: string, title: string, motif: Motif, foot?: string): CoverSpec => ({ kicker, title, motif, foot });
+export const pageCover = (kicker: string, title: string, motif: Motif, foot?: string, tone: Tone = "dark"): CoverSpec => ({ kicker, title, motif, foot, tone, mark: kicker });
+/** Illustration d'un bandeau de tête : toujours sombre, comme le bandeau. */
+export const headArt = (spec: CoverSpec): CoverSpec => ({ ...spec, tone: "dark" });
 
 /** Adresse de l'image de partage (PNG) d'un contenu. */
 export const ogPath = {
@@ -53,3 +66,6 @@ export const ogPath = {
   article: (a: Article) => `/og${articleHref(a).replace(/\/$/, "")}.png`,
   page: (slug: string) => `/og/pages/${slug}.png`,
 };
+
+/** Illustration du bandeau de tête d'une page de rubrique. */
+export const pageArt = (slug: keyof typeof PAGE_COVERS): CoverSpec => pageCover(PAGE_COVERS[slug].kicker, PAGE_COVERS[slug].title, PAGE_COVERS[slug].motif);
