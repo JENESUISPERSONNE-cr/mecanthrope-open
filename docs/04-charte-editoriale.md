@@ -16,7 +16,7 @@ Les contenus de Mécanthrope sont produits avec Claude, un modèle d'intelligenc
 2. **Chaque fait est enregistré** dans une base avec son adresse d'origine et sa date de consultation.
 3. **Un article n'est écrit qu'à partir de ces faits.** Nous ne réécrivons pas les articles d'autres médias. Quand un confrère est à l'origine d'une information, nous le citons et renvoyons vers lui.
 4. **Une seconde vérification indépendante** rouvre chaque source et contrôle chaque chiffre avant publication.
-5. **Un humain relit** les sujets sensibles : sécurité, mises en cause, investissement, informations non confirmées.
+5. **Les sujets sensibles ne sont pas publiés automatiquement** : mise en cause d'une personne ou d'une entreprise, accident, rumeur sans source primaire, sujet militaire. Ils restent en attente. Une affirmation que la vérification ne confirme pas est retirée.
 
 ### Notre vocabulaire
 

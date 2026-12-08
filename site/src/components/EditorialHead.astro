@@ -16,4 +16,4 @@ const updated = data.updated_at && data.updated_at.getTime() !== data.published_
   <span>Publié le <time datetime={data.published_at.toISOString()}>{fmtDate(data.published_at)}</time></span>
   {updated && <span>Mis à jour le <time datetime={updated.toISOString()}>{fmtDate(updated)}</time></span>}
 </p>
-<p class="small muted byline">{SIGNATURE}. <a href="/methode/">Notre méthode</a>.</p>
+<p class="byline">{SIGNATURE}. <a href="/methode/">Notre méthode</a>.</p>

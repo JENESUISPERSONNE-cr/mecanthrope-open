@@ -4,7 +4,6 @@ import SourceList from "../../components/SourceList.astro";
 import Base from "../../layouts/Base.astro";
 import { LABELS, QUOTE, Sources, comparePairs, companyName, hasAmount, headlinePrice, isClaim, isQuote, label, money, type Robot, type Sourced } from "../../lib/data.ts";
 import { NC, NV, fmtDate, fmtNum, fmtValue } from "../../lib/format.ts";
-import { SITE } from "../../lib/site.ts";
 
 export function getStaticPaths() {
   return comparePairs().map(([a, b]) => ({ params: { pair: `${a.id}-vs-${b.id}` }, props: { a, b } }));
@@ -86,5 +85,5 @@ const description = `${a.name} (${companyName(a.company_id)}) et ${b.name} (${co
     </table>
   </div>
   <SourceList facts={src.list()} />
-  <p class="box small">Comparaison générée depuis la base de faits de Mécanthrope, produite avec l'IA Claude sous la responsabilité de {SITE.director}. L'ordre et le contenu ne dépendent d'aucun partenariat commercial. <a href="/methode/">Notre méthode</a>.</p>
+  <p class="box small">Comparaison générée depuis la base de faits de Mécanthrope. L'ordre et le contenu ne dépendent d'aucun partenariat commercial. <a href="/methode/">Notre méthode</a>.</p>
 </Base>

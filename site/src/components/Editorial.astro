@@ -5,7 +5,7 @@ import SourceList from "./SourceList.astro";
 import { annotationsToLinks } from "../lib/annotations.ts";
 import { companyById, facts as allFacts, robotById } from "../lib/data.ts";
 import { fmtDate } from "../lib/format.ts";
-import { SIGNATURE, SITE } from "../lib/site.ts";
+import { SITE } from "../lib/site.ts";
 import type { Fact } from "../../../scripts/lib/io.ts";
 interface Props {
   /** Texte rendu de l'entrée : ses annotations [^f:…] deviennent des appels de note vers la liste des sources. */
@@ -63,7 +63,7 @@ const toc = [...(body ?? "").matchAll(/<h2[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/
     )}
     <div class="article-body">{body ? <Fragment set:html={body} /> : <slot />}</div>
     <SourceList facts={sources} />
-    <p class="small muted">Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a> · <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}`}>Signaler une erreur</a>.</p>
+    <p class="small muted"><a href="/methode/">Notre méthode</a> · <a href="/corrections/">Corrections</a> · <a href={`mailto:${SITE.email}`}>Signaler une erreur</a></p>
   </article>
   <aside class="article-rail" data-pagefind-ignore>
     {toc.length > 0 && (

@@ -191,8 +191,10 @@ sup.ref a { text-decoration: none; padding: 0 0.15em; font-size: 0.8em; color: v
 .rail-toc ol { counter-reset: toc; }
 .rail-toc li { counter-increment: toc; display: grid; grid-template-columns: 28px minmax(0, 1fr); }
 .rail-toc li::before { content: counter(toc, decimal-leading-zero); font: 500 12px/1.75 var(--mono); color: var(--accent); }
-.byline { margin: 12px 0 0; }
-.byline a { color: var(--muted); }
+/* Mention de production par IA : présente sur chaque page (pied), et en signature sous le chapô des articles et guides. Petite, sans répétition. */
+.byline { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); opacity: 0.8; }
+.byline a { color: inherit; }
+.footer-about .ai-note { font-size: 12px; opacity: 0.8; }
 
 /* Listes */
 .list { list-style: none; padding: 0; margin: 0 0 24px; }

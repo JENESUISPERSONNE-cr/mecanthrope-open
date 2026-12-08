@@ -288,7 +288,7 @@ const schema = [
           <div><dt>Faits sourcés</dt><dd>{robot.stats.fact_count}</dd></div>
           <div><dt>Champs renseignés</dt><dd>{Math.round(robot.stats.completeness * 100)} %</dd></div>
         </dl>
-        <p class="small">Les corrections factuelles sont listées sur la page <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${robot.name}`)}`}>Signaler une erreur</a>.</p>
+        <p class="small"><a href="/methode/">Notre méthode</a>. Les corrections factuelles sont listées sur la page <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${robot.name}`)}`}>Signaler une erreur</a>.</p>
       </section>
       </div>
     </aside>
@@ -296,5 +296,4 @@ const schema = [
 
   <SourceList facts={src.list()} />
 
-  <p class="small muted prose-wide">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>.</p>
 </Base>
