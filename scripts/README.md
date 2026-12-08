@@ -12,6 +12,7 @@ Installation : `npm ci`. Tout lancer : `npm run check`.
 | `npm run rates:fetch` | `currency.ts fetch` | Télécharge les taux de référence de la BCE et les enregistre dans `data/rates/AAAA-MM-JJ.json`. `-- --date AAAA-MM-JJ` pour un jour des 90 derniers. |
 | `npm run convert -- 16000 USD` | `currency.ts convert` | Convertit en euros avec le dernier taux enregistré à la date demandée (`--date`) ou avant. Rend le taux, sa date et sa source. |
 | `npm run chart -- spec.json sortie.svg` | `charts.ts` | Génère un graphique SVG (barres ou courbe) depuis un fichier de données. La source est obligatoire. |
+| `npm run export:public -- <dossier>` | `export-public.ts` | Écrit dans `<dossier>` la copie publique du dépôt (`mecanthrope-open`) : code, contenus publiés, robots qui ont une fiche validée, faits cités, sans notes ni commentaires internes. Gabarits de licence et de README dans `export-public/`. Outil du dépôt de travail : il ne sort pas dans la copie. |
 | `npm test` | `tests/` | Tests des scripts. |
 
 Tous les scripts de contrôle acceptent `--root <dossier>` et sortent avec le code 1 s'il y a un écart.

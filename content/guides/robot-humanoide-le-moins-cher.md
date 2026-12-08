@@ -31,7 +31,7 @@ L'ordre du tableau suit ce montant en euros. C'est un ordre de chiffres, pas un 
 | [1X NEO](/robots/1x-neo/), formule Early Access | 20 000 USD [^f:f-20261208-nxkovk] | environ 18 408 € (taux BCE du 07/12/2026) | Non précisé dans notre relevé | Commercialisé |
 | [NEURA 4NE1 Mini](/robots/neura-4ne1-mini/), Standard | 19 999 EUR, prix estimé [^f:f-20261208-u6kvb9] | déjà en euros | Hors taxes et hors expédition [^f:f-20261208-u6kvb9] | Précommande |
 
-Parmi les prix retenus dans nos 43 fiches publiées, le prix d'achat le plus bas est celui du R1 AIR, en dollars comme en yuans [^f:f-20261208-r1prc1] [^f:f-20261208-r1prc4]. Aucun prix d'achat en euros de nos fiches n'est inférieur à celui du 4NE1 Mini Standard [^f:f-20261208-u6kvb9]. Les modèles vendus sur devis ou sans prix publié ne figurent pas dans ce classement : leur prix nous est inconnu.
+Parmi les prix retenus dans nos 42 fiches publiées, le prix d'achat le plus bas est celui du R1 AIR, en dollars comme en yuans [^f:f-20261208-r1prc1] [^f:f-20261208-r1prc4]. Aucun prix d'achat en euros de nos fiches n'est inférieur à celui du 4NE1 Mini Standard [^f:f-20261208-u6kvb9]. Les modèles vendus sur devis ou sans prix publié ne figurent pas dans ce classement : leur prix nous est inconnu.
 
 Le premier prix au-dessus du seuil est celui du [LimX Oli](/robots/limx-oli/) : 158 000 CNY, prix de départ écrit « 15.8 万元起 », dans un communiqué du 30 juillet 2025, soit environ 21 816 € (taux BCE du 07/12/2026, et non de juillet 2025) [^f:f-20261208-0gz66w].
 
@@ -87,6 +87,8 @@ Pour le R1, la frise de lancement d'Unitree donnait environ 25 kg [^f:f-20261208
 - Le prix du R1 EDU, que la page produit n'affiche pas, et le montant des devis du G1 EDU.
 
 Les levées de fonds des constructeurs sont suivies à part, dans le [tracker du financement](/trackers/financement/).
+
+Correction du 08/12/2026 : dans la phrase qui donne le prix d'achat du R1 AIR comme le plus bas des prix retenus [^f:f-20261208-r1prc1] [^f:f-20261208-r1prc4], le guide indiquait « nos 43 fiches publiées » ; nous publions 42 fiches, la fiche Leju KUAVO 5 ayant été retirée le 8 décembre 2026, et le nombre est corrigé.
 
 ## Sources
 

@@ -4,8 +4,8 @@ aliases: [ "逐际动力 LimX Oli" ]
 company_id: limx
 category: humanoide-bipede
 target_use: [ recherche ]
-lifecycle: precommande
-lifecycle_fact: f-20261208-mbnbbd
+lifecycle: commercialise
+lifecycle_fact: f-20261208-7pugl1
 announced_on: { value: "2025-07-30", fact: f-20261208-rhi3oi }
 specs:
   height_cm: { value: 165, unit: cm, fact: f-20261208-e4tz6d }
@@ -18,8 +18,9 @@ specs:
   sdk_open: { value: true, fact: f-20261208-qcb155 }
 prices:
   - { kind: precommande, amount: 158000, currency: CNY, as_of: "2025-07-30", fact: f-20261208-0gz66w }
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-9zn76y }
 autonomy_notes:
   - { value: "Fully Autonomous Tennis Ball Picks Up & Tosses (titre, vidéo non visionnée)", fact: f-20261208-ku2wei }
 official_url: https://www.limxdynamics.com/en/products/oli
-updated_at: 2026-12-08T18:00:00+01:00
-last_checked_at: 2026-12-08T18:00:00+01:00
+updated_at: 2026-12-08T17:45:00+01:00
+last_checked_at: 2026-12-08T17:45:00+01:00

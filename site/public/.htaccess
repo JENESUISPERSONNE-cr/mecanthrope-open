@@ -7,14 +7,14 @@ RewriteEngine On
 
 # Une seule adresse : https://mecanthrope.fr (sans www).
 RewriteCond %{HTTP_HOST} ^www\.mecanthrope\.fr$ [NC]
-RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=302,L]
+RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=301,L]
 
 # HTTPS partout (activé le 2026-12-08, certificat servi par OVH). Le dossier de validation du certificat reste en HTTP.
-# Redirections temporaires (302) le temps de l'observation ; à passer en 301 ensuite.
+# Redirections permanentes (301) depuis le 2026-12-08 au soir, après une journée d'observation en 302.
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=302,L]
+RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=301,L]
 
 # Le dépôt Git du déploiement n'est jamais servi.
 RedirectMatch 404 /\.git

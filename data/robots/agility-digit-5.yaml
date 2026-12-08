@@ -8,8 +8,8 @@ category: humanoide-bipede
 target_use:
   - industrie
   - logistique
-lifecycle: precommande
-lifecycle_fact: f-20261208-g5r016
+lifecycle: concept
+lifecycle_fact: f-20261208-g5r020
 announced_on:
   value: "2026-09-15"
   fact: f-20261208-g5r001
@@ -49,6 +49,6 @@ autonomy_notes:
   - value: "« will be capable of operating autonomously during normal work » (annoncé, au futur ; pendentif de supervision en recours manuel)"
     fact: f-20261208-g5r025
 official_url: https://www.agilityrobotics.com/solutions/digit-5
-updated_at: "2026-12-08T17:00:00+01:00"
-last_checked_at: "2026-12-08T17:00:00+01:00"
+updated_at: "2026-12-08T19:58:00+01:00"
+last_checked_at: "2026-12-08T19:58:00+01:00"
 completeness: 0.5
