@@ -1,0 +1,26 @@
+---
+import type { Fact } from "../../../scripts/lib/io.ts";
+import { label } from "../lib/data.ts";
+import { fmtDateShort } from "../lib/format.ts";
+interface Props {
+  facts: Fact[];
+  heading?: string;
+}
+const { facts, heading = "Sources" } = Astro.props;
+---
+<section aria-labelledby="sources-titre">
+  <h2 id="sources-titre">{heading}</h2>
+  {facts.length === 0 ? (
+    <p class="muted">Aucune source enregistrée pour cette page.</p>
+  ) : (
+    <ol class="sources">
+      {facts.map((f, i) => (
+        <li id={`source-${i + 1}`}>
+          <a href={String(f.source_url)} rel="noopener nofollow">{String(f.source_name)}</a>
+          {" "}— {label("status", String(f.status))}, consulté le {fmtDateShort(f.retrieved_at)}
+          {typeof f.archive_url === "string" && <>{" "}(<a href={f.archive_url} rel="noopener nofollow">copie archivée</a>)</>}
+        </li>
+      ))}
+    </ol>
+  )}
+</section>

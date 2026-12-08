@@ -1,0 +1,27 @@
+---
+import { getCollection } from "astro:content";
+import Tile from "../../components/Tile.astro";
+import Base from "../../layouts/Base.astro";
+import { guideCover, ogPath } from "../../lib/cover-specs.ts";
+import { fmtDate } from "../../lib/format.ts";
+const guides = (await getCollection("guides")).sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"));
+const description = "Les guides de référence de Mécanthrope : comprendre, acheter, suivre le marché et la réglementation des robots humanoïdes.";
+const schema = [{
+  "@context": "https://schema.org", "@type": "ItemList", name: "Guides Mécanthrope",
+  itemListElement: guides.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.data.title, url: new URL(`/guides/${g.id}/`, Astro.site).href })),
+}];
+---
+<Base title="Guides" description={description} crumbs={[{ name: "Guides" }]} schema={schema} image={ogPath.page("guides")}>
+  <p class="kicker">Guides</p>
+  <h1>Guides</h1>
+  <p class="lede">Des pages de référence, mises à jour plutôt que republiées.</p>
+  {guides.length === 0 ? (
+    <p class="muted">Aucun guide publié pour l'instant.</p>
+  ) : (
+    <ul class="grid grid-3" style="margin-top:32px">
+      {guides.map((g) => (
+        <Tile href={`/guides/${g.id}/`} title={g.data.title} cover={guideCover(g)} text={g.data.description} meta={`Mis à jour le ${fmtDate(g.data.updated_at ?? g.data.published_at)}`} level="h2" />
+      ))}
+    </ul>
+  )}
+</Base>

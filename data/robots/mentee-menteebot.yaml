@@ -1,0 +1,18 @@
+id: mentee-menteebot
+name: MenteeBot
+aliases: [ Mentee ]
+company_id: mentee
+category: humanoide-bipede
+target_use: [ domicile, logistique, industrie ]
+lifecycle: prototype
+lifecycle_fact: f-20261208-mnbv01
+specs:
+  height_cm: { value: 175, unit: cm, fact: f-20261208-mnbh01 }
+  weight_kg: { value: 70, unit: kg, fact: f-20261208-mnbw01 }
+  degrees_of_freedom: { value: 40, fact: f-20261208-mnbd01 }
+  payload_kg: { value: 25, unit: kg, fact: f-20261208-mnbp01 }
+autonomy_notes:
+  - { value: "deployments intended to operate autonomously without teleoperation", fact: f-20261208-mnba01 }
+official_url: https://www.menteebot.com/bot/
+updated_at: 2026-12-08T17:00:00+01:00
+last_checked_at: 2026-12-08T17:00:00+01:00

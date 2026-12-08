@@ -1,0 +1,19 @@
+---
+import Tile from "../../components/Tile.astro";
+import Base from "../../layouts/Base.astro";
+import { ogPath, pageCover } from "../../lib/cover-specs.ts";
+import { TOOLS } from "../../lib/site.ts";
+const description = "Les outils gratuits de Mécanthrope : comparer deux robots humanoïdes, filtrer les fiches, convertir un prix en euros, calculer un coût horaire.";
+const schema = [{
+  "@context": "https://schema.org", "@type": "ItemList", name: "Outils Mécanthrope",
+  itemListElement: TOOLS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: new URL(t.href, Astro.site).href })),
+}];
+---
+<Base title="Outils : comparer, filtrer, convertir, calculer" description={description} crumbs={[{ name: "Outils" }]} schema={schema} image={ogPath.page("outils")}>
+  <p class="kicker">Outils</p>
+  <h1>Les outils</h1>
+  <p class="lede">Gratuits, sans inscription. Ils s'appuient sur les mêmes faits sourcés que nos fiches ; quand un calcul repose sur vos hypothèses, c'est écrit.</p>
+  <ul class="grid" style="margin-top:32px">
+    {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif)} text={t.text} level="h2" />)}
+  </ul>
+</Base>

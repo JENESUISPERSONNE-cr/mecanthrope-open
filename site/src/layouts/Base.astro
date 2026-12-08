@@ -1,0 +1,161 @@
+---
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-ext-400.css";
+import "@fontsource/ibm-plex-sans/latin-ext-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
+import "../styles/global.css";
+import { DEMO, QUOTE, SHOW_ALL, SHOW_DRAFTS, registryPrice, robots, toEur } from "../lib/data.ts";
+import { newsletterEnabled } from "../lib/publication.ts";
+import { jsonLd } from "../lib/format.ts";
+import { NAV, SITE } from "../lib/site.ts";
+
+interface Crumb {
+  name: string;
+  href?: string;
+}
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Fil d'Ariane, sans l'accueil (ajouté automatiquement). */
+  crumbs?: Crumb[];
+  schema?: Record<string, unknown>[];
+  ogType?: "website" | "article";
+  /** Le contenu principal entre dans l'index de recherche. */
+  searchable?: boolean;
+  home?: boolean;
+  /** Image de partage (PNG 1200 × 630), chemin absolu du site. Par défaut : celle du site. */
+  image?: string;
+  /** Pleine largeur : la page gère elle-même ses conteneurs (accueil). */
+  wide?: boolean;
+}
+const { title, description, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const abs = (href: string) => new URL(href, Astro.site).href;
+const fullTitle = home ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
+const trail: Crumb[] = [{ name: "Accueil", href: "/" }, ...crumbs];
+const graph = [
+  ...schema,
+  ...(crumbs.length
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: trail.map((c, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c.name,
+            item: abs(c.href ?? Astro.url.pathname),
+          })),
+        },
+      ]
+    : []),
+];
+// Bandeau des prix publics : les mêmes prix sourcés que le registre, du moins cher au plus cher.
+const ticker = robots
+  .map((r) => ({ r, p: registryPrice(r) }))
+  .flatMap(({ r, p }) => (p && p !== QUOTE ? [{ r, p, eur: toEur(p.amount, p.currency, p.as_of)?.eur ?? Number.POSITIVE_INFINITY }] : []))
+  .sort((a, b) => a.eur - b.eur)
+  .slice(0, 14)
+  .map(({ r, p }) => ({ href: `/robots/${r.id}/`, name: r.name, price: `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(p.amount)} ${p.currency}` }));
+const ogImage = abs(image);
+const publisher = {
+  "@context": "https://schema.org",
+  "@type": "NewsMediaOrganization",
+  "@id": abs("/#organisation"),
+  name: SITE.name,
+  url: abs("/"),
+  logo: { "@type": "ImageObject", url: abs("/logo.png"), width: 512, height: 512 },
+  description: SITE.description,
+  publishingPrinciples: abs("/methode/"),
+  correctionsPolicy: abs("/corrections/"),
+  parentOrganization: { "@type": "Organization", name: SITE.publisher },
+};
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" : undefined);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex || SHOW_ALL ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
+    {home && <meta name="msvalidate.01" content="38C880F9415C8A4BCBAF9236593F0A7B" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — actualités`} href="/rss.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    {[publisher, ...graph].map((g) => <script type="application/ld+json" set:html={jsonLd(g)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    {DEMO && <p class="demo-banner" data-pagefind-ignore>Mode démonstration : toutes les données affichées sont fictives.</p>}
+    {SHOW_DRAFTS && !DEMO && <p class="demo-banner" data-pagefind-ignore>Mode brouillon : des contenus non validés sont affichés. Ne pas mettre en ligne.</p>}
+    {ticker.length > 0 && (
+      <div class="ticker" data-pagefind-ignore>
+        <div class="wrap">
+          <span class="ticker-label">Prix publics relevés</span>
+          <ul>{ticker.map((t) => <li><a href={t.href}><span>{t.name}</span> <b>{t.price}</b></a></li>)}</ul>
+        </div>
+      </div>
+    )}
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{SITE.name}</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <ul>
+            {NAV.map((item) => <li><a href={item.href} aria-current={current(item.href)}>{item.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="nav-search" href="/recherche/">Recherche</a>
+        {newsletterEnabled() && <a class="btn" href="/newsletter/">Recevoir la newsletter</a>}
+      </div>
+    </header>
+    <main id="contenu" class={wide ? "wide" : "wrap"} data-pagefind-body={searchable ? "" : undefined}>
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Fil d'Ariane" data-pagefind-ignore>
+          <ol>
+            {trail.map((c) => <li>{c.href ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre charte et notre méthode</a>.</p>
+        <ul>
+          <li><a href="/methode/">Méthode</a></li>
+          <li><a href="/corrections/">Corrections</a></li>
+          <li><a href="/outils/">Outils</a></li>
+          <li><a href="/donnees/">Données ouvertes</a></li>
+          <li><a href="/glossaire/">Glossaire</a></li>
+          <li><a href="/recherche/">Recherche</a></li>
+          <li><a href="/rss.xml">Flux RSS</a></li>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+          <li><a href={`mailto:${SITE.email}`}>Signaler une erreur</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

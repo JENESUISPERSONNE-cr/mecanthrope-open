@@ -1,0 +1,22 @@
+id: agibot-a3-ultra
+name: AGIBOT A3 Ultra
+company_id: agibot
+category: humanoide-bipede
+target_use:
+  - accueil
+  - recherche
+  - education
+  - divertissement
+lifecycle: commercialise
+lifecycle_fact: f-20261208-auprc1
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-auprc1 }
+specs:
+  height_cm: { value: 174, unit: cm, fact: f-20261208-auhgt1 }
+  weight_kg: { value: 60, unit: kg, fact: f-20261208-auwgt1 }
+  runtime_h: { value: 8, unit: h, fact: f-20261208-aurun1 }
+  compute: { value: 700, unit: TOPS, fact: f-20261208-autop1 }
+  sdk_open: { value: Development versions offer interfaces for motion customization and system integration, fact: f-20261208-auopn1 }
+official_url: https://www.agibot.com/products/A3Ultra
+updated_at: 2026-12-08T18:30:00+01:00
+last_checked_at: 2026-12-08T18:30:00+01:00

@@ -1,0 +1,22 @@
+---
+// Page « Méthode » : partie publique de docs/04-charte-editoriale.md, publiée telle quelle.
+import Base from "../layouts/Base.astro";
+import { readRepoFile, toHtml } from "../lib/markdown.ts";
+import { SITE } from "../lib/site.ts";
+const charter = readRepoFile("docs", "04-charte-editoriale.md");
+const match = /## Partie publique[^\n]*\n([\s\S]*?)\n---\s*\n/.exec(charter);
+if (!match) throw new Error("Partie publique introuvable dans docs/04-charte-editoriale.md");
+// Les titres descendent d'un niveau : le titre de page est le seul h1.
+const body = (match[1] as string)
+  .replaceAll("[NOM]", SITE.director)
+  .replaceAll("[EMAIL]", `[${SITE.email}](mailto:${SITE.email})`)
+  .replace(/^### /gm, "## ");
+const description = "Comment Mécanthrope travaille : production avec l'IA Claude, sources primaires, vérification indépendante, corrections publiques, indépendance.";
+---
+<Base title="Notre méthode et notre charte" description={description} searchable crumbs={[{ name: "Méthode" }]}>
+  <article class="prose">
+    <h1>Notre méthode</h1>
+    <Fragment set:html={toHtml(body)} />
+    <p><a href="/corrections/">Voir la page Corrections</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+  </article>
+</Base>

@@ -1,0 +1,15 @@
+---
+// Ligne d'actualité : surtitre « RUBRIQUE · date », titre, une phrase. Pas d'image.
+import { TYPE_LABELS, articleHref, type Article } from "../lib/content.ts";
+import { fmtDate } from "../lib/format.ts";
+interface Props {
+  article: Article;
+  level?: "h2" | "h3";
+}
+const { article, level: H = "h2" } = Astro.props;
+---
+<li>
+  <p class="kicker">{TYPE_LABELS[article.data.type]} · <time datetime={article.data.published_at.toISOString()}>{fmtDate(article.data.published_at)}</time></p>
+  <H><a href={articleHref(article)}>{article.data.title}</a></H>
+  <p>{article.data.description}</p>
+</li>

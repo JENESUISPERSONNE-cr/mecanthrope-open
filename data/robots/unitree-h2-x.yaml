@@ -1,0 +1,22 @@
+id: unitree-h2-x
+name: Unitree H2-X
+company_id: unitree
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-fasvl4
+prices:
+  - { kind: sur-devis, variant: H2-X EDU, as_of: "2026-12-08", fact: f-20261208-fasvl4 }
+  - { kind: public, variant: H2-X, amount: 25400, currency: USD, tax_included: false, as_of: "2026-12-08", fact: f-20261208-4vh4dv }
+  - { kind: public, variant: H2-X, amount: 169000, currency: CNY, tax_included: true, as_of: "2026-12-08", fact: f-20261208-y0acft }
+specs:
+  height_cm: { value: 170, unit: cm, fact: f-20261208-iyhhwu }
+  weight_kg: { value: 65+, unit: kg, fact: f-20261208-vgi4uf }
+  degrees_of_freedom: { value: 31, fact: f-20261208-z8vj74 }
+  payload_kg: { value: "Peak: ~15 kg; Rated: ~7 kg", fact: f-20261208-grgckm }
+  battery_wh: { value: 1152, unit: Wh, fact: f-20261208-5djtjc }
+  runtime_h: { value: 4, unit: h, fact: f-20261208-23ysqr }
+  compute: { value: "PC1: 8-core high-performance CPU (Platform Functions)", fact: f-20261208-dikccs }
+  sensors: { value: "Wide-FOV Humanoid Binocular Camera (Head); Wide-angle Monocular Camera (Chest)", fact: f-20261208-7uz8ze }
+official_url: https://www.unitree.com/H2-X
+updated_at: 2026-12-08T19:00:00+01:00
+last_checked_at: 2026-12-08T19:00:00+01:00

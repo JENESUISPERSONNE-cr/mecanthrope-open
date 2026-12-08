@@ -1,0 +1,37 @@
+---
+// Tableau du registre : une ligne par robot, mêmes colonnes sur l'accueil et sur la liste complète.
+import { QUOTE, companyName, isPublicCompany, label, money, registryPrice, type Robot } from "../lib/data.ts";
+import { NC, fmtDateShort, fmtValue, toDate } from "../lib/format.ts";
+interface Props {
+  robots: Robot[];
+  caption?: string;
+}
+const { robots, caption } = Astro.props;
+const iso = (v: unknown) => toDate(v)?.toISOString();
+---
+<div class="table-wrap">
+  <table>
+    {caption && <caption>{caption}</caption>}
+    <thead>
+      <tr><th scope="col">Robot</th><th scope="col">Constructeur</th><th scope="col">Statut</th><th scope="col">Prix public</th><th scope="col">Vendu en UE</th><th scope="col">Vérifié le</th></tr>
+    </thead>
+    <tbody>
+      {robots.map((r) => {
+        // Prix public chiffré, sinon « sur devis » (sans conversion), sinon non communiqué.
+        const price = registryPrice(r);
+        const eu = r.europe?.sold_in_eu;
+        const checked = r.last_checked_at ?? r.updated_at;
+        return (
+          <tr>
+            <th scope="row"><a href={`/robots/${r.id}/`}>{r.name}</a></th>
+            <td>{isPublicCompany(r.company_id) ? <a href={`/entreprises/${r.company_id}/`}>{companyName(r.company_id)}</a> : companyName(r.company_id)}</td>
+            <td><span class="tag">{label("lifecycle", r.lifecycle)}</span></td>
+            <td class={price ? "num" : "nc"}>{price === QUOTE ? QUOTE : price ? money(price.amount, price.currency, price.as_of) : NC}</td>
+            <td class={eu ? "num" : "nc"}>{eu ? fmtValue(eu.value) : NC}</td>
+            <td><time datetime={iso(checked)}>{fmtDateShort(checked)}</time></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

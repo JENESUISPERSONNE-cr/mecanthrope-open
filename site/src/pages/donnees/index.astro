@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import { companies, publicFactCount, robots } from "../../lib/data.ts";
+import { TRACKER_IDS, TRACKER_TITLES, isTrackerPublished } from "../../lib/trackers.ts";
+const description = "Les exports ouverts de la base Mécanthrope : fiches robots et entreprises en CSV et JSON, trackers, avec la date de vérification et la source de chaque valeur.";
+const schema = [{
+  "@context": "https://schema.org", "@type": "Dataset", name: "Registre Mécanthrope des robots humanoïdes",
+  description: `Fiches de ${robots.length} robots humanoïdes : constructeur, catégorie, statut, prix public, disponibilité en Europe, date de vérification.`,
+  url: new URL("/donnees/", Astro.site).href, inLanguage: "fr-FR",
+  creator: { "@id": new URL("/#organisation", Astro.site).href },
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: new URL("/donnees/robots.csv", Astro.site).href },
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/donnees/robots.json", Astro.site).href },
+  ],
+}];
+---
+<Base title="Données ouvertes" description={description} crumbs={[{ name: "Données ouvertes" }]} schema={schema} searchable>
+  <article class="prose">
+    <p class="kicker">Données ouvertes</p>
+    <h1>Données ouvertes</h1>
+    <p class="lede">La base derrière le site : {robots.length} fiches robots, {companies.length} fiches entreprises, {publicFactCount} faits sourcés. Les exports sont régénérés à chaque mise à jour du site.</p>
+    <h2>Exports</h2>
+    <ul>
+      <li>Registre des robots : <a href="/donnees/robots.csv">CSV</a> · <a href="/donnees/robots.json">JSON</a></li>
+      <li>Entreprises : <a href="/donnees/entreprises.csv">CSV</a> · <a href="/donnees/entreprises.json">JSON</a></li>
+      {TRACKER_IDS.filter(isTrackerPublished).map((id) => <li>Tracker {TRACKER_TITLES[id].title.toLowerCase()} : <a href={`/trackers/${id}.csv`}>CSV</a> · <a href={`/trackers/${id}.json`}>JSON</a></li>)}
+    </ul>
+    <h2>Ce que contiennent les exports</h2>
+    <p>Une ligne par fiche publiée. Le statut d'un robot est notre classement, selon la grille décrite dans <a href="/methode/">la méthode</a> ; ce n'est pas une déclaration du constructeur. Un prix est donné dans sa monnaie d'origine, avec sa date, puis converti en euros au taux de référence de la BCE. Une valeur absente est vide : elle n'a pas été communiquée, ou pas vérifiée.</p>
+    <p>Chaque valeur renvoie à sa source sur la page de la fiche, dont l'adresse figure dans l'export.</p>
+    <h2>Réutilisation</h2>
+    <p>Si vous reprenez ces données, citez « Mécanthrope » avec un lien vers la page de la fiche ou vers cette page, et la date de l'export. Une erreur ? <a href="/corrections/">Dites-le-nous</a> : nous corrigeons publiquement.</p>
+  </article>
+</Base>

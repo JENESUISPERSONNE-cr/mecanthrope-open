@@ -1,0 +1,37 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Editorial from "../../components/Editorial.astro";
+import Base from "../../layouts/Base.astro";
+import { guideCover, ogPath } from "../../lib/cover-specs.ts";
+
+export async function getStaticPaths() {
+  return (await getCollection("guides")).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+interface Props {
+  guide: CollectionEntry<"guides">;
+}
+const { guide } = Astro.props;
+const { data } = guide;
+const { Content } = await render(guide);
+const org = { "@id": new URL("/#organisation", Astro.site).href };
+const image = ogPath.guide(guide.id);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: data.title,
+    description: data.description,
+    datePublished: data.published_at.toISOString(),
+    dateModified: (data.updated_at ?? data.published_at).toISOString(),
+    inLanguage: "fr-FR",
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+    author: org,
+    publisher: org,
+    image: [new URL(image, Astro.site).href],
+  },
+];
+---
+<Base title={data.title} description={data.description} ogType="article" searchable schema={schema} image={image}
+  crumbs={[{ name: "Guides", href: "/guides/" }, { name: data.title }]}>
+  <Editorial kicker="Guide" data={data} html={guide.rendered?.html} cover={guideCover(guide)}><Content /></Editorial>
+</Base>

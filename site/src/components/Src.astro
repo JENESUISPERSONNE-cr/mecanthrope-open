@@ -1,0 +1,10 @@
+---
+// Lien « source » d'une valeur : il ouvre le document d'origine du fait.
+import { facts } from "../lib/data.ts";
+interface Props {
+  fact?: string;
+}
+const { fact } = Astro.props;
+const f = fact ? facts.get(fact) : undefined;
+---
+{f && <a class="src-link" href={String(f.source_url)} rel="noopener nofollow" aria-label={`Source : ${String(f.source_name)}`}>source ↗</a>}

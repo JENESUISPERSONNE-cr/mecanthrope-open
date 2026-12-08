@@ -1,0 +1,24 @@
+---
+import NewsletterForm from "../../components/NewsletterForm.astro";
+import Base from "../../layouts/Base.astro";
+import { newsletterEnabled } from "../../lib/publication.ts";
+const open = newsletterEnabled();
+const description = "La lettre hebdomadaire de Mécanthrope : le chiffre de la semaine, trois faits à retenir, les nouveautés de la base, un document à lire.";
+---
+<Base title="La lettre hebdomadaire" description={description} noindex={!open} crumbs={[{ name: "Newsletter" }]}>
+  <div class="prose">
+    <h1>La lettre hebdomadaire</h1>
+    <p class="lede">Une fois par semaine : le chiffre de la semaine, trois faits à retenir, les nouveautés de la base, un document à lire, l'agenda.</p>
+    {!open && <p class="notice">Les inscriptions ne sont pas encore ouvertes.</p>}
+    {open && <NewsletterForm id="page" />}
+    {open && <Fragment>
+    <h2>Comment ça marche</h2>
+    <ol>
+      <li>Vous saisissez votre adresse.</li>
+      <li>Vous recevez un email avec un lien de confirmation.</li>
+      <li>Votre inscription n'est effective qu'après le clic sur ce lien.</li>
+    </ol>
+    <p>Chaque édition contient un lien de désinscription. Votre adresse ne sert qu'à l'envoi de la lettre. Détails dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+    </Fragment>}
+  </div>
+</Base>

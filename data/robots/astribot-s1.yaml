@@ -1,0 +1,15 @@
+id: astribot-s1
+name: Astribot S1
+company_id: astribot
+category: autre
+lifecycle: concept
+lifecycle_fact: f-20261208-as1ann
+target_use: [ recherche ]
+specs:
+  height_cm: { value: 170, unit: cm, fact: f-20261208-as1hgt }
+  weight_kg: { value: 80, unit: kg, fact: f-20261208-as1wgt }
+  payload_kg: { value: 5, unit: kg, fact: f-20261208-as1pay }
+  runtime_h: { value: "4~6", unit: h, fact: f-20261208-as1end }
+official_url: https://www.astribot.com/en/product
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

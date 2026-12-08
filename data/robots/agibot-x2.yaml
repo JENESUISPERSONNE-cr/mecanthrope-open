@@ -1,0 +1,62 @@
+id: agibot-x2
+name: AGIBOT X2
+aliases:
+  - 灵犀X2
+company_id: agibot
+category: humanoide-bipede
+target_use:
+  - accueil
+  - divertissement
+  - recherche
+  - education
+lifecycle: commercialise
+lifecycle_fact: f-20261208-x2qunb
+specs:
+  height_cm: { value: "≈131", unit: cm, fact: f-20261208-x2hgta }
+  weight_kg: { value: "≈39", unit: kg, fact: f-20261208-x2wgta }
+  degrees_of_freedom: { value: 31, fact: f-20261208-x2dofa }
+  hand_dof: { value: "10 actifs (mains optionnelles)", fact: f-20261208-x2hnaa }
+  payload_kg: { value: "jusqu'à 3 (poses spécifiques)", unit: kg, fact: f-20261208-x2pay3 }
+  max_speed_m_s: { value: "2 (laboratoire)", unit: "m/s", fact: f-20261208-x2spd2 }
+  battery_wh: { value: "≈500", unit: Wh, fact: f-20261208-x2bata }
+  runtime_h: { value: "≈2", unit: h, fact: f-20261208-x2runa }
+  compute: { value: "NVIDIA Jetson Orin NX 16GB · 157 TOPS", fact: f-20261208-x2jeta }
+  sensors: { value: "RGB camera for interaction, stereo RGB camera, RGB-D camera, rear-view camera, LiDAR", fact: f-20261208-x2sena }
+prices:
+  - { kind: sur-devis, variant: "X2 Ultra", as_of: "2026-12-08", fact: f-20261208-x2qunb }
+  - { kind: sur-devis, variant: "X2 Neo", as_of: "2026-12-08", fact: f-20261208-x2qunb }
+europe:
+  certifications:
+    - { value: "TÜV Rheinland : essais et certification (type et périmètre non précisés)", fact: f-20261208-x2tuva }
+  eu_distributors:
+    - { value: "Minth Group (partenaire stratégique et agent de vente d'AGIBOT pour le marché européen ; produits non précisés)", fact: f-20261208-x2mina }
+deployments:
+  - customer: "ASD (SZSE: 002403)"
+    site: "100 magasins en Chine"
+    units: 100
+    stage: pilote
+    fact: f-20261208-x2asda
+  - customer: "成都文旅集团"
+    site: "Quartier Kuanzhai (宽窄巷子), Chengdu"
+    units: 3
+    stage: pilote
+    fact: f-20261208-x2cdua
+  - customer: "北京大学人民医院"
+    site: "Accueil d'orientation des consultations externes, Pékin"
+    units: 1
+    stage: pilote
+    fact: f-20261208-x2pkub
+  - customer: "Smart City Consultancy (Smart City, Milton Keynes, Royaume-Uni)"
+    stage: annonce
+    fact: f-20261208-x2ukmk
+autonomy_notes:
+  - { value: "Omnidirectional navigation and active obstacle avoidance", fact: f-20261208-x2nava }
+  - { value: "X2 Neo : autonomous navigation, LiDAR, RGB-D cameras and Secondary Development are not supported", fact: f-20261208-x2neoa }
+  - { value: "Delivered capabilities depend on product version, software packages and integration.", fact: f-20261208-x2cava }
+  - { value: "remote control ×1", fact: f-20261208-x2rmta }
+  - { value: "optional AGIBOT VR Kit for teleoperation beyond visual line of sight (BVLOS)", fact: f-20261208-x2vrkt }
+  - { value: "In ASD stores, X2 hands the interaction over to store staff for promotions, inventory and transactions", fact: f-20261208-x2hdoa }
+official_url: https://www.agibot.com/products/X2
+updated_at: 2026-12-08T15:00:00+01:00
+last_checked_at: 2026-12-08T15:00:00+01:00
+completeness: 0.65

@@ -1,0 +1,14 @@
+id: mentee
+name: Mentee Robotics
+aliases: [ Mentee, "Mentee by Mobileye" ]
+country: IL
+founded: { value: "December 2021", fact: f-20261208-mncf01 }
+role: [ constructeur ]
+robots: [ mentee-menteebot ]
+listing:
+  status: filiale-de-cotee
+  fact: f-20261208-mnco01
+official_url: https://www.menteebot.com
+newsroom_url: https://www.menteebot.com/news/
+updated_at: 2026-12-08T17:00:00+01:00
+last_checked_at: 2026-12-08T17:00:00+01:00

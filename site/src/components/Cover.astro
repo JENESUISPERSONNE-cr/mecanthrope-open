@@ -1,0 +1,13 @@
+---
+// Couverture d'un contenu : SVG original généré depuis nos données, dans la page (aucune requête d'image).
+import { coverSvg, type CoverSpec } from "../lib/covers.ts";
+interface Props {
+  spec: CoverSpec;
+  /** Texte alternatif. Vide quand le titre figure déjà à côté de l'image. */
+  alt?: string;
+  /** Avec le titre dans l'image (image de partage). Par défaut : sans, le titre est écrit à côté. */
+  titled?: boolean;
+}
+const { spec, alt = "", titled = false } = Astro.props;
+---
+<div class="cover" role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : "true"} set:html={coverSvg(spec, false, !titled)} />

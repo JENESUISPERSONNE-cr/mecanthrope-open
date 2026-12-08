@@ -1,0 +1,22 @@
+id: unitree-h2
+name: Unitree H2
+company_id: unitree
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-h2avl1
+announced_on: { value: "2025-10-20", fact: f-20261208-h2unv2 }
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-h2avl1 }
+specs:
+  height_cm: { value: 182, unit: cm, fact: f-20261208-h2hgt1 }
+  weight_kg: { value: 70, unit: kg, fact: f-20261208-h2wgt1 }
+  degrees_of_freedom: { value: 31, fact: f-20261208-h2dof1 }
+  payload_kg: { value: "Peak: ~15 kg; Rated: ~7 kg", fact: f-20261208-h2pld1 }
+  max_speed_m_s: { value: "≥2", unit: m/s, fact: f-20261208-h2spd1 }
+  battery_wh: { value: 972, unit: Wh, fact: f-20261208-h2bat1 }
+  runtime_h: { value: 3, unit: h, fact: f-20261208-h2run1 }
+  compute: { value: "Intel Core i5 (Platform Capabilities)", fact: f-20261208-h2cpu1 }
+  sensors: { value: Humanoid Binocular Camera with Wide Field of View, fact: f-20261208-h2sen1 }
+official_url: https://www.unitree.com/H2
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

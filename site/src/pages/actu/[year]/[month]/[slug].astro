@@ -1,0 +1,45 @@
+---
+import { render } from "astro:content";
+import Editorial from "../../../../components/Editorial.astro";
+import Base from "../../../../layouts/Base.astro";
+import { TYPE_LABELS, allArticles, articleSlug, type Article } from "../../../../lib/content.ts";
+import { yearMonth } from "../../../../lib/format.ts";
+import { articleCover, ogPath } from "../../../../lib/cover-specs.ts";
+
+export async function getStaticPaths() {
+  return (await allArticles()).map((article) => ({
+    params: { ...yearMonth(article.data.published_at), slug: articleSlug(article) },
+    props: { article },
+  }));
+}
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const org = { "@id": new URL("/#organisation", Astro.site).href };
+const image = ogPath.article(article);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: data.title,
+    description: data.description,
+    datePublished: data.published_at.toISOString(),
+    dateModified: (data.updated_at ?? data.published_at).toISOString(),
+    inLanguage: "fr-FR",
+    mainEntityOfPage: url,
+    // Pas d'auteur fictif : l'auteur et l'éditeur sont l'organisation.
+    author: org,
+    publisher: org,
+    // Image originale générée depuis nos données ; un visuel de presse sous licence passe devant quand il existe.
+    image: [new URL(data.image?.path && data.image.license ? data.image.path : image, Astro.site).href],
+  },
+];
+---
+<Base title={data.title} description={data.description} ogType="article" searchable schema={schema} image={image}
+  crumbs={[{ name: "Actualités", href: "/actu/" }, { name: data.title }]}>
+  <Editorial kicker={TYPE_LABELS[data.type]} data={data} html={article.rendered?.html} cover={articleCover(article)}><Content /></Editorial>
+</Base>

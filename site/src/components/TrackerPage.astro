@@ -1,0 +1,59 @@
+---
+// Corps commun des trackers : tableau, graphique, recherche faite, exports, sources.
+import Chart from "./Chart.astro";
+import Refs from "./Refs.astro";
+import SourceList from "./SourceList.astro";
+import { Sources, companyName, isPublicCompany, isPublicRobot } from "../lib/data.ts";
+import { fmtDate } from "../lib/format.ts";
+import { SITE } from "../lib/site.ts";
+import { SEARCH_RESULTS, isTrackerPublished, trackerChart, trackerView, type TrackerId } from "../lib/trackers.ts";
+interface Props {
+  id: TrackerId;
+  valueHeading: string;
+  noChart: string;
+  showInvestors?: boolean;
+}
+const { id, valueHeading, noChart, showInvestors = false } = Astro.props;
+const { tracker, rows } = trackerView(id);
+const src = new Sources();
+const view = rows.map((r) => ({ ...r, n: src.ref(r.fact) }));
+const chart = trackerChart(id);
+---
+{!isTrackerPublished(id) && <p class="notice" data-pagefind-ignore>Page en projet, non publiée. Elle n'est visible qu'en mode brouillon et n'est pas proposée aux moteurs de recherche.</p>}
+<p class="lede">{rows.length === 0 ? "Aucun chiffre n'est encore enregistré." : `${rows.length} ${rows.length > 1 ? "lignes" : "ligne"}, mise à jour le ${fmtDate(tracker.updated_at)}.`}</p>
+<slot name="intro" />
+{chart ? <Chart spec={chart} /> : rows.length > 0 && <p class="box small">{noChart}</p>}
+{view.length > 0 && (
+  <div class="table-wrap tracker">
+    <table>
+      <caption>Une ligne par chiffre et par source. Les lignes ne s'additionnent pas.</caption>
+      <thead><tr><th scope="col">Période</th><th scope="col">Société</th><th scope="col">Mesure</th><th scope="col">{valueHeading}</th><th scope="col">Ce que le chiffre couvre</th><th scope="col">Nature</th></tr></thead>
+      <tbody>
+        {view.map((r) => (
+          <tr>
+            <td class="nowrap">{r.period}</td>
+            <th scope="row">{isPublicCompany(r.company_id) ? <a href={`/entreprises/${r.company_id}/`}>{r.company}</a> : r.company}{r.robot && <><br />{isPublicRobot(r.robot_id) ? <a class="small" href={`/robots/${r.robot_id}/`}>{r.robot}</a> : <span class="small">{r.robot}</span>}</>}</th>
+            <td>{r.measureLabel}</td>
+            <td class={r.value === undefined ? "nc" : "num"}>{r.display}<Refs n={r.n} /></td>
+            <td>{r.scope}{showInvestors && r.investors && r.investors.length > 0 && <><br /><span class="small">{r.measure === "pret" ? "Prêteur nommé" : "Investisseurs nommés"} : {r.investors.join(", ")}</span></>}{r.note && <><br /><span class="small">{r.note}</span></>}</td>
+            <td>{r.natureLabel}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+<p class="small">Télécharger les données : <a href={`/trackers/${id}.csv`}>CSV</a>, <a href={`/trackers/${id}.json`}>JSON</a>.</p>
+<slot />
+{tracker.searched && tracker.searched.length > 0 && (
+  <section>
+    <h2>Recherche faite, société par société</h2>
+    <ul class="prose">
+      {tracker.searched.map((s) => (
+        <li><strong>{companyName(s.company_id)}</strong> : {SEARCH_RESULTS[s.result]}.{s.note && <> {s.note}</>}</li>
+      ))}
+    </ul>
+  </section>
+)}
+<SourceList facts={src.list()} />
+<p class="box small">Tableau généré depuis la base de faits de Mécanthrope, produit avec l'IA Claude sous la responsabilité de {SITE.director}. <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}`}>Signaler une erreur</a>.</p>

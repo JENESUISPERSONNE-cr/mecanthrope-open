@@ -1,0 +1,24 @@
+id: apptronik
+name: Apptronik
+country: US
+role: [ constructeur ]
+robots: [ apptronik-apollo-2 ]
+founded: { value: 2016, fact: f-20261208-0m9km8 }
+employees: { value: "nearly 500", fact: f-20261208-2zi4gh }
+funding_rounds:
+  - date: "2025-02-13"
+    round: "Series A"
+    amount: 350000000
+    currency: USD
+    investors: [ B Capital, Capital Factory, Google ]
+    fact: f-20261208-pnrtdl
+  - date: "2026-02-11"
+    round: "Series A-X"
+    amount: 520000000
+    currency: USD
+    investors: [ B Capital, Google, Mercedes-Benz, PEAK6, AT&T Ventures, John Deere, Qatar Investment Authority ]
+    fact: f-20261208-pq6zdt
+official_url: https://apptronik.com
+newsroom_url: https://apptronik.com/company/press-releases
+updated_at: 2026-12-08T13:40:00+01:00
+last_checked_at: 2026-12-08T13:40:00+01:00

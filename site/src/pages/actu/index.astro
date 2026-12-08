@@ -1,0 +1,38 @@
+---
+import Tile from "../../components/Tile.astro";
+import Base from "../../layouts/Base.astro";
+import { TYPE_LABELS, allArticles, articleHref } from "../../lib/content.ts";
+import { articleCover, ogPath } from "../../lib/cover-specs.ts";
+import { fmtDate } from "../../lib/format.ts";
+const articles = await allArticles();
+const flashes = articles.filter((a) => a.data.type === "flash").slice(0, 12);
+const others = articles.filter((a) => a.data.type !== "flash");
+const paris = (d: Date) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d).replace(":", " h ");
+const description = "Les actualités de la robotique humanoïde, écrites à partir de sources primaires : annonces, prix, livraisons, financements, réglementation.";
+---
+<Base title="Actualités de la robotique humanoïde" description={description} crumbs={[{ name: "Actualités" }]} image={ogPath.page("actu")}>
+  <p class="kicker">Actualité</p>
+  <h1>Actualités</h1>
+  <p class="lede">Chaque article part de faits enregistrés dans notre base, avec leur source. Pas d'actualité vérifiable, pas d'article. <a href="/rss.xml">Flux RSS</a>.</p>
+  {articles.length === 0 && <p class="muted">Aucun article publié pour l'instant.</p>}
+  <div class={flashes.length > 0 ? "front" : undefined}>
+    {others.length > 0 && (
+      <ul class={flashes.length > 0 ? "grid" : "grid grid-3"} style={flashes.length > 0 ? "grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0" : "margin-top:32px"}>
+        {others.map((a) => (
+          <Tile href={articleHref(a)} title={a.data.title} cover={articleCover(a)} kicker={TYPE_LABELS[a.data.type]} text={a.data.description} meta={fmtDate(a.data.published_at)} level="h2" />
+        ))}
+      </ul>
+    )}
+    {flashes.length > 0 && (
+      <aside class="wire" aria-labelledby="h-flash">
+        <h2 id="h-flash">Flash</h2>
+        <ol>
+          {flashes.map((a) => (
+            <li><span class="when"><time datetime={a.data.published_at.toISOString()}>{paris(a.data.published_at)}</time></span><a href={articleHref(a)}>{a.data.title}</a></li>
+          ))}
+        </ol>
+        <p class="more"><a href="/rss/flash.xml">Flux RSS des flashs</a></p>
+      </aside>
+    )}
+  </div>
+</Base>

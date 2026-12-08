@@ -1,0 +1,11 @@
+id: astribot
+name: Astribot
+aliases: [ "星尘智能（深圳）人工智能科技股份有限公司" ]
+country: CN
+founded: { value: "2022-12", fact: f-20261208-cobfnd }
+role: [ constructeur ]
+robots: [ astribot-s1 ]
+official_url: https://www.astribot.com
+newsroom_url: https://www.astribot.com/en/news
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

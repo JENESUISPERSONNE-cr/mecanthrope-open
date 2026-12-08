@@ -1,0 +1,22 @@
+---
+// Pages fixes rédigées dans content/pages/ : mentions légales, confidentialité.
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { fmtDate } from "../lib/format.ts";
+export async function getStaticPaths() {
+  return (await getCollection("pages")).map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+interface Props {
+  page: CollectionEntry<"pages">;
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+<Base title={page.data.title} description={page.data.description} noindex={Boolean(page.data.notice)} crumbs={[{ name: page.data.title }]}>
+  <article class="prose">
+    <h1>{page.data.title}</h1>
+    {page.data.notice && <p class="notice">{page.data.notice}</p>}
+    <Content />
+    <p class="small muted">Dernière mise à jour : {fmtDate(page.data.updated_at)}.</p>
+  </article>
+</Base>

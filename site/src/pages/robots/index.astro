@@ -1,0 +1,14 @@
+---
+import RegistryTable from "../../components/RegistryTable.astro";
+import Base from "../../layouts/Base.astro";
+import { ogPath } from "../../lib/cover-specs.ts";
+import { robots } from "../../lib/data.ts";
+const description = "La liste des robots humanoïdes suivis par Mécanthrope : constructeur, statut, prix public, disponibilité en Europe et date de dernière vérification.";
+---
+<Base title="Robots humanoïdes : toutes les fiches" description={description} crumbs={[{ name: "Robots" }]} image={ogPath.page("robots")}>
+  <p class="more" style="float:right;margin-top:8px"><a href="/outils/trouver-un-robot/">Filtrer les fiches →</a></p>
+  <p class="kicker">Le registre</p>
+  <h1>Robots humanoïdes : toutes les fiches</h1>
+  <p class="lede">{robots.length} {robots.length > 1 ? "fiches publiées" : "fiche publiée"}. Chaque valeur renvoie à sa source sur la fiche du robot.</p>
+  {robots.length === 0 ? <p class="muted">Aucune fiche publiée pour l'instant.</p> : <RegistryTable robots={robots} />}
+</Base>

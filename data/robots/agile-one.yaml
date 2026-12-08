@@ -1,0 +1,16 @@
+id: agile-one
+name: Agile ONE
+company_id: agile-robots
+category: humanoide-bipede
+target_use: [ industrie, logistique ]
+lifecycle: concept
+lifecycle_fact: f-20261208-8sjcbs
+announced_on: { value: "2025-11", fact: f-20261208-8sjcbs }
+specs:
+  sensors: { value: "intelligent cameras, LiDARs and advanced speech recognition", fact: f-20261208-orve8m }
+  ai_model: { value: "Robotic Foundation Model (non nommé)", fact: f-20261208-8qymhi }
+autonomy_notes:
+  - { value: "Entraînement sur données industrielles réelles, simulées, et données de téléopération et humaines collectées dans des « data farms »", fact: f-20261208-mchtog }
+official_url: https://www.agile-robots.com/en/products/humanoid-robots/agile-one/
+updated_at: 2026-12-08T16:39:00+01:00
+last_checked_at: 2026-12-08T16:39:00+01:00

@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { companies, label, robots } from "../../lib/data.ts";
+import { NC, country } from "../../lib/format.ts";
+const description = "Les entreprises de la robotique humanoïde suivies par Mécanthrope : constructeurs, fournisseurs de composants, éditeurs de modèles d'IA.";
+---
+<Base title="Entreprises de la robotique humanoïde" description={description} crumbs={[{ name: "Entreprises" }]}>
+  <h1>Entreprises de la robotique humanoïde</h1>
+  <p class="lede">{companies.length} {companies.length > 1 ? "fiches publiées" : "fiche publiée"}.</p>
+  {companies.length === 0 ? (
+    <p class="muted">Aucune fiche publiée pour l'instant.</p>
+  ) : (
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Entreprise</th><th scope="col">Pays</th><th scope="col">Rôle</th><th scope="col">Cotation</th><th scope="col">Fiches robots</th></tr></thead>
+        <tbody>
+          {companies.map((c) => (
+            <tr>
+              <th scope="row"><a href={`/entreprises/${c.id}/`}>{c.name}</a></th>
+              <td>{country(c.country)}</td>
+              <td class={c.role?.length ? undefined : "nc"}>{c.role?.length ? c.role.map((r) => label("role", r)).join(", ") : NC}</td>
+              <td class={c.listing?.status ? undefined : "nc"}>{c.listing?.status ? label("listing", c.listing.status) : NC}</td>
+              <td>{robots.filter((r) => r.company_id === c.id).length}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</Base>

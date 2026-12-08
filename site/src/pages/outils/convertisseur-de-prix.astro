@@ -1,0 +1,53 @@
+---
+// Conversion en euros avec le dernier taux de référence enregistré (data/rates). Le calcul se fait dans la page.
+import Base from "../../layouts/Base.astro";
+import { ogPath } from "../../lib/cover-specs.ts";
+import { DATA_ROOT } from "../../lib/data.ts";
+import { fmtDate, jsonLd } from "../../lib/format.ts";
+import { loadRateSheets } from "../../../../scripts/currency.ts";
+const sheet = loadRateSheets(DATA_ROOT).sort((a, b) => a.date.localeCompare(b.date)).at(-1);
+const names = new Intl.DisplayNames(["fr"], { type: "currency" });
+const currencies = sheet ? Object.keys(sheet.rates).sort((a, b) => (names.of(a) ?? a).localeCompare(names.of(b) ?? b, "fr")) : [];
+const description = "Convertir en euros un prix affiché en dollars, en yuans ou dans une autre devise, avec le taux de change de référence de la BCE et sa date.";
+---
+<Base title="Convertisseur de prix en euros (taux de référence BCE)" description={description} image={ogPath.page("convertisseur-de-prix")}
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Convertisseur de prix" }]}>
+  <div class="tool">
+    <p class="kicker">Outil</p>
+    <h1>Convertisseur de prix</h1>
+    <p class="lede">Les constructeurs affichent leurs prix en dollars ou en yuans. Cet outil les convertit en euros comme le font nos fiches : avec le taux de change de référence de la Banque centrale européenne, daté.</p>
+    {sheet ? (
+      <Fragment>
+        <form id="conv" onsubmit="return false">
+          <div class="field"><label for="c-montant">Montant</label><input id="c-montant" type="number" min="0" step="any" inputmode="decimal" placeholder="ex. 16000" /></div>
+          <div class="field"><label for="c-devise">Devise</label><select id="c-devise">{currencies.map((c) => <option value={c} selected={c === "USD"}>{c} — {names.of(c)}</option>)}</select></div>
+        </form>
+        <p class="result" id="c-resultat" aria-live="polite">Saisissez un montant.<small id="c-detail"></small></p>
+        <p class="muted small">Taux de référence du <time datetime={sheet.date}>{fmtDate(sheet.date)}</time>. Source : <a href={sheet.source_url} rel="noopener">{sheet.source_name}</a>. Un taux de référence n'est pas un taux de transaction : une banque ou un prestataire de paiement applique le sien, avec ses frais. Le résultat ne comprend ni TVA, ni droits de douane, ni transport.</p>
+        <noscript><p class="notice">Le calcul demande JavaScript. Sans lui : divisez le montant par le taux de sa devise, par exemple {sheet.rates.USD} dollars ou {sheet.rates.CNY} yuans pour un euro au {fmtDate(sheet.date)}.</p></noscript>
+        <script is:inline type="application/json" id="c-taux" set:html={jsonLd(sheet.rates)} />
+        <script is:inline>
+          (() => {
+            const rates = JSON.parse(document.getElementById("c-taux").textContent);
+            const amount = document.getElementById("c-montant"), cur = document.getElementById("c-devise");
+            const out = document.getElementById("c-resultat"), detail = document.createElement("small");
+            const nf = (n, d) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+            const apply = () => {
+              const a = Number(amount.value), r = rates[cur.value];
+              if (!a || a <= 0 || !r) { out.textContent = "Saisissez un montant."; return; }
+              const eur = a / r;
+              out.textContent = "≈ " + nf(eur, eur >= 100 ? 0 : 2) + " €";
+              detail.textContent = nf(a, 0) + " " + cur.value + " ÷ " + String(r).replace(".", ",") + " (" + cur.value + " pour 1 €)";
+              out.appendChild(detail);
+            };
+            amount.addEventListener("input", apply);
+            cur.addEventListener("input", apply);
+          })();
+        </script>
+      </Fragment>
+    ) : (
+      <p class="notice">Aucun taux de change enregistré pour l'instant.</p>
+    )}
+    <p class="more"><a href="/guides/prix-robot-humanoide/">Les prix publiés, modèle par modèle →</a></p>
+  </div>
+</Base>

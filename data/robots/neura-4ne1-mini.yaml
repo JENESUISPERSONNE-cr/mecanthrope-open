@@ -1,0 +1,18 @@
+id: neura-4ne1-mini
+name: NEURA 4NE1 Mini
+aliases: [ 4NE1 Mini ]
+company_id: neura
+category: humanoide-bipede
+lifecycle: precommande
+lifecycle_fact: f-20261208-gxrt0e
+specs:
+  height_cm: { value: 132, unit: cm, fact: f-20261208-dahm0b }
+  weight_kg: { value: 36, unit: kg, fact: f-20261208-129n7w }
+  payload_kg: { value: 3, unit: kg, fact: f-20261208-j4jy0l }
+  hand_dof: { value: "jusqu'à 12 (version Pro)", unit: DoF, fact: f-20261208-oz61h4 }
+prices:
+  - { kind: precommande, amount: 19999, currency: EUR, variant: Standard, tax_included: false, as_of: "2026-12-08", fact: f-20261208-u6kvb9 }
+  - { kind: precommande, amount: 29999, currency: EUR, variant: Pro, tax_included: false, as_of: "2026-12-08", fact: f-20261208-g845iz }
+official_url: https://neura-robotics.com/product/4ne1-mini-reservation/
+updated_at: 2026-12-08T19:00:00+01:00
+last_checked_at: 2026-12-08T19:00:00+01:00

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mecanthrope.fr/schema/tracker.schema.json",
+  "title": "Tracker",
+  "description": "Lignes d'un tracker. Chaque ligne renvoie à un fait ; la valeur affichée est celle de la ligne, contrôlée contre le fait.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "updated_at", "rows"],
+  "properties": {
+    "id": { "enum": ["livraisons", "financement"] },
+    "updated_at": { "type": "string", "format": "date" },
+    "published": {
+      "type": "boolean",
+      "default": false,
+      "description": "true : le tracker est validé, sa page est générée, indexable, citée dans le sitemap et llms.txt. Absent ou false : aucune page en production."
+    },
+    "searched": {
+      "type": "array",
+      "description": "Constructeurs pour lesquels la recherche a été faite, avec son résultat.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["company_id", "result"],
+        "properties": {
+          "company_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "result": { "enum": ["chiffres-trouves", "rien-de-publie", "source-inaccessible"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["company_id", "period", "measure", "nature", "scope", "fact"],
+        "properties": {
+          "company_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "robot_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "period": { "type": "string", "description": "Période couverte ou date : 2025, 2026-T3, cumul au 2026-04-29, 2025-06-06" },
+          "measure": {
+            "enum": ["livraisons", "ventes", "expeditions", "production", "deploiements", "commandes-unites", "objectif-unites", "levee", "pret", "valorisation", "participation", "cotation", "commandes-montant"]
+          },
+          "nature": {
+            "enum": ["officiel", "declaration-dirigeant", "estimation-analyste"],
+            "description": "officiel : document ou communiqué du constructeur, d'un investisseur ou d'une autorité. declaration-dirigeant : propos d'un dirigeant. estimation-analyste : chiffre d'un tiers."
+          },
+          "value_text": { "type": "string", "description": "formulation de la source quand elle ne donne pas de nombre" },
+          "pending": { "type": "boolean", "description": "true si le montant est attendu et que la source lue ne confirme pas la clôture de l'opération ; la ligne n'entre pas dans le graphique" },
+          "qualifier": { "enum": ["exact", "plus-de", "environ", "jusqu-a", "objectif"] },
+          "value": { "type": "number" },
+          "unit": { "type": "string", "description": "unités, ou code de devise ISO pour un montant" },
+          "investors": { "type": "array", "items": { "type": "string" } },
+          "scope": { "type": "string", "description": "Ce que le chiffre couvre exactement, avec les mots de la source" },
+          "fact": { "type": "string", "pattern": "^f-[0-9]{8}-[a-z0-9]{6}$" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+id: agibot-x1
+name: AGIBOT X1
+company_id: agibot
+category: humanoide-bipede
+lifecycle: concept
+lifecycle_fact: f-20261208-x1unva
+announced_on: { value: "2024-08", fact: f-20261208-x1unva }
+specs:
+  height_cm: { value: 130, unit: cm, fact: f-20261208-x1hgta }
+  weight_kg: { value: 33, unit: kg, fact: f-20261208-x1wgta }
+  degrees_of_freedom: { value: 34, fact: f-20261208-x1dofa }
+  payload_kg: { value: 0.5, unit: kg, fact: f-20261208-x1paya }
+  max_speed_m_s: { value: 1, unit: "m/s", fact: f-20261208-x1spda }
+  runtime_h: { value: 2, unit: h, fact: f-20261208-x1runa }
+official_url: https://www.agibot.com/products/X1
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

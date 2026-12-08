@@ -1,0 +1,17 @@
+---
+// Graphique généré par scripts/charts.ts, inséré en ligne : il prend les couleurs et la police de la page
+// (classes mc-* de global.css), en mode clair comme en mode sombre. Titre et source sont dans la page.
+import { renderChart, type ChartSpec } from "../../../scripts/charts.ts";
+interface Props {
+  spec: ChartSpec;
+  /** Largeur de dessin en pixels : la colonne où le graphique s'affiche. */
+  width?: number;
+}
+const { spec, width = 640 } = Astro.props;
+const svg = renderChart({ ...spec, inline: true, width });
+---
+<figure class="chart">
+  <p class="small"><strong>{spec.title}</strong></p>
+  <Fragment set:html={svg} />
+  <figcaption>{spec.subtitle && <>{spec.subtitle}. </>}Source : {spec.source}.</figcaption>
+</figure>

@@ -1,0 +1,20 @@
+id: 1x
+name: 1X Technologies
+aliases:
+  - 1X
+  - Halodi Robotics
+country: US
+headquarters:
+  value: "San Carlos, CA"
+  fact: f-20261208-nxt4wi
+founded:
+  value: 2014
+  fact: f-20261208-nxqxby
+role:
+  - constructeur
+robots:
+  - 1x-neo
+official_url: https://www.1x.tech
+newsroom_url: https://www.1x.tech/discover
+updated_at: "2026-12-08T18:00:00+01:00"
+last_checked_at: "2026-12-08T18:00:00+01:00"

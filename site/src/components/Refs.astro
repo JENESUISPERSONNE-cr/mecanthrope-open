@@ -1,0 +1,8 @@
+---
+// Appel de source discret : numéro renvoyant à la liste des sources de la page.
+interface Props {
+  n: number | null;
+}
+const { n } = Astro.props;
+---
+{n !== null && <sup class="ref"><a href={`#source-${n}`} aria-label={`Source ${n}`}>[{n}]</a></sup>}

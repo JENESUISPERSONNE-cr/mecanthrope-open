@@ -1,0 +1,25 @@
+id: unitree-g1
+name: Unitree G1
+company_id: unitree
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-g1avl1
+specs:
+  height_cm: { value: 132, unit: cm, fact: f-20261208-g1siz1 }
+  weight_kg: { value: 35, unit: kg, fact: f-20261208-g1wgt1 }
+  degrees_of_freedom: { value: 23, fact: f-20261208-g1dof1 }
+  runtime_h: { value: 2, unit: h, fact: f-20261208-g1run1 }
+  compute: { value: 8-core high-performance CPU, fact: f-20261208-g1cpu1 }
+  sensors: { value: Depth Camera+3D LiDAR, fact: f-20261208-g1sen1 }
+prices:
+  - amount: 13500
+    currency: USD
+    variant: G1
+    tax_included: false
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-g1pc9x
+official_url: https://www.unitree.com/g1
+updated_at: 2026-12-08T10:00:00+01:00
+last_checked_at: 2026-12-08T10:00:00+01:00
+completeness: 0.35

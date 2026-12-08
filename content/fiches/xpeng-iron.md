@@ -1,0 +1,17 @@
+---
+robot: xpeng-iron
+updated_at: 2026-12-08
+sensitive: false
+sensitive_reasons: []
+facts: [f-20261208-xpa1k7, f-20261208-xpe5m3, f-20261208-xpe2m3, f-20261208-xf9a2c, f-20261208-xpa4k7, f-20261208-xpa7k7, f-20261208-xpa9k7, f-20261208-xpb1k7, f-20261208-xpb3k7, f-20261208-xpa5k7, f-20261208-xpa6k7, f-20261208-xf15n4, f-20261208-xpb4k7, f-20261208-xpe4m3, f-20261208-xpb8k7, f-20261208-xpb5k7, f-20261208-xpb6k7, f-20261208-xpe1m3, f-20261208-xpa3k7, f-20261208-xf02n4, f-20261208-xf06n4, f-20261208-xf07n4, f-20261208-xf13n4, f-20261208-xpc1k7]
+---
+
+Le XPENG IRON [^f:f-20261208-xpa1k7] est un robot humanoïde de XPENG, dont le siège est à Guangzhou, en Chine [^f:f-20261208-xpe5m3]. Nous le classons parmi les humanoïdes bipèdes au sens de notre grille, d'après la marche « human-like » que décrit la page produit [^f:f-20261208-xpe2m3]. XPENG a publié deux communiqués sur IRON le 25 novembre 2026 [^f:f-20261208-xpa1k7] [^f:f-20261208-xf9a2c]. Le second présente l'AI Day 2026 comme la première présentation publique d'IRON [^f:f-20261208-xf9a2c]. Sauf mention contraire, les valeurs ci-dessous viennent du premier [^f:f-20261208-xpa1k7].
+
+Ce premier communiqué annonce 76 degrés de liberté [^f:f-20261208-xpa4k7], plus de 1 500 points de détection tactile [^f:f-20261208-xpa7k7] et 2 250 TOPS de calcul dits effectifs [^f:f-20261208-xpa9k7]. Il nomme l'architecture d'IA XPENG Turing Physical AI (VLA 3.0) [^f:f-20261208-xpb1k7] ; la page produit, sans date, décrit un ensemble VLT+VLA+VLM [^f:f-20261208-xpb3k7]. Pour la main : 21 degrés de liberté selon le communiqué [^f:f-20261208-xpa5k7], 22 selon la page produit [^f:f-20261208-xpa6k7]. La page produit revendique une batterie tout-solide, présentée comme une première dans le secteur [^f:f-20261208-xpb4k7]. Cette page se déclare destinée à la seule démonstration technique [^f:f-20261208-xf15n4]. Le communiqué annonce une navigation autonome avec planification d'itinéraire [^f:f-20261208-xpe4m3] et un objectif de disponibilité de 24 heures [^f:f-20261208-xpb8k7].
+
+XPENG prévoit qu'IRON commence à se former comme assistant de vente dans ses magasins au premier trimestre 2027 [^f:f-20261208-xpb5k7]. Le communiqué cite d'autres applications potentielles, dont l'accueil et des programmes éducatifs [^f:f-20261208-xpb6k7]. La page produit présente des vidéos de démonstration de marche, de préparation de café, de danse et de tai-chi [^f:f-20261208-xpe1m3]. Nous classons IRON « prototype » au sens de notre grille : démonstrations revendiquées par le constructeur [^f:f-20261208-xpe1m3], sans commande ouverte ni client en service attesté dans notre base. La production en série du matériel est prévue à partir de janvier 2027 [^f:f-20261208-xpa3k7]. Selon le second communiqué, la sortie publique officielle est visée au deuxième trimestre 2027 [^f:f-20261208-xf02n4].
+
+Un communiqué du 27 novembre 2026 annonce un déploiement international au second semestre 2027 [^f:f-20261208-xf06n4], en commençant par le réseau de showrooms XPENG à l'étranger [^f:f-20261208-xf07n4]. Dans un communiqué du 12 novembre 2026, XPENG disait étudier le potentiel d'IRON au Royaume-Uni [^f:f-20261208-xf13n4].
+
+Prix : non communiqué dans le communiqué du 25 novembre 2026 [^f:f-20261208-xpc1k7]. Vente dans l'Union européenne et marquage CE : non trouvés dans les pages lues. Hauteur, masse, charge utile, vitesse, capacité de batterie, autonomie mesurée, client externe, livraisons et certifications : non trouvés dans les pages lues.

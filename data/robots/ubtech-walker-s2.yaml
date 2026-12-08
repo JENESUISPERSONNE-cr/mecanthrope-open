@@ -1,0 +1,27 @@
+id: ubtech-walker-s2
+name: UBTECH Walker S2
+company_id: ubtech
+category: humanoide-bipede
+target_use: [ industrie, logistique ]
+lifecycle: pilote
+lifecycle_fact: f-20261208-ubs2ro
+specs:
+  payload_kg: { value: 15, unit: kg, fact: f-20261208-ubs2pl }
+  sensors: { value: pure RGB binocular stereo vision (passive binocular system in the head), fact: f-20261208-ubs2vi }
+  ai_model: { value: '"BrainNet 2.0" + Co-Agents (dual-loop AI system)', fact: f-20261208-ubs2ai }
+deployments:
+  - customer: ROSSMANN (via Terra Robotics)
+    site: logistics centers
+    stage: pilote
+    fact: f-20261208-ubs2ro
+  - customer: Hitachi
+    site: Hitachi Elevator workshop
+    stage: annonce
+    fact: f-20261208-ubs2h2
+autonomy_notes:
+  - value: "swap battery autonomously within 3 minutes"
+    fact: f-20261208-ubs2sw
+official_url: https://www.ubtrobot.com/en/humanoid/products/walker-s2
+updated_at: 2026-12-08T11:40:00+01:00
+last_checked_at: 2026-12-08T11:40:00+01:00
+completeness: 0.31

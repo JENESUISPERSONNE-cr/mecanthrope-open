@@ -1,0 +1,12 @@
+id: galbot
+name: Galbot
+aliases: [ "银河通用机器人", "北京银河通用机器人股份有限公司" ]
+country: CN
+headquarters: { value: "北京市海淀区海淀大街3号1幢14层1401", fact: f-20261208-gbco02 }
+founded: { value: 2023, fact: f-20261208-gbco03 }
+role: [ constructeur ]
+robots: [ galbot-g1 ]
+official_url: https://www.galbot.com
+newsroom_url: https://www.galbot.com/news
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00

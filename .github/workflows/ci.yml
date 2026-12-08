@@ -1,0 +1,40 @@
+# Contrôles automatiques lancés sur chaque demande de fusion.
+# Une demande de fusion ne doit pas être fusionnée tant que ce contrôle échoue.
+name: Contrôles
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npm run typecheck
+      - name: Tests des scripts
+        run: npm test
+      - name: Schémas et références de la base
+        run: npm run validate
+      - name: Annotations de faits
+        run: npm run check:annotations
+      - name: Chiffres sans annotation dans les brouillons
+        run: npm run check:numbers
+      - name: Types et gabarits du site
+        run: npm run check -w site
+      - name: Build du site
+        run: npm run build

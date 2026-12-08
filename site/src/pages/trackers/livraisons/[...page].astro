@@ -1,0 +1,56 @@
+---
+import TrackerPage from "../../../components/TrackerPage.astro";
+import Base from "../../../layouts/Base.astro";
+import { SITE } from "../../../lib/site.ts";
+import { isTrackerPublished, isTrackerVisible, loadTracker } from "../../../lib/trackers.ts";
+
+// La page n'est générée que si le tracker est publié (published: true dans data/trackers/livraisons.yaml),
+// ou si SHOW_DRAFTS=1. Sinon l'adresse /trackers/livraisons/ n'existe pas.
+export function getStaticPaths() {
+  return isTrackerVisible("livraisons") ? [{ params: { page: undefined } }] : [];
+}
+const published = isTrackerPublished("livraisons");
+
+const tracker = loadTracker("livraisons");
+const description = "Combien de robots humanoïdes ont été livrés ? Unités par constructeur et par période, avec la source, le périmètre et la nature de chaque chiffre.";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Livraisons de robots humanoïdes par constructeur et par période",
+    description,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    inLanguage: "fr-FR",
+    creator: { "@type": "Organization", name: SITE.name, url: Astro.site?.href },
+    ...(tracker.updated_at ? { dateModified: tracker.updated_at } : {}),
+    variableMeasured: ["période", "constructeur", "modèle", "mesure", "unités", "périmètre", "nature de l'information"],
+    distribution: ["csv", "json"].map((ext) => ({ "@type": "DataDownload", encodingFormat: ext === "csv" ? "text/csv" : "application/json", contentUrl: new URL(`/trackers/livraisons.${ext}`, Astro.site).href })),
+  },
+];
+---
+<Base title="Livraisons de robots humanoïdes : le tracker" description={description} noindex={!published} searchable={published} schema={schema}
+  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Livraisons" }]}>
+  <h1>Livraisons de robots humanoïdes</h1>
+  <TrackerPage id="livraisons" valueHeading="Unités"
+    noChart="Pas de graphique : les chiffres officiels de livraison ne portent pas sur la même période pour au moins deux constructeurs. Les comparer dans une même figure serait trompeur.">
+    <p class="prose" slot="intro">Chaque ligne est un chiffre publié, avec sa source. La colonne « Mesure » sépare les livraisons des ventes, des expéditions, de la production, des déploiements, des commandes et des objectifs. La colonne « Nature » dit qui parle : le constructeur dans un document officiel, un dirigeant, ou un tiers : cabinet d'analystes, ou concurrent qui cite un chiffre dans son propre prospectus.</p>
+    <section class="prose">
+      <h2>Méthode</h2>
+      <ul>
+        <li>Nous reprenons le chiffre tel que la source l'écrit, avec sa réserve : « plus de », « environ », « objectif ».</li>
+        <li>Un chiffre officiel vient du constructeur : communiqué, rapport, prospectus ou page de son site. Il reste une déclaration du constructeur : nous ne l'avons pas contrôlé chez ses clients.</li>
+        <li>Quand deux sources donnent deux chiffres pour la même chose, les deux lignes figurent dans le tableau.</li>
+        <li>Nous n'additionnons rien entre sources ni entre périodes.</li>
+      </ul>
+      <h2>Limites des données</h2>
+      <ul>
+        <li>Les périmètres diffèrent : un modèle ou toute une gamme, des clients ou un usage interne, un cumul ou une année.</li>
+        <li>« Livré », « vendu », « expédié », « déployé » et « produit » ne veulent pas dire la même chose, et les constructeurs ne définissent pas toujours ces mots.</li>
+        <li>Plusieurs constructeurs ne publient aucun chiffre. La liste de nos recherches figure plus bas.</li>
+        <li>Les cumuls de production d'AGIBOT n'ont pas tous le même périmètre : les 5 000e et 10 000e sont des « humanoid robots », le 15 000e un « robot », le 20 000e un « general-purpose embodied robot » selon la page À propos (« humanoid robot » selon le communiqué Chimelong).</li>
+        <li>Certains documents n'ont pas pu être lus par notre chaîne (sites investisseurs qui refusent l'accès, pages servies par script, pages interdites par robots.txt). Ils sont signalés.</li>
+      </ul>
+      <p>Correction du 08/12/2026 : la phrase « Le constructeur vend aussi des quadrupèdes », écrite à propos d'AGIBOT, est retirée. Aucun fait de notre base ne la portait. Voir la <a href="/corrections/">page des corrections</a>.</p>
+    </section>
+  </TrackerPage>
+</Base>

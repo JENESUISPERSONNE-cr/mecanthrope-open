@@ -1,0 +1,10 @@
+id: boston-dynamics
+name: Boston Dynamics
+country: US
+founded: { value: "1992", fact: f-20261208-bda032 }
+role: [ constructeur ]
+robots: [ boston-dynamics-atlas ]
+official_url: https://bostondynamics.com
+newsroom_url: https://bostondynamics.com/news/
+updated_at: 2026-12-08T13:30:00+01:00
+last_checked_at: 2026-12-08T13:30:00+01:00

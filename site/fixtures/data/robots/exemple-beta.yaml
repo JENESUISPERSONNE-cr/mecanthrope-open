@@ -1,0 +1,20 @@
+# Fiche fictive, mode démonstration.
+id: "exemple-beta"
+name: "Exemple Beta"
+aliases: ["Exemple Beta (fictif)"]
+company_id: "atelier-fictif"
+category: "humanoide-bipede"
+lifecycle: "precommande"
+lifecycle_fact: "f-20261201-ex0024"
+specs: {"height_cm": {"value": 175, "unit": "cm", "fact": "f-20261201-ex0025"}, "weight_kg": {"value": 70, "unit": "kg", "fact": "f-20261201-ex0026"}, "degrees_of_freedom": {"value": 40, "fact": "f-20261201-ex0029"}, "hand_dof": {"value": 12, "fact": "f-20261201-ex0030"}, "payload_kg": {"value": 15, "unit": "kg", "fact": "f-20261201-ex0031"}, "max_speed_m_s": {"value": 1.5, "unit": "m/s", "fact": "f-20261201-ex0032"}, "battery_wh": {"value": 2300, "unit": "Wh", "fact": "f-20261201-ex0033"}, "runtime_h": {"value": 4, "unit": "h", "fact": "f-20261201-ex0034"}, "compute": {"value": "Calculateur embarqué fictif", "fact": "f-20261201-ex0035"}, "sensors": {"value": "Caméra de profondeur, lidar (fictif)", "fact": "f-20261201-ex0036"}, "sdk_open": {"value": true, "fact": "f-20261201-ex0037"}}
+target_use: ["recherche", "education"]
+announced_on: {"value": "2026-03-01", "fact": "f-20261201-ex0027"}
+first_delivery_on: {"value": "2026-10-01", "fact": "f-20261201-ex0028"}
+prices: [{"amount": 95000, "currency": "USD", "market": "États-Unis", "variant": "de base", "tax_included": false, "kind": "precommande", "as_of": "2026-12-01", "fact": "f-20261201-ex0038"}, {"amount": 90000, "currency": "USD", "market": "États-Unis", "variant": "de base", "tax_included": false, "kind": "public", "as_of": "2026-12-04", "fact": "f-20261201-ex0039"}]
+europe: {"sold_in_eu": {"value": false, "fact": "f-20261201-ex0040"}, "ce_marking": {"value": "Aucune information publiée", "fact": "f-20261201-ex0041"}, "warranty": {"value": "12 mois (fictif)", "fact": "f-20261201-ex0042"}}
+deliveries: [{"period": "2026-S1", "units": 40, "scope": "Livraisons du modèle seul, monde", "fact": "f-20261201-ex0043"}]
+deployments: [{"customer": "Université Fictive", "site": "Laboratoire de démonstration", "units": 2, "stage": "pilote", "fact": "f-20261201-ex0044"}]
+autonomy_notes: [{"value": "Marche autonome ; manipulation téléopérée lors des démonstrations (fictif)", "fact": "f-20261201-ex0045"}]
+official_url: "https://example.com/produit"
+updated_at: "2026-12-05T10:00:00Z"
+last_checked_at: "2026-12-05T10:00:00Z"

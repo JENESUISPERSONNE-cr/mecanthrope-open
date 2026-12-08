@@ -1,0 +1,17 @@
+id: unitree-h1-2
+name: Unitree H1-2
+company_id: unitree
+category: humanoide-bipede
+lifecycle: concept
+lifecycle_fact: f-20261208-h12gn1
+specs:
+  height_cm: { value: 178, unit: cm, fact: f-20261208-h12sz1 }
+  weight_kg: { value: 70, unit: kg, fact: f-20261208-h12wg1 }
+  degrees_of_freedom: { value: 27, fact: f-20261208-h12df1 }
+  max_speed_m_s: { value: "<2", unit: m/s, fact: f-20261208-h12sp1 }
+  battery_wh: { value: 864, unit: Wh, fact: f-20261208-h12bt1 }
+  compute: { value: "Intel Core i5 (Platform Function), Intel Core i7 (User Development)", fact: f-20261208-h12cp1 }
+  sensors: { value: 3D LIDAR + Depth Camera, fact: f-20261208-h12sn1 }
+official_url: https://www.unitree.com/h1
+updated_at: 2026-12-08T17:00:00+01:00
+last_checked_at: 2026-12-08T17:00:00+01:00

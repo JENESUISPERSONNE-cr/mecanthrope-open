@@ -1,0 +1,22 @@
+id: limx
+name: LimX Dynamics
+aliases: [ "逐际动力" ]
+country: CN
+headquarters: { value: "15th Floor, Building E, Nanshan I Valley, Shenzhen, China", fact: f-20261208-240zrl }
+role: [ constructeur ]
+robots: [ limx-oli ]
+funding_rounds:
+  - date: "2026-02-02"
+    round: "Series B"
+    amount: 200000000
+    currency: USD
+    investors: [ "Stone Venture", "JD", "Oriental Fortune Capital", "CoStone Capital" ]
+    fact: f-20261208-7fc7wt
+  - date: "2026-07-14"
+    round: "Pre-IPO"
+    investors: [ "IDG Capital", "Lens Technology", "GGG Group", "Redstone VC", "WestSummit Capital", "Hefei Binhu Industry Development Group" ]
+    fact: f-20261208-u0bye5
+official_url: https://www.limxdynamics.com
+newsroom_url: https://www.limxdynamics.com/en/news
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

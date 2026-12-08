@@ -1,0 +1,29 @@
+id: xpeng-iron
+name: XPENG IRON
+aliases: [ IRON ]
+company_id: xpeng
+category: humanoide-bipede
+target_use: [ accueil, education ]
+lifecycle: prototype
+lifecycle_fact: f-20261208-xpe1m3
+announced_on: { value: "2026-11-25", fact: f-20261208-xf9a2c }
+specs:
+  degrees_of_freedom: { value: 76, fact: f-20261208-xpa4k7 }
+  compute: { value: 2250, unit: TOPS, fact: f-20261208-xpa9k7 }
+  sensors: { value: "more than 1,500 tactile sensing points", fact: f-20261208-xpa7k7 }
+  ai_model: { value: XPENG Turing Physical AI architecture (VLA 3.0), fact: f-20261208-xpb1k7 }
+deployments:
+  - customer: XPENG (magasins de détail XPENG en Chine, usage interne)
+    stage: annonce
+    fact: f-20261208-xf08n4
+  - customer: XPENG (réseau de showrooms XPENG à l'étranger, usage interne, pays non précisés)
+    stage: annonce
+    fact: f-20261208-xf07n4
+autonomy_notes:
+  - { value: autonomous navigation and route planning, fact: f-20261208-xpe4m3 }
+  - { value: target of 24-hour availability, fact: f-20261208-xpb8k7 }
+  - { value: autonomous charging, fact: f-20261208-xf04n4 }
+official_url: https://www.xpeng.com/technology/ai_robot_iron
+updated_at: 2026-12-08T16:00:00+01:00
+last_checked_at: 2026-12-08T16:00:00+01:00
+completeness: 0.38

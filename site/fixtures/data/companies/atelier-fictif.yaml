@@ -1,0 +1,15 @@
+# Fiche fictive, mode démonstration.
+id: "atelier-fictif"
+name: "Atelier Fictif"
+country: "DE"
+headquarters: {"value": "Ville Fictive", "fact": "f-20261201-ex0055"}
+founded: {"value": 2019, "fact": "f-20261201-ex0056"}
+employees: {"value": 250, "fact": "f-20261201-ex0057"}
+role: ["constructeur"]
+listing: {"status": "non-cotee", "fact": "f-20261201-ex0058"}
+funding_rounds: [{"date": "2026-06-15", "round": "Série B", "amount": 50000000, "currency": "USD", "investors": ["Fonds Fictif"], "fact": "f-20261201-ex0059"}]
+financials: [{"period": "2026-S1", "metric": "unites-livrees", "value": 40, "fact": "f-20261201-ex0060"}]
+robots: ["exemple-beta"]
+official_url: "https://example.com/"
+updated_at: "2026-12-05T10:00:00Z"
+last_checked_at: "2026-12-05T10:00:00Z"

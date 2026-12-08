@@ -1,0 +1,11 @@
+id: booster
+name: Booster Robotics
+aliases: [ Booster Robotics Technology Co., Ltd. ]
+country: CN
+role: [ constructeur ]
+founded: { value: "2023-06", fact: f-20261208-bstfn2 }
+robots: [ booster-k1, booster-t2 ]
+official_url: https://www.booster.tech
+newsroom_url: https://www.booster.tech/news
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

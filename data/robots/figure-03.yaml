@@ -1,0 +1,53 @@
+id: figure-03
+name: Figure 03
+aliases:
+  - F.03
+company_id: figure-ai
+category: humanoide-bipede
+lifecycle: prototype
+lifecycle_fact: f-20261208-w8c2rx
+announced_on:
+  value: "2025-10-09"
+  fact: f-20261208-q4n7ka
+target_use:
+  - domicile
+specs:
+  height_cm:
+    value: 172.72
+    unit: cm
+    fact: f-20261208-h8k2vn
+  weight_kg:
+    value: 61
+    unit: kg
+    fact: f-20261208-m7t3qa
+  payload_kg:
+    value: 20
+    unit: kg
+    fact: f-20261208-p4w9ze
+  max_speed_m_s:
+    value: 1.2
+    unit: m/s
+    fact: f-20261208-s5c1xb
+  battery_wh:
+    value: 2300
+    unit: Wh
+    fact: f-20261208-j7y3tq
+  runtime_h:
+    value: 5
+    unit: h (at peak performance)
+    fact: f-20261208-b1x5uh
+  sensors:
+    value: Head cameras, palm cameras, fingertip tactile sensors, and full-body proprioception
+    fact: f-20261208-d4k0ap
+  ai_model:
+    value: Helix 02
+    fact: f-20261208-n8e5rv
+deployments:
+  - customer: BMW Group
+    site: Plant Spartanburg, Hall 52
+    stage: annonce
+    fact: f-20261208-m5d9je
+official_url: https://www.figure.ai/figure
+updated_at: "2026-12-08T14:00:00+01:00"
+last_checked_at: "2026-12-08T14:00:00+01:00"
+completeness: 0.5

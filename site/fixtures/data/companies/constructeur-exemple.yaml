@@ -1,0 +1,15 @@
+# Fiche fictive, mode démonstration.
+id: "constructeur-exemple"
+name: "Constructeur Exemple"
+country: "FR"
+headquarters: {"value": "Ville Fictive", "fact": "f-20261201-ex0049"}
+founded: {"value": 2019, "fact": "f-20261201-ex0050"}
+employees: {"value": 250, "fact": "f-20261201-ex0051"}
+role: ["constructeur"]
+listing: {"status": "non-cotee", "fact": "f-20261201-ex0052"}
+funding_rounds: [{"date": "2026-06-15", "round": "Série B", "amount": 50000000, "currency": "USD", "investors": ["Fonds Fictif"], "fact": "f-20261201-ex0053"}]
+financials: [{"period": "2026-S1", "metric": "unites-livrees", "value": 1500, "fact": "f-20261201-ex0054"}]
+robots: ["exemple-alpha", "exemple-gamma"]
+official_url: "https://example.com/"
+updated_at: "2026-12-05T10:00:00Z"
+last_checked_at: "2026-12-05T10:00:00Z"

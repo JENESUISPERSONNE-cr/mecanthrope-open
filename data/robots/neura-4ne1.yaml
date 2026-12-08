@@ -1,0 +1,20 @@
+id: neura-4ne1
+name: NEURA 4NE1
+aliases: [ 4NE1, 4NE1 Gen 4 ]
+company_id: neura
+category: humanoide-bipede
+lifecycle: precommande
+lifecycle_fact: f-20261208-n4res1
+specs:
+  height_cm: { value: 180, unit: cm, fact: f-20261208-n4hgt1 }
+  weight_kg: { value: 80, unit: kg, fact: f-20261208-n4wgt1 }
+  payload_kg: { value: "10-20", unit: kg, fact: f-20261208-n4pay1 }
+  ai_model: { value: NEURON AI, fact: f-20261208-n4ai01 }
+prices:
+  - { kind: precommande, amount: 98000, currency: EUR, variant: "Gen 3.5 (libellé de la page de réservation)", tax_included: false, as_of: "2026-12-08", fact: f-20261208-n4prc1 }
+autonomy_notes:
+  - { value: "Operating Time (h) 24/7", fact: f-20261208-cnpz01 }
+  - { value: "a high-capacity battery (capacité non communiquée)", fact: f-20261208-sv51qe }
+official_url: https://neura-robotics.com/products/4ne1/
+updated_at: 2026-12-08T13:45:00+01:00
+last_checked_at: 2026-12-08T13:45:00+01:00

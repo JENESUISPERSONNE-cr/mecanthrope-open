@@ -1,0 +1,18 @@
+id: tesla
+name: Tesla, Inc.
+country: US
+headquarters:
+  value: "Austin, Texas"
+  fact: f-20261208-67z7nw
+employees:
+  value: 134785
+  unit: employés
+  fact: f-20261208-00cj94
+listing:
+  status: cotee
+  exchange: "The NASDAQ Global Select Market"
+  ticker: TSLA
+  fact: f-20261208-d77fxj
+robots: [ tesla-optimus ]
+updated_at: 2026-12-08T13:45:00+01:00
+last_checked_at: 2026-12-08T13:45:00+01:00

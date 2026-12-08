@@ -1,0 +1,17 @@
+id: apptronik-apollo-2
+name: Apptronik Apollo 2
+aliases: [ Apollo 2 ]
+company_id: apptronik
+lifecycle: prototype
+lifecycle_fact: f-20261208-1nq15n
+category: humanoide-bipede
+target_use: [ industrie, logistique ]
+announced_on: { value: "2026-06-30", fact: f-20261208-ng1ab9 }
+deployments:
+  - { customer: Mercedes-Benz, site: "Robot Park (collecte de données)", stage: annonce, fact: f-20261208-jbbld6 }
+  - { customer: GXO, site: "Robot Park (collecte de données)", stage: annonce, fact: f-20261208-3inoux }
+autonomy_notes:
+  - { value: "combination of teleoperation and autonomous execution", fact: f-20261208-jugn33 }
+official_url: https://apptronik.com/apollo/apollo-2
+updated_at: 2026-12-08T13:40:00+01:00
+last_checked_at: 2026-12-08T13:40:00+01:00

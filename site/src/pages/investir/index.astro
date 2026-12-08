@@ -1,0 +1,68 @@
+---
+// Rubrique Investir : information générale uniquement (règle 9 de CLAUDE.md). Aucun conseil, aucune appréciation d'une valeur.
+import { getCollection } from "astro:content";
+import Src from "../../components/Src.astro";
+import Tile from "../../components/Tile.astro";
+import Base from "../../layouts/Base.astro";
+import { guideCover, ogPath, pageCover } from "../../lib/cover-specs.ts";
+import { motifFromSlug } from "../../lib/covers.ts";
+import { Sources, companies, label, robots } from "../../lib/data.ts";
+import SourceList from "../../components/SourceList.astro";
+import { AFFILIATE_LINKS } from "../../lib/site.ts";
+import { isTrackerVisible } from "../../lib/trackers.ts";
+const guides = (await getCollection("guides")).filter((g) => motifFromSlug(g.id) === "bourse");
+const src = new Sources();
+const listed = companies
+  .filter((c) => c.listing?.status && c.listing.status !== "non-cotee")
+  .map((c) => ({ c, n: src.ref(c.listing?.fact), models: robots.filter((r) => r.company_id === c.id).length }));
+const description = "Quelles sociétés de la robotique humanoïde sont cotées en bourse, sur quelles places, et où lire leurs documents officiels. Information générale, sans conseil.";
+---
+<Base title="Investir dans la robotique humanoïde : sociétés cotées et documents officiels" description={description} crumbs={[{ name: "Investir" }]} image={ogPath.page("investir")} searchable>
+  <p class="kicker">Investir</p>
+  <h1>Investir : les sociétés, leurs places de cotation, leurs documents</h1>
+  <p class="lede">Cette rubrique dit qui est coté, où, et renvoie aux documents officiels. Elle ne dit pas quoi acheter.</p>
+  <p class="notice"><strong>Information générale, pas un conseil.</strong> Mécanthrope ne recommande l'achat ou la vente d'aucun titre et ne porte aucune appréciation sur une valeur. Investir comporte un risque de perte en capital, qui peut être totale. Les performances passées ne préjugent pas des performances futures. Avant toute décision, lisez les documents officiels de la société et, si besoin, consultez un conseiller en investissements financiers enregistré.</p>
+  {AFFILIATE_LINKS.length > 0 && <p class="notice"><strong>Liens affiliés.</strong> Cette page contient des liens rémunérés : nous touchons une commission si vous ouvrez un compte via eux, sans surcoût pour vous. Cela ne modifie ni les faits ni l'ordre des sociétés.</p>}
+
+  <h2>Sociétés cotées ou liées à une société cotée</h2>
+  {listed.length === 0 ? (
+    <p class="muted">Aucune société cotée dans notre base pour l'instant.</p>
+  ) : (
+    <div class="table-wrap">
+      <table>
+        <caption>Par ordre alphabétique. Statut boursier relevé dans les documents cités.</caption>
+        <thead><tr><th scope="col">Société</th><th scope="col">Statut</th><th scope="col">Place de cotation</th><th scope="col">Symbole</th><th scope="col">Documents officiels</th><th scope="col">Fiches robots</th></tr></thead>
+        <tbody>
+          {listed.map(({ c, models }) => (
+            <tr>
+              <th scope="row"><a href={`/entreprises/${c.id}/`}>{c.name}</a></th>
+              <td>{label("listing", c.listing?.status)}{" "}<Src fact={c.listing?.fact} /></td>
+              <td class={c.listing?.exchange ? undefined : "nc"}>{c.listing?.exchange ?? "non communiqué"}</td>
+              <td class={c.listing?.ticker ? "num" : "nc"}>{c.listing?.ticker ?? "non communiqué"}</td>
+              <td class={c.investor_relations_url ? undefined : "nc"}>{c.investor_relations_url ? <a href={c.investor_relations_url} rel="noopener">Relations investisseurs ↗</a> : "non communiqué"}</td>
+              <td class="num">{models}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+  <p class="muted small">Une société cotée peut tirer l'essentiel de son activité d'autre chose que les robots humanoïdes : la fiche de chaque entreprise donne ce que ses documents en disent. Les sociétés non cotées de notre base ne sont pas accessibles sur un marché réglementé.</p>
+
+  <div class="section-head"><h2>À lire</h2></div>
+  <ul class="grid grid-3">
+    {guides.map((g) => <Tile href={`/guides/${g.id}/`} title={g.data.title} cover={guideCover(g)} text={g.data.description} />)}
+    {isTrackerVisible("financement") && <Tile href="/trackers/financement/" title="Tracker des financements" cover={pageCover("Tracker", "Financements", "bourse")} text="Levées de fonds et valorisations des sociétés du secteur, chiffre par chiffre, avec leur source." />}
+    <Tile href="/entreprises/" title="Fiches entreprises" cover={pageCover("Entreprises", "Entreprises", "monde")} text="Statut boursier, levées, résultats publiés et robots de chaque société." />
+  </ul>
+
+  {AFFILIATE_LINKS.length > 0 && (
+    <section aria-labelledby="h-partenaires">
+      <h2 id="h-partenaires">Partenaires</h2>
+      <ul class="list">
+        {AFFILIATE_LINKS.map((a) => <li><h3><a href={a.href} rel="sponsored nofollow noopener">{a.name}</a></h3><p>{a.text} <span class="tag">lien affilié</span></p></li>)}
+      </ul>
+    </section>
+  )}
+  <SourceList facts={src.list()} />
+</Base>

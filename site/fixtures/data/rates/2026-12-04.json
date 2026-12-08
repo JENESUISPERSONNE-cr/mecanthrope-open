@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "base": "EUR",
+  "source_name": "Taux fictif de démonstration",
+  "source_url": "https://example.com/taux",
+  "retrieved_at": "2026-12-04T16:00:00Z",
+  "rates": {
+    "USD": 1.25,
+    "CNY": 8
+  }
+}

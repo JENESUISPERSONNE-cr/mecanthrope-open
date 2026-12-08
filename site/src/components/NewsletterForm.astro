@@ -1,0 +1,22 @@
+---
+// Inscription à double confirmation : le formulaire envoie l'adresse à /api/newsletter,
+// qui demande à l'outil newsletter d'envoyer l'email de confirmation. Fonctionne sans JavaScript.
+interface Props {
+  id?: string;
+}
+const { id = "nl" } = Astro.props;
+---
+<form class="newsletter" method="post" action="/api/newsletter">
+  <label for={`${id}-email`}>Votre adresse email</label>
+  <div class="row">
+    <input id={`${id}-email`} type="email" name="email" required autocomplete="email" placeholder="vous@exemple.fr" />
+    <button type="submit">S'inscrire</button>
+  </div>
+  <label class="check">
+    <input type="checkbox" name="consent" value="oui" required />
+    <span>J'accepte de recevoir la lettre hebdomadaire de Mécanthrope. Un email de confirmation me sera envoyé ; je peux me désinscrire à tout moment. Voir la <a href="/confidentialite/">politique de confidentialité</a>.</span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label>Ne pas remplir ce champ <input type="text" name="site_web" tabindex="-1" autocomplete="off" /></label>
+  </div>
+</form>

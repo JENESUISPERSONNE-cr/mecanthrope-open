@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import { COMPARE_MIN, comparePairs, compareHref, robots } from "../../lib/data.ts";
+const pairs = comparePairs();
+const description = "Comparer deux robots humanoïdes côte à côte : taille, masse, prix, disponibilité en Europe. Tableaux générés depuis notre base de faits sourcés.";
+---
+<Base title="Comparateur de robots humanoïdes" description={description} crumbs={[{ name: "Comparer" }]}>
+  <h1>Comparateur de robots</h1>
+  <p class="lede">Deux robots côte à côte, à partir des mêmes faits sourcés que leurs fiches.</p>
+  <p class="prose">Une comparaison n'est proposée que si les deux fiches sont publiées, renseignées à au moins {Math.round(COMPARE_MIN * 100)} % et appartiennent à la même catégorie. {robots.length > 0 && `${pairs.length} ${pairs.length > 1 ? "comparaisons disponibles" : "comparaison disponible"} sur ${robots.length} fiches.`}</p>
+  {pairs.length === 0 ? (
+    <p class="muted">Aucune comparaison disponible pour l'instant.</p>
+  ) : (
+    <ul class="list">{pairs.map(([a, b]) => <li><h2><a href={compareHref(a, b)}>{a.name} et {b.name}</a></h2></li>)}</ul>
+  )}
+</Base>

@@ -1,0 +1,11 @@
+# Fiche fictive, mode démonstration.
+id: "exemple-gamma"
+name: "Exemple Gamma"
+aliases: ["Exemple Gamma (fictif)"]
+company_id: "constructeur-exemple"
+category: "humanoide-bipede"
+lifecycle: "prototype"
+lifecycle_fact: "f-20261201-ex0046"
+specs: {"height_cm": {"value": 160, "unit": "cm", "fact": "f-20261201-ex0047"}, "weight_kg": {"value": 55, "unit": "kg", "fact": "f-20261201-ex0048"}}
+updated_at: "2026-12-05T10:00:00Z"
+last_checked_at: "2026-12-05T10:00:00Z"

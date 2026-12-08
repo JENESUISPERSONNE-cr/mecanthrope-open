@@ -1,0 +1,13 @@
+id: pal
+name: PAL Robotics
+aliases: [ "PAL ROBOTICS, S.L." ]
+country: ES
+headquarters: { value: "Barcelona, Spain", fact: f-20261208-pahq01 }
+founded: { value: "2004", fact: f-20261208-pafd01 }
+employees: { value: 100, unit: team players, fact: f-20261208-paemp1 }
+role: [ constructeur ]
+robots: [ pal-kangaroo, pal-talos ]
+official_url: https://pal-robotics.com
+newsroom_url: https://pal-robotics.com/news/
+updated_at: 2026-12-08T18:30:00+01:00
+last_checked_at: 2026-12-08T18:30:00+01:00

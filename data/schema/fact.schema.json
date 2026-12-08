@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fact.schema.json",
+  "title": "Fait sourcé",
+  "description": "Unité atomique de la base : une affirmation vérifiable, une source, une date. Stocké en JSONL dans data/facts/AAAA-MM.jsonl.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "subject_type", "subject_id", "attribute", "value", "status", "source_url", "source_type", "source_name", "retrieved_at", "confidence"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^f-[0-9]{8}-[a-z0-9]{6}$",
+      "description": "f-AAAAMMJJ-xxxxxx (date de création + suffixe aléatoire)"
+    },
+    "subject_type": { "enum": ["robot", "company", "market", "regulation", "person"] },
+    "subject_id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "attribute": {
+      "type": "string",
+      "description": "Nom de champ normalisé, ex. price, height_cm, units_delivered, funding_round, eu_availability"
+    },
+    "value": { "description": "Valeur brute telle que donnée par la source", "type": ["string", "number", "boolean"] },
+    "unit": { "type": "string", "description": "Unité ou devise ISO 4217" },
+    "period": { "type": "string", "description": "Période couverte si pertinent, ex. 2025, 2026-S1, 2026-Q3" },
+    "status": {
+      "enum": ["annonce", "demontre", "livre", "certifie", "declare", "estime-par-tiers"],
+      "description": "Nature de l'affirmation. 'declare' = propos d'un dirigeant, ou livraisons revendiquées par le constructeur sans client nommé (affiché « selon le constructeur ») ; 'estime-par-tiers' = cabinet d'analystes"
+    },
+    "fact_date": { "type": "string", "format": "date", "description": "Date à laquelle le fait est vrai ou a été annoncé" },
+    "source_url": { "type": "string", "format": "uri" },
+    "source_type": { "enum": ["primaire", "reglementaire", "scientifique", "analyste", "media-origine", "media-secondaire"] },
+    "source_name": { "type": "string" },
+    "source_lang": { "type": "string", "description": "Code langue ISO 639-1 de la source" },
+    "source_excerpt": {
+      "type": "string",
+      "maxLength": 160,
+      "description": "Court extrait (moins de 15 mots) permettant de retrouver le fait dans la source. Usage interne de preuve."
+    },
+    "archive_url": { "type": "string", "format": "uri", "description": "Copie archivée de la source, si disponible" },
+    "retrieved_at": { "type": "string", "format": "date-time" },
+    "confidence": { "enum": ["haute", "moyenne", "faible"] },
+    "verified_at": { "type": "string", "format": "date-time" },
+    "superseded_by": { "type": "string", "description": "Identifiant du fait qui remplace celui-ci" },
+    "notes": { "type": "string" }
+  }
+}

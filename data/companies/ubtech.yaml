@@ -1,0 +1,17 @@
+id: ubtech
+name: UBTECH Robotics
+aliases: [ UBTECH ROBOTICS CORP LTD ]
+country: CN
+founded: { value: 2012-03, fact: f-20261208-ubcofo }
+role: [ constructeur ]
+listing:
+  status: cotee
+  exchange: Hong Kong Stock Exchange (Main Board)
+  ticker: 9880.HK
+  fact: f-20261208-ubcoli
+robots: [ ubtech-walker-s2, ubtech-walker-s1 ]
+official_url: https://www.ubtrobot.com
+newsroom_url: https://www.ubtrobot.com/en/about/news
+investor_relations_url: https://www.ubtrobot.com/en/investor-relations
+updated_at: 2026-12-08T11:40:00+01:00
+last_checked_at: 2026-12-08T11:40:00+01:00

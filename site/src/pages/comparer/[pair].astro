@@ -1,0 +1,87 @@
+---
+import Refs from "../../components/Refs.astro";
+import SourceList from "../../components/SourceList.astro";
+import Base from "../../layouts/Base.astro";
+import { LABELS, QUOTE, Sources, comparePairs, companyName, hasAmount, headlinePrice, isClaim, isQuote, label, money, type Robot, type Sourced } from "../../lib/data.ts";
+import { NC, NV, fmtDate, fmtNum, fmtValue } from "../../lib/format.ts";
+import { SITE } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return comparePairs().map(([a, b]) => ({ params: { pair: `${a.id}-vs-${b.id}` }, props: { a, b } }));
+}
+interface Props {
+  a: Robot;
+  b: Robot;
+}
+const { a, b } = Astro.props;
+const src = new Sources();
+const cell = (s?: Sourced, unit?: string, unverified = false) => ({ text: s ? fmtValue(s.value, s.unit ?? unit) : unverified ? NV : NC, n: src.ref(s?.fact), known: Boolean(s) });
+const plain = (text: string | undefined, fact?: string) => ({ text: text ?? NC, n: src.ref(fact), known: text !== undefined });
+const priceCell = (r: Robot) => {
+  const p = headlinePrice(r);
+  // Prix sur devis : ni montant ni conversion.
+  if (isQuote(p)) return plain(QUOTE, p?.fact);
+  return plain(hasAmount(p) ? `${money(p.amount, p.currency, p.as_of)} (${label("priceKind", p.kind)})` : undefined, p?.fact);
+};
+const rows = [
+  { name: "Constructeur", cells: [a, b].map((r) => plain(companyName(r.company_id))) },
+  { name: "Statut", cells: [a, b].map((r) => plain(label("lifecycle", r.lifecycle), r.lifecycle_fact)) },
+  ...Object.entries(LABELS.spec).map(([key, [name, unit]]) => ({ name, cells: [a, b].map((r) => cell(r.specs?.[key], unit, r.specs_not_verified?.includes(key))) })),
+  { name: "Prix", cells: [a, b].map(priceCell) },
+  { name: "Vendu dans l'UE", cells: [a, b].map((r) => cell(r.europe?.sold_in_eu)) },
+  { name: "Marquage CE", cells: [a, b].map((r) => cell(r.europe?.ce_marking)) },
+  { name: "Première livraison", cells: [a, b].map((r) => plain(r.first_delivery_on ? `${fmtDate(r.first_delivery_on.value)}${isClaim(r.first_delivery_on.fact) ? ` (${label("status", "declare")})` : ""}` : undefined, r.first_delivery_on?.fact)) },
+];
+
+// Paragraphe d'analyse généré : uniquement des écarts calculés sur des valeurs sourcées des deux fiches.
+const num = (r: Robot, key: string) => (typeof r.specs?.[key]?.value === "number" ? (r.specs[key].value as number) : null);
+const sentences: string[] = [];
+const diff = (key: string, name: string, unit: string) => {
+  const [x, y] = [num(a, key), num(b, key)];
+  if (x === null || y === null) return;
+  if (x === y) sentences.push(`${name} : ${fmtNum(x)} ${unit} pour les deux modèles.`);
+  else sentences.push(`${name} : ${fmtNum(x)} ${unit} pour ${a.name}, ${fmtNum(y)} ${unit} pour ${b.name}, soit ${fmtNum(Math.round(Math.abs(x - y) * 100) / 100)} ${unit} d'écart.`);
+};
+diff("height_cm", "Taille", "cm");
+diff("weight_kg", "Masse", "kg");
+diff("payload_kg", "Charge utile", "kg");
+diff("runtime_h", "Autonomie", "h");
+if (a.lifecycle !== b.lifecycle) sentences.push(`Les deux modèles n'en sont pas au même stade : ${a.name} est au statut « ${label("lifecycle", a.lifecycle)} », ${b.name} au statut « ${label("lifecycle", b.lifecycle)} ».`);
+else sentences.push(`Les deux sont au statut « ${label("lifecycle", a.lifecycle)} ».`);
+const [pa, pb] = [headlinePrice(a), headlinePrice(b)];
+// Seuls deux prix chiffrés se comparent : un prix sur devis n'entre dans aucun écart.
+const quoted = [a, b].filter((r) => isQuote(headlinePrice(r)));
+if (quoted.length > 0) sentences.push(`Prix ${QUOTE} pour ${quoted.length === 2 ? "les deux modèles" : (quoted[0] as Robot).name}.`);
+if (hasAmount(pa) && hasAmount(pb) && pa.currency === pb.currency && pa.amount !== pb.amount) {
+  const [cheap, dear] = pa.amount < pb.amount ? [a, b] : [b, a];
+  sentences.push(`Dans la même monnaie (${pa.currency}), le prix relevé pour ${cheap.name} est inférieur à celui relevé pour ${dear.name} ; les deux prix ne portent pas forcément sur le même marché ni le même type d'offre, voir le tableau.`);
+} else if (!pa || !pb) sentences.push(`Prix ${NC} pour ${!pa && !pb ? "les deux modèles" : (!pa ? a : b).name}.`);
+const euKnown = [a, b].filter((r) => r.europe?.sold_in_eu?.value === true);
+sentences.push(euKnown.length === 2 ? "Les deux sont indiqués comme vendus dans l'Union européenne." : euKnown.length === 1 ? `Seul ${(euKnown[0] as Robot).name} est indiqué comme vendu dans l'Union européenne.` : "Aucun des deux n'est indiqué comme vendu dans l'Union européenne dans les sources consultées.");
+
+const title = `${a.name} ou ${b.name} : comparaison`;
+const description = `${a.name} (${companyName(a.company_id)}) et ${b.name} (${companyName(b.company_id)}) côte à côte : taille, masse, prix, statut, disponibilité en Europe, avec les sources.`;
+---
+<Base title={title} description={description} searchable
+  crumbs={[{ name: "Comparer", href: "/comparer/" }, { name: `${a.name} et ${b.name}` }]}>
+  <h1>{a.name} ou {b.name} : comparaison</h1>
+  <div class="prose">
+    <p>{sentences.join(" ")}</p>
+    <p class="small muted">Ce paragraphe est calculé à partir des valeurs sourcées du tableau. Il ne constitue ni un classement ni une recommandation d'achat.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Critère</th><th scope="col"><a href={`/robots/${a.id}/`}>{a.name}</a></th><th scope="col"><a href={`/robots/${b.id}/`}>{b.name}</a></th></tr></thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row">{row.name}</th>
+            {row.cells.map((c) => <td class={c.known ? undefined : "nc"}>{c.text}<Refs n={c.n} /></td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <SourceList facts={src.list()} />
+  <p class="box small">Comparaison générée depuis la base de faits de Mécanthrope, produite avec l'IA Claude sous la responsabilité de {SITE.director}. L'ordre et le contenu ne dépendent d'aucun partenariat commercial. <a href="/methode/">Notre méthode</a>.</p>
+</Base>

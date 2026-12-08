@@ -1,0 +1,12 @@
+id: fourier
+name: Fourier
+country: CN
+headquarters: { value: "Shanghai, China", fact: f-20261208-f7xc2t }
+founded: { value: 2015, fact: f-20261208-8mbois }
+employees: { value: "over 500", unit: employees, fact: f-20261208-yvascn }
+role: [ constructeur ]
+robots: [ fourier-gr-2, fourier-gr-3 ]
+official_url: https://www.fftai.com
+newsroom_url: https://www.fftai.com/fourier/newsroom
+updated_at: 2026-12-08T14:45:00+01:00
+last_checked_at: 2026-12-08T14:45:00+01:00

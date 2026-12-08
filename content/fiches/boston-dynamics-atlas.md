@@ -1,0 +1,19 @@
+---
+robot: boston-dynamics-atlas
+updated_at: 2026-12-08
+sensitive: false
+sensitive_reasons: []
+facts: [f-20261208-bda011, f-20261208-bda043, f-20261208-bda031, f-20261208-bda013, f-20261208-bda014, f-20261208-bda015, f-20261208-bda016, f-20261208-bda017, f-20261208-bda019, f-20261208-bda018, f-20261208-bda039, f-20261208-bda020, f-20261208-bda021, f-20261208-bda022, f-20261208-bda038, f-20261208-bda001, f-20261208-bda036, f-20261208-bda042, f-20261208-bda035, f-20261208-bda004, f-20261208-bda037, f-20261208-bda005, f-20261208-bda007, f-20261208-bda008, f-20261208-bda009, f-20261208-bda010, f-20261208-bda027, f-20261208-bda041, f-20261208-bda030]
+---
+
+L'Atlas est l'humanoïde de Boston Dynamics. Sa version produit a été dévoilée le 5 janvier 2026 [^f:f-20261208-bda011]. Sa configuration standard a des pieds ; une variante à roues n'est qu'un banc d'essai de recherche [^f:f-20261208-bda043]. La page produit vise la manutention en usine : séquencement de pièces, chargement de machines, préparation de commandes [^f:f-20261208-bda031].
+
+La page produit annonce 1,9 m [^f:f-20261208-bda013], 90 kg [^f:f-20261208-bda014] et 56 degrés de liberté, sans dire si les mains sont comptées [^f:f-20261208-bda015]. Charge : 30 kg en continu [^f:f-20261208-bda016], 50 kg en instantané [^f:f-20261208-bda017]. Portée : 2,3 m [^f:f-20261208-bda019]. Autonomie : 4 h [^f:f-20261208-bda018], avec un échange autonome des batteries en moins de trois minutes selon le constructeur [^f:f-20261208-bda039]. IP67 [^f:f-20261208-bda020] et -20 à 40 °C [^f:f-20261208-bda021] sont annoncés, non certifiés dans notre base. Perception : tactile et caméras à 360° [^f:f-20261208-bda022]. Un billet décrit une main à 13 degrés de liberté, sans dire qu'elle équipe la version produit [^f:f-20261208-bda038].
+
+Nous classons l'Atlas « pilote » au sens de notre grille. La page produit présente un « First customer pilot » chez Hyundai, sur des tâches de séquencement [^f:f-20261208-bda001]. Dans un billet, Boston Dynamics présente Hyundai comme son premier client, avec un déploiement achevé l'année précédant la publication [^f:f-20261208-bda036]. Un autre billet, sans date de publication affichée, mentionne le premier déploiement de l'Atlas à la Metaplant de Hyundai l'année précédant sa rédaction [^f:f-20261208-bda042]. Le président du conseil d'administration de Boston Dynamics, Jaehoon Chang, est vice-président de Hyundai Motor Group [^f:f-20261208-bda035]. Le 21 septembre 2026, le constructeur annonce des Atlas en entraînement au centre RMAC, sur un site Hyundai en Géorgie [^f:f-20261208-bda004].
+
+Livré : rien d'attesté dans notre base. Une flotte doit être expédiée au RMAC en 2026 [^f:f-20261208-bda037]. Hyundai Motor Group prévoit d'étendre le déploiement dans les prochaines années, en commençant par 25 000 unités dans les usines Hyundai et Kia : une intention, pas une commande [^f:f-20261208-bda005]. GlobalFoundries est annoncé comme premier client hors automobile à tester l'Atlas [^f:f-20261208-bda007], sur site à partir de début 2027 [^f:f-20261208-bda008]. Le constructeur écrit « currently in development » en septembre 2026 [^f:f-20261208-bda009], puis « currently in early production » en novembre [^f:f-20261208-bda010].
+
+Démontré : la version de production est apparue en public le 5 juillet 2026, à la mi-temps d'un match de Coupe du monde [^f:f-20261208-bda027]. Le billet ne dit pas si le robot était téléopéré. Le robot peut aussi être piloté par casque de réalité virtuelle ou tablette, selon le constructeur [^f:f-20261208-bda041].
+
+Prix : non communiqué. Boston Dynamics propose un contact commercial et annonce démarrer avec un nombre restreint de premiers clients [^f:f-20261208-bda030]. Vente dans l'UE, marquage CE, distributeurs, garantie européenne, nombre d'unités chez Hyundai, vitesse, capacité de la batterie, calcul embarqué, modèle d'IA et SDK : non communiqués sur les pages consultées.

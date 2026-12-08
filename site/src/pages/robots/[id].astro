@@ -1,0 +1,276 @@
+---
+import { getCollection } from "astro:content";
+import ArticleItem from "../../components/ArticleItem.astro";
+import SourceList from "../../components/SourceList.astro";
+import Src from "../../components/Src.astro";
+import { annotationsToLinks } from "../../lib/annotations.ts";
+import Base from "../../layouts/Base.astro";
+import { allArticles } from "../../lib/content.ts";
+import {
+  COMPARE_MIN, LABELS, QUOTE, Sources, companyById, companyName, compareHref, factStatus, hasAmount, headlinePrice, isClaim, isQuote, label,
+  money, priceHistory, priceOffer, priceText as textOf, robots,
+  type Robot, type Sourced,
+} from "../../lib/data.ts";
+import { NC, NV, country, fmtDate, fmtDateShort, fmtValue, toDate } from "../../lib/format.ts";
+import Chart from "../../components/Chart.astro";
+import Cover from "../../components/Cover.astro";
+import { ogPath, robotCover } from "../../lib/cover-specs.ts";
+import type { ChartSpec } from "../../../../scripts/charts.ts";
+import { SITE } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return robots.map((robot) => ({ params: { id: robot.id }, props: { robot } }));
+}
+interface Props {
+  robot: Robot;
+}
+const { robot } = Astro.props;
+const company = companyById.get(robot.company_id);
+const src = new Sources();
+const cat = label("category", robot.category);
+const status = label("lifecycle", robot.lifecycle);
+src.ref(robot.lifecycle_fact);
+
+// 2. Réponse directe
+const price = headlinePrice(robot);
+// Un prix sur devis s'écrit « sur devis », sans montant ni conversion.
+const priceText = isQuote(price)
+  ? `${QUOTE}${price?.market ? ` (${price.market})` : ""}`
+  : hasAmount(price)
+    ? `${money(price.amount, price.currency, price.as_of)} (${label("priceKind", price.kind)}${price.market ? `, ${price.market}` : ""})`
+    : NC;
+const eu = robot.europe ?? {};
+const euText = eu.sold_in_eu ? fmtValue(eu.sold_in_eu.value) : NC;
+const answer = `Le ${robot.name} est un ${cat} de ${companyName(robot.company_id)}, au statut « ${status} ». Prix : ${priceText}. Disponibilité en Europe : ${euText}.`;
+
+// 3. Caractéristiques
+const specRows = Object.entries(LABELS.spec).map(([key, [name, unit]]) => {
+  const s = robot.specs?.[key];
+  return { name, text: s ? fmtValue(s.value, s.unit ?? unit) : robot.specs_not_verified?.includes(key) ? NV : NC, n: src.ref(s?.fact), fact: s?.fact, known: Boolean(s) };
+});
+const sourced = (s?: Sourced) => ({ text: s ? fmtValue(s.value, s.unit) : NC, n: src.ref(s?.fact), fact: s?.fact, known: Boolean(s) });
+
+// 4. Prix
+const prices = [...(robot.prices ?? [])].sort((a, b) => (a.as_of ?? "").localeCompare(b.as_of ?? ""));
+const priceRows = prices.map((p) => ({ p, n: src.ref(p.fact) }));
+// L'historique ne trace que des prix chiffrés : un prix sur devis n'y figure pas.
+const history = priceHistory(prices);
+const anyAmount = prices.some((p) => hasAmount(p));
+const priceChart: ChartSpec | null = history
+  ? {
+      type: "line",
+      title: `${robot.name} : historique des prix`,
+      subtitle: "Prix relevés dans la monnaie d'origine, tous marchés et variantes du tableau",
+      unit: history.currency,
+      source: "sources citées dans le tableau des prix",
+      data: history.points.map((p) => ({ label: fmtDateShort(p.as_of), value: p.amount })),
+    }
+  : null;
+
+// 5. Europe
+const euRows = [
+  { name: "Vendu dans l'Union européenne", ...sourced(eu.sold_in_eu) },
+  { name: "Marquage CE", ...sourced(eu.ce_marking) },
+  { name: "Garantie", ...sourced(eu.warranty) },
+];
+const certs = (eu.certifications ?? []).map((c) => ({ ...sourced(c) }));
+const distributors = (eu.eu_distributors ?? []).map((d) => ({ ...sourced(d) }));
+
+// 6. Livraisons et déploiements
+// La nature de chaque chiffre vient du statut de son fait : une livraison revendiquée sans client nommé
+// (statut « declare ») s'affiche « selon le constructeur », jamais « livré ».
+const deliveries = (robot.deliveries ?? []).map((d) => ({ d, n: src.ref(d.fact), nature: factStatus(d.fact) }));
+const deployments = (robot.deployments ?? []).map((d) => ({ d, n: src.ref(d.fact), claim: isClaim(d.fact) }));
+// 7. Autonomie
+const autonomy = (robot.autonomy_notes ?? []).map((a) => ({ ...sourced(a) }));
+const announced = sourced(robot.announced_on);
+const firstDelivery = sourced(robot.first_delivery_on);
+const CLAIM = label("status", "declare");
+const firstDeliveryClaim = isClaim(robot.first_delivery_on?.fact);
+
+// 8. Analyse rédigée
+const analysisEntry = (await getCollection("fiches")).find((f) => f.data.robot === robot.id);
+// Les annotations [^f:…] du texte deviennent des appels de note vers la liste des sources.
+const analysisHtml = analysisEntry?.rendered?.html ? annotationsToLinks(analysisEntry.rendered.html, (id) => src.ref(id)) : null;
+for (const id of analysisEntry?.data.facts ?? []) src.ref(id);
+
+// 9. Modèles voisins : même catégorie, taille la plus proche (règle fixe, sans lien avec l'affiliation)
+const h = (r: Robot) => (typeof r.specs?.height_cm?.value === "number" ? r.specs.height_cm.value : null);
+const mine = h(robot);
+const gap = (r: Robot) => (mine !== null && h(r) !== null ? Math.abs((h(r) as number) - mine) : Number.POSITIVE_INFINITY);
+const neighbours = robots
+  .filter((r) => r.id !== robot.id && r.category === robot.category)
+  .sort((a, b) => gap(a) - gap(b) || a.name.localeCompare(b.name, "fr"))
+  .slice(0, 3);
+const canCompare = (r: Robot) => robot.stats.completeness >= COMPARE_MIN && r.stats.completeness >= COMPARE_MIN;
+
+// 10. Articles liés
+const related = (await allArticles()).filter((a) => a.data.robots.includes(robot.id)).slice(0, 10);
+
+const checkedAt = robot.last_checked_at ?? robot.updated_at;
+const title = `${robot.name} : prix, caractéristiques, disponibilité en Europe`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: robot.name,
+    alternateName: robot.aliases,
+    category: cat,
+    description: answer,
+    url,
+    brand: { "@type": "Organization", name: companyName(robot.company_id) },
+    additionalProperty: specRows.filter((r) => r.known).map((r) => ({ "@type": "PropertyValue", name: r.name, value: r.text })),
+    // « offers » uniquement pour un prix public chiffré : jamais pour un prix sur devis.
+    ...(priceOffer(price, robot.official_url ?? url) ? { offers: priceOffer(price, robot.official_url ?? url) } : {}),
+  },
+];
+---
+<Base title={title} description={answer} noindex={!robot.stats.indexable} searchable schema={schema} image={ogPath.robot(robot.id)}
+  crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]}>
+  <div class="fiche-head">
+    <div>
+      <h1>{robot.name}</h1>
+      <p class="meta">
+        <span>{company ? <a href={`/entreprises/${company.id}/`}>{company.name}</a> : companyName(robot.company_id)}</span>
+        {company && <span>{country(company.country)}</span>}
+        <span>{cat}</span>
+      </p>
+    </div>
+    <p class="tags">
+      <span class="tag tag-strong">Statut : {status}</span>
+      <span class="tag">VÉRIFIÉ LE <time datetime={toDate(checkedAt)?.toISOString()}>{fmtDateShort(checkedAt)}</time></span>
+    </p>
+  </div>
+  {!robot.stats.indexable && <p class="notice">Fiche en cours de constitution : {robot.stats.fact_count} faits sourcés pour l'instant. Elle n'est pas encore proposée aux moteurs de recherche.</p>}
+  <div class="fiche-top">
+    <p class="answer">{answer}</p>
+    <figure class="fiche-cover">
+      <Cover spec={robotCover(robot)} />
+      <figcaption class="small muted">Pictogramme générique{typeof robot.specs?.height_cm?.value === "number" ? ", à l'échelle de la taille relevée" : ""} : ce n'est pas un dessin du robot.</figcaption>
+    </figure>
+  </div>
+
+  <div class="two-col">
+    <section aria-labelledby="h-specs">
+      <h2 id="h-specs">Caractéristiques</h2>
+      <div class="table-wrap">
+        <table class="specs">
+          <thead class="vh"><tr><th scope="col">Caractéristique</th><th scope="col">Valeur</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Statut</th><td class="val">{status}</td><td class="src"><Src fact={robot.lifecycle_fact} /></td></tr>
+            {specRows.map((r) => <tr><th scope="row">{r.name}</th><td class={r.known ? "val" : "nc"}>{r.text}</td><td class="src"><Src fact={r.fact} /></td></tr>)}
+            <tr><th scope="row">Usages visés</th><td class={robot.target_use?.length ? "val" : "nc"}>{robot.target_use?.length ? robot.target_use.map((u) => label("use", u)).join(", ") : NC}</td><td class="src"></td></tr>
+            <tr><th scope="row">Annoncé le</th><td class={announced.known ? "val" : "nc"}>{announced.known ? fmtDate(robot.announced_on?.value) : NC}</td><td class="src"><Src fact={announced.fact} /></td></tr>
+            <tr><th scope="row">Première livraison</th><td class={firstDelivery.known ? "val" : "nc"}>{firstDelivery.known ? fmtDate(robot.first_delivery_on?.value) : NC}{firstDeliveryClaim && <> ({CLAIM})</>}</td><td class="src"><Src fact={firstDelivery.fact} /></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside>
+      <section aria-labelledby="h-prix">
+        <h2 id="h-prix">Prix</h2>
+        {priceRows.length === 0 ? (
+          <dl class="kv"><div><dt>Prix</dt><dd class="nc">{NC}</dd></div></dl>
+        ) : (
+          priceRows.map(({ p }) => (
+            <dl class="kv">
+              <div><dt>{isQuote(p) ? (p.variant ?? "Prix") : [p.variant, label("priceKind", p.kind)].filter(Boolean).join(", ")}</dt><dd class={textOf(p) ? undefined : "nc"}>{textOf(p) ?? NC}</dd></div>
+              <div><dt>Marché</dt><dd class={p.market ? undefined : "nc"}>{p.market ?? NC}</dd></div>
+              <div><dt>Taxes</dt><dd class={p.tax_included === undefined ? "nc" : undefined}>{p.tax_included === undefined ? NC : p.tax_included ? "TTC" : "HT"}</dd></div>
+              <div><dt>Relevé le</dt><dd class={p.as_of ? undefined : "nc"}>{p.as_of ? fmtDateShort(p.as_of) : NC}</dd></div>
+              <div><dt>Document</dt><dd><Src fact={p.fact} /></dd></div>
+            </dl>
+          ))
+        )}
+        {anyAmount && <p class="small muted">Les prix en euros sont des conversions indicatives au taux de référence de la BCE du jour indiqué. Ils n'incluent ni frais d'import ni TVA, sauf mention contraire.</p>}
+      </section>
+
+      <section aria-labelledby="h-europe">
+        <h2 id="h-europe">Europe</h2>
+        <dl class="kv">
+          {euRows.map((r) => <div><dt>{r.name}</dt><dd class={r.known ? undefined : "nc"}>{r.text} <Src fact={r.fact} /></dd></div>)}
+          <div><dt>Certifications</dt><dd class={certs.length ? undefined : "nc"}>{certs.length ? certs.map((c, i) => <>{i > 0 && ", "}{c.text} <Src fact={c.fact} /></>) : NC}</dd></div>
+          <div><dt>Distributeurs dans l'UE</dt><dd class={distributors.length ? undefined : "nc"}>{distributors.length ? distributors.map((d, i) => <>{i > 0 && ", "}{d.text} <Src fact={d.fact} /></>) : NC}</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  {priceChart && (
+    <section aria-labelledby="h-historique-prix" class="prose-wide">
+      <h2 id="h-historique-prix">Historique des prix</h2>
+      <Chart spec={priceChart} width={760} />
+    </section>
+  )}
+
+  <section aria-labelledby="h-analyse" class="prose-wide">
+    <h2 id="h-analyse">Analyse</h2>
+    {analysisHtml ? <Fragment set:html={analysisHtml} /> : <p class="nc">Analyse à venir.</p>}
+  </section>
+
+  <section aria-labelledby="h-livraisons">
+    <h2 id="h-livraisons">Livraisons et déploiements</h2>
+    {deliveries.length === 0 ? (
+      <p class="nc">Chiffres de livraison : {NC}.</p>
+    ) : (
+      <div class="table-wrap">
+        <table>
+          <caption>Livraisons par période</caption>
+          <thead><tr><th scope="col">Période</th><th scope="col">Unités</th><th scope="col">Ce que le chiffre couvre</th><th scope="col">Nature</th><th scope="col">Source</th></tr></thead>
+          <tbody>{deliveries.map(({ d, nature }) => <tr><td>{d.period}</td><td class="num">{fmtValue(d.units)}</td><td>{d.scope ?? <span class="nc">périmètre {NC}</span>}</td><td class={nature ? undefined : "nc"}>{nature ?? NC}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
+        </table>
+      </div>
+    )}
+    {deployments.length === 0 ? (
+      <p class="nc">Déploiements chez des clients nommés : {NC}.</p>
+    ) : (
+      <div class="table-wrap">
+        <table>
+          <caption>Déploiements chez des clients nommés</caption>
+          <thead><tr><th scope="col">Client</th><th scope="col">Site</th><th scope="col">Unités</th><th scope="col">Stade</th><th scope="col">Source</th></tr></thead>
+          <tbody>{deployments.map(({ d, claim }) => <tr><th scope="row">{d.customer}</th><td>{d.site ?? "—"}</td><td class={d.units !== undefined ? "num" : "nc"}>{d.units !== undefined ? fmtValue(d.units) : NC}</td><td><span class="tag">{label("stage", d.stage)}</span>{claim && <> <span class="small">{CLAIM}</span></>}</td><td><Src fact={d.fact} /></td></tr>)}</tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="h-autonomie" class="prose-wide">
+    <h2 id="h-autonomie">Autonomie réelle</h2>
+    {autonomy.length === 0 ? (
+      <p class="nc">Degré d'autonomie et part de téléopération : {NC}.</p>
+    ) : (
+      <ul>{autonomy.map((a) => <li>{a.text} <Src fact={a.fact} /></li>)}</ul>
+    )}
+  </section>
+
+  {neighbours.length > 0 && (
+    <section aria-labelledby="h-comparer" class="prose-wide" data-pagefind-ignore>
+      <h2 id="h-comparer">Comparer avec</h2>
+      <ul>
+        {neighbours.map((r) => (
+          <li>
+            <a href={`/robots/${r.id}/`}>{r.name}</a> ({companyName(r.company_id)})
+            {canCompare(r) && <> — <a href={compareHref(robot, r)}>comparaison côte à côte</a></>}
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">Modèles de la même catégorie, classés par taille la plus proche. Ce choix ne dépend d'aucun partenariat commercial.</p>
+    </section>
+  )}
+
+  <section aria-labelledby="h-lies" data-pagefind-ignore>
+    <h2 id="h-lies">Articles liés</h2>
+    {related.length === 0 ? <p class="muted">Aucun article lié pour l'instant.</p> : <ul class="list prose-wide">{related.map((a) => <ArticleItem article={a} level="h3" />)}</ul>}
+  </section>
+
+  <section aria-labelledby="h-modifs" class="prose-wide" data-pagefind-ignore>
+    <h2 id="h-modifs">Historique des modifications</h2>
+    <p class="small muted">Données mises à jour le <time datetime={toDate(robot.updated_at)?.toISOString()}>{fmtDate(robot.updated_at)}</time>. Complétude : {Math.round(robot.stats.completeness * 100)} % des champs suivis, {robot.stats.fact_count} faits sourcés. Les corrections factuelles sont listées sur la page <a href="/corrections/">Corrections</a>.</p>
+  </section>
+
+  <SourceList facts={src.list()} />
+
+  <p class="small muted prose-wide">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${robot.name}`)}`}>Signaler une erreur</a>.</p>
+</Base>

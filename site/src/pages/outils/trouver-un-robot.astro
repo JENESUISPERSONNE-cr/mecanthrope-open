@@ -1,0 +1,62 @@
+---
+// Filtre des fiches. Sans JavaScript, toutes les fiches restent affichées.
+import Tile from "../../components/Tile.astro";
+import Base from "../../layouts/Base.astro";
+import { ogPath, robotCover } from "../../lib/cover-specs.ts";
+import { LABELS, QUOTE, companyName, label, money, registryPrice, robots, toEur } from "../../lib/data.ts";
+import { NC } from "../../lib/format.ts";
+const description = "Filtrer les fiches de robots humanoïdes par catégorie, statut, constructeur et prix public maximal en euros.";
+const rows = robots.map((r) => {
+  const p = registryPrice(r);
+  const eur = p && p !== QUOTE ? toEur(p.amount, p.currency, p.as_of)?.eur ?? null : null;
+  return { r, eur, priceText: p === QUOTE ? QUOTE : p ? money(p.amount, p.currency, p.as_of) : NC };
+});
+const cats = [...new Set(robots.map((r) => r.category))].sort();
+const stages = Object.keys(LABELS.lifecycle).filter((k) => robots.some((r) => r.lifecycle === k));
+const makers = [...new Set(robots.map((r) => r.company_id))].sort((a, b) => companyName(a).localeCompare(companyName(b), "fr"));
+---
+<Base title="Trouver un robot humanoïde : filtre par prix, statut, catégorie" description={description} image={ogPath.page("trouver-un-robot")}
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Trouver un robot" }]}>
+  <p class="kicker">Outil</p>
+  <h1>Trouver un robot</h1>
+  <p class="lede">{robots.length} fiches publiées. Le statut est notre classement, expliqué dans <a href="/methode/">la méthode</a> ; le prix est le prix public relevé chez le constructeur, converti en euros au taux de la BCE.</p>
+  <div class="tool" style="max-width:none">
+    <form id="filtre" onsubmit="return false">
+      <div class="field"><label for="f-cat">Catégorie</label><select id="f-cat"><option value="">Toutes</option>{cats.map((c) => <option value={c}>{label("category", c)}</option>)}</select></div>
+      <div class="field"><label for="f-stage">Statut</label><select id="f-stage"><option value="">Tous</option>{stages.map((s) => <option value={s}>{label("lifecycle", s)}</option>)}</select></div>
+      <div class="field"><label for="f-maker">Constructeur</label><select id="f-maker"><option value="">Tous</option>{makers.map((m) => <option value={m}>{companyName(m)}</option>)}</select></div>
+      <div class="field"><label for="f-max">Prix public maximal (€)</label><input id="f-max" type="number" min="0" step="1000" inputmode="numeric" placeholder="sans limite" /></div>
+    </form>
+    <p class="tool-count" id="compte" aria-live="polite">{robots.length} fiches affichées.</p>
+    <p class="muted small" id="note-prix" hidden>Un prix maximal n'affiche que les robots dont le prix public est chiffré : les ventes sur devis et les prix non communiqués sont masqués.</p>
+  </div>
+  <ul class="grid" id="resultats">
+    {rows.map(({ r, eur, priceText }) => (
+      <Fragment>
+        <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={companyName(r.company_id)} text={`${label("category", r.category)} · ${label("lifecycle", r.lifecycle)}`} meta={`Prix : ${priceText}`} level="h2" />
+        <template data-row data-cat={r.category} data-stage={r.lifecycle} data-maker={r.company_id} data-eur={eur ?? ""} />
+      </Fragment>
+    ))}
+  </ul>
+  <script is:inline>
+    (() => {
+      const items = [...document.querySelectorAll("#resultats > li")];
+      const meta = [...document.querySelectorAll("#resultats > template[data-row]")];
+      const el = (id) => document.getElementById(id);
+      const apply = () => {
+        const cat = el("f-cat").value, stage = el("f-stage").value, maker = el("f-maker").value;
+        const max = Number(el("f-max").value) || 0;
+        let shown = 0;
+        items.forEach((li, i) => {
+          const d = meta[i].dataset;
+          const ok = (!cat || d.cat === cat) && (!stage || d.stage === stage) && (!maker || d.maker === maker) && (!max || (d.eur !== "" && Number(d.eur) <= max));
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        el("compte").textContent = shown + (shown > 1 ? " fiches affichées." : " fiche affichée.");
+        el("note-prix").hidden = !max;
+      };
+      ["f-cat", "f-stage", "f-maker", "f-max"].forEach((id) => el(id).addEventListener("input", apply));
+    })();
+  </script>
+</Base>

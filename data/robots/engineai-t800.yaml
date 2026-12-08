@@ -1,0 +1,20 @@
+id: engineai-t800
+name: ENGINEAI T800
+aliases: [ "T800", "众擎T800" ]
+company_id: engineai
+category: humanoide-bipede
+target_use: [ logistique, accueil, industrie, divertissement ]
+lifecycle: prototype
+lifecycle_fact: f-20261208-t8lx00
+specs:
+  height_cm: { value: 173, unit: cm, fact: f-20261208-t8hg00 }
+  weight_kg: { value: "75～85", unit: kg, fact: f-20261208-t8wg00 }
+  runtime_h: { value: "3～5", unit: h, fact: f-20261208-t8r300 }
+  compute: { value: RK3588S, fact: f-20261208-t8cb00 }
+  sensors: { value: "Odin（RGB+固体激光雷达）（众擎T800 智能版）", fact: f-20261208-mtej9y }
+autonomy_notes:
+  - { value: "全身VLA模型支持纯本体边缘端推理，无需依赖云端算力", fact: f-20261208-t8vl00 }
+  - { value: "展示了机器人全自主擂台博弈能力", fact: f-20261208-t8sa00 }
+official_url: https://www.engineai.com.cn/product-t800.html
+updated_at: 2026-12-08T16:35:46+01:00
+last_checked_at: 2026-12-08T16:35:46+01:00

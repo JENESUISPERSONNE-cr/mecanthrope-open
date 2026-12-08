@@ -1,0 +1,16 @@
+id: pollen
+name: Pollen Robotics
+country: FR
+headquarters: { value: "Bordeaux, France", fact: f-20261208-plhq01 }
+founded: { value: "2016", fact: f-20261208-plfd01 }
+role: [ constructeur ]
+funding_rounds:
+  - date: "2023-04-01"
+    round: "Seed (accord de financement, avril 2023 ; jour non communiqué, le 1er avril est une valeur de format)"
+    amount: 2400000
+    currency: EUR
+    fact: f-20261208-plsd01
+robots: [ pollen-reachy-2 ]
+official_url: https://pollen-robotics.com
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00

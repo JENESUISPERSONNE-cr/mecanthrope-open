@@ -1,0 +1,37 @@
+id: wandercraft-calvin-40
+name: Calvin-40
+aliases:
+  - Calvin 40
+  - Calvin
+company_id: wandercraft
+category: humanoide-bipede
+target_use:
+  - industrie
+  - logistique
+lifecycle: pilote
+lifecycle_fact: f-20261208-wc4016
+announced_on:
+  value: "2025-06-06"
+  fact: f-20261208-wc4001
+specs:
+  sensors:
+    value: 3D sensor and vision / recognition stack
+    fact: f-20261208-wc4004
+deployments:
+  - customer: Renault Group
+    stage: pilote
+    fact: f-20261208-wc4016
+  - customer: Sapa
+    stage: annonce
+    fact: f-20261208-wc4011
+autonomy_notes:
+  - value: Autonomous navigation for task execution
+    fact: f-20261208-wc4005
+  - value: certifiable safety system enabling use without physical barriers
+    fact: f-20261208-wc4006
+  - value: repetitive industrial workflows
+    fact: f-20261208-wc4008
+official_url: https://www.wandercraft.eu/calvin
+updated_at: "2026-12-08T10:30:00+01:00"
+last_checked_at: "2026-12-08T10:30:00+01:00"
+completeness: 0.27

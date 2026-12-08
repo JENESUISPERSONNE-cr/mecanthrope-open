@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import { TRACKER_IDS, TRACKER_TITLES, isTrackerVisible } from "../../lib/trackers.ts";
+const description = "Les trackers de Mécanthrope : des tableaux tenus à jour depuis notre base de faits, chaque ligne avec sa source.";
+// Seuls les trackers publiés sont listés : aucun lien vers une page qui n'existe pas.
+const visible = TRACKER_IDS.filter(isTrackerVisible);
+const planned = ["Prix publics par modèle", "Déploiements chez des clients", "Disponibilité dans l'Union européenne", "Promesses des dirigeants et réalisations"];
+---
+<Base title="Trackers" description={description} crumbs={[{ name: "Trackers" }]}>
+  <h1>Trackers</h1>
+  <p class="lede">Des tableaux générés depuis la base de faits. Chaque ligne renvoie à sa source.</p>
+  {visible.length === 0 ? (
+    <p class="muted">Aucun tracker publié pour l'instant.</p>
+  ) : (
+    <ul class="list">
+      {visible.map((id) => (
+        <li>
+          <h2><a href={`/trackers/${id}/`}>{TRACKER_TITLES[id].title}</a></h2>
+          <p>{TRACKER_TITLES[id].text}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+  <h2>En préparation</h2>
+  <ul class="prose">{planned.map((p) => <li>{p}</li>)}</ul>
+</Base>

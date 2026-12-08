@@ -1,0 +1,16 @@
+---
+import { companyName, headlinePrice, label, priceText, type Robot } from "../lib/data.ts";
+import { NC } from "../lib/format.ts";
+interface Props {
+  robot: Robot;
+  level?: "h2" | "h3";
+}
+const { robot, level: H = "h2" } = Astro.props;
+const price = priceText(headlinePrice(robot));
+---
+<article class="card">
+  <H><a href={`/robots/${robot.id}/`}>{robot.name}</a></H>
+  <p class="muted small">{companyName(robot.company_id)} · {label("category", robot.category)}</p>
+  <p><span class="tag">{label("lifecycle", robot.lifecycle)}</span></p>
+  <p class="small">Prix : {price ? <span class="mono">{price}</span> : <span class="nc">{NC}</span>}</p>
+</article>

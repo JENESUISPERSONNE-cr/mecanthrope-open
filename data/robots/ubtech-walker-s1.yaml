@@ -1,0 +1,35 @@
+id: ubtech-walker-s1
+name: UBTECH Walker S1
+company_id: ubtech
+category: humanoide-bipede
+target_use: [ industrie ]
+lifecycle: prototype
+lifecycle_fact: f-20261208-ubs1by
+announced_on: { value: "2024", fact: f-20261208-ubs1an }
+specs:
+  height_cm: { value: 172, unit: cm, fact: f-20261208-ubs1ht }
+  weight_kg: { value: 76, unit: kg, fact: f-20261208-ubs1wt }
+  payload_kg: { value: 15, unit: kg, fact: f-20261208-ubs1pl }
+  sensors: { value: "Panoramic Fisheye Cameras; 3D Stereoscopic Vision", fact: f-20261208-ubs1pc }
+  ai_model: { value: Large Language Model for General Task Planning, fact: f-20261208-ubs1ai }
+deployments:
+  - customer: BYD
+    site: BYD Auto Plant
+    stage: annonce
+    fact: f-20261208-ubs1by
+  - customer: Geely
+    site: Zeekr Ningbo Plant
+    stage: annonce
+    fact: f-20261208-ubs1zk
+  - customer: Geely
+    site: LYNK & CO Automobile Chengdu Plant
+    stage: annonce
+    fact: f-20261208-ubs1lk
+  - customer: Foxconn
+    site: logistics scenario
+    stage: annonce
+    fact: f-20261208-ubs1fx
+official_url: https://www.ubtrobot.com/en/humanoid/products/walker-s1
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00
+specs_not_verified: [ degrees_of_freedom, hand_dof, max_speed_m_s, battery_wh, runtime_h, compute, sdk_open ]

@@ -1,0 +1,72 @@
+id: 1x-neo
+name: 1X NEO
+aliases:
+  - NEO
+  - NEO Home Robot
+company_id: 1x
+category: humanoide-bipede
+target_use:
+  - domicile
+lifecycle: commercialise
+lifecycle_fact: f-20261208-nxkovk
+announced_on: { value: "2024", fact: f-20261208-nxf7fn }
+specs:
+  height_cm:
+    value: 167.64
+    unit: cm
+    fact: f-20261208-nxgkpg
+  weight_kg:
+    value: 29.937
+    unit: kg
+    fact: f-20261208-nxf7n2
+  payload_kg:
+    value: 8.165
+    unit: kg
+    fact: f-20261208-nxeewd
+  hand_dof:
+    value: 22
+    fact: f-20261208-nxdean
+  max_speed_m_s:
+    value: 6.2
+    unit: m/s
+    fact: f-20261208-nx9jqt
+  battery_wh:
+    value: 842
+    unit: Wh
+    fact: f-20261208-nx9l7o
+  runtime_h:
+    value: 4
+    unit: h
+    fact: f-20261208-nxe84a
+  compute:
+    value: 1X NEO Cortex (Nvidia Jetson Thor)
+    fact: f-20261208-nx9egc
+  sensors:
+    value: Dual 8.85MP 90Hz Stereo Fisheye (camera)
+    fact: f-20261208-nxki76
+  ai_model:
+    value: Redwood AI
+    fact: f-20261208-nxr98z
+prices:
+  - kind: location-mensuelle
+    amount: 499
+    currency: USD
+    variant: Standard (abonnement mensuel)
+    as_of: "2026-12-08"
+    fact: f-20261208-nxyo8g
+  - kind: precommande
+    amount: 20000
+    currency: USD
+    variant: Early Access (achat, garantie 3 ans selon la page)
+    as_of: "2026-12-08"
+    fact: f-20261208-nxkovk
+autonomy_notes:
+  - value: Expert mode, un 1X Expert supervise NEO à distance à des heures planifiées pour les tâches inconnues
+    fact: f-20261208-nxq9tm
+  - value: NEO arrive avec une autonomie de base pour les premiers propriétaires
+    fact: f-20261208-nx507k
+  - value: Pilotage à distance depuis une application mobile et un casque VR
+    fact: f-20261208-nxk5yf
+official_url: https://www.1x.tech/neo
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

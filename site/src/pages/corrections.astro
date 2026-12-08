@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { readRepoFile, toHtml } from "../lib/markdown.ts";
+const body = readRepoFile("content", "corrections.md").replace(/^# .*\n/, "");
+const description = "Toutes les corrections factuelles apportées aux contenus de Mécanthrope, datées et publiques.";
+---
+<Base title="Corrections" description={description} crumbs={[{ name: "Corrections" }]}>
+  <article class="prose">
+    <h1>Corrections</h1>
+    <Fragment set:html={toHtml(body)} />
+  </article>
+</Base>

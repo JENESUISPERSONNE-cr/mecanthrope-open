@@ -1,0 +1,20 @@
+id: wandercraft
+name: Wandercraft
+country: FR
+founded:
+  value: "2012"
+  fact: f-20261208-wc4101
+role:
+  - constructeur
+funding_rounds:
+  - date: "2025-06-06"
+    round: Finalisation annoncée d'une participation minoritaire de Renault Group, aux côtés d'actionnaires existants et de nouveaux investisseurs non nommés (montant non communiqué ; date = celle du communiqué, date de réalisation non communiquée)
+    investors:
+      - Renault Group
+    fact: f-20261208-wc4102
+robots:
+  - wandercraft-calvin-40
+official_url: https://www.wandercraft.eu
+newsroom_url: https://www.wandercraft.eu/news
+updated_at: "2026-12-08T10:30:00+01:00"
+last_checked_at: "2026-12-08T10:30:00+01:00"

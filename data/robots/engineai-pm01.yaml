@@ -1,0 +1,34 @@
+id: engineai-pm01
+name: ENGINEAI PM01
+aliases: [ "PM01", "众擎 PM01" ]
+company_id: engineai
+category: humanoide-bipede
+target_use: [ recherche, education ]
+lifecycle: commercialise
+lifecycle_fact: f-20261208-pm01od
+announced_on: { value: "2024-12-24", fact: f-20261208-pm01an }
+specs:
+  height_cm: { value: 140, unit: cm, fact: f-20261208-pm01hg }
+  weight_kg: { value: 44.5, unit: kg, fact: f-20261208-pm01wg }
+  degrees_of_freedom: { value: 24, fact: f-20261208-pm01df }
+  runtime_h: { value: 2, unit: h, fact: f-20261208-pm01rt }
+  compute: { value: NVIDIA Jetson Orin NX (16G), fact: f-20261208-pm01jt }
+  sensors: { value: 超大视场角双目相机 ×2（头部 / 腰部）, fact: f-20261208-pm01cm }
+  sdk_open: { value: 提供硬件底层接口与训练、部署代码支持, fact: f-20261208-pm01os }
+prices:
+  - amount: 188000
+    currency: CNY
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-pm01p2
+  - amount: 88000
+    currency: CNY
+    market: Chine
+    variant: version commerciale (商用版)
+    tax_included: true
+    kind: public
+    as_of: 2025-01-10
+    fact: f-20261208-pm01p1
+official_url: https://www.engineai.com.cn/product-pm01.html
+updated_at: 2026-12-08T14:10:00+01:00
+last_checked_at: 2026-12-08T14:10:00+01:00

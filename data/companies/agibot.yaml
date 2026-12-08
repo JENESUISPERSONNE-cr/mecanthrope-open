@@ -1,0 +1,18 @@
+id: agibot
+name: AGIBOT
+aliases:
+  - AGIBOT Innovation (Shanghai) Technology Co., Ltd.
+  - 智元创新（上海）科技股份有限公司
+country: CN
+founded: { value: "2023-02", fact: f-20261208-a2cfnd }
+role:
+  - constructeur
+robots:
+  - agibot-x2
+  - agibot-a3
+  - agibot-a3-ultra
+  - agibot-x1
+official_url: https://www.agibot.com
+newsroom_url: https://www.agibot.com/news
+updated_at: 2026-12-08T11:30:00+01:00
+last_checked_at: 2026-12-08T11:30:00+01:00

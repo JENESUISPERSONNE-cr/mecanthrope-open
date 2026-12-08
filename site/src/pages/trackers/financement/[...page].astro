@@ -1,0 +1,56 @@
+---
+import TrackerPage from "../../../components/TrackerPage.astro";
+import Base from "../../../layouts/Base.astro";
+import { SITE } from "../../../lib/site.ts";
+import { isTrackerPublished, isTrackerVisible, loadTracker } from "../../../lib/trackers.ts";
+
+// La page n'est générée que si le tracker est publié (published: true dans data/trackers/financement.yaml),
+// ou si SHOW_DRAFTS=1. Sinon l'adresse /trackers/financement/ n'existe pas.
+export function getStaticPaths() {
+  return isTrackerVisible("financement") ? [{ params: { page: undefined } }] : [];
+}
+const published = isTrackerPublished("financement");
+
+const tracker = loadTracker("financement");
+const description = "Qui finance les constructeurs de robots humanoïdes ? Levées de fonds, valorisations, prises de participation et cotations, avec la source de chaque ligne.";
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Financement des constructeurs de robots humanoïdes",
+    description,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    inLanguage: "fr-FR",
+    creator: { "@type": "Organization", name: SITE.name, url: Astro.site?.href },
+    ...(tracker.updated_at ? { dateModified: tracker.updated_at } : {}),
+    variableMeasured: ["date", "société", "mesure", "montant", "devise", "investisseurs", "périmètre", "nature de l'information"],
+    distribution: ["csv", "json"].map((ext) => ({ "@type": "DataDownload", encodingFormat: ext === "csv" ? "text/csv" : "application/json", contentUrl: new URL(`/trackers/financement.${ext}`, Astro.site).href })),
+  },
+];
+---
+<Base title="Financement des constructeurs de robots humanoïdes : le tracker" description={description} noindex={!published} searchable={published} schema={schema}
+  crumbs={[{ name: "Trackers", href: "/trackers/" }, { name: "Financement" }]}>
+  <h1>Financement des constructeurs de robots humanoïdes</h1>
+  <p class="notice">Information générale. Cette page n'est pas un conseil en investissement et ne recommande aucun achat ni aucune vente. Investir dans des sociétés non cotées ou des valeurs technologiques comporte un risque de perte en capital. Cette page ne contient aucun lien d'affiliation.</p>
+  <TrackerPage id="financement" valueHeading="Montant" showInvestors
+    noChart="Pas de graphique : il faut au moins deux levées annoncées avec un montant dans la même devise.">
+    <p class="prose" slot="intro">Chaque ligne est une annonce publiée, avec sa source : levée de fonds, valorisation, prise de participation ou cotation. Les montants restent dans leur devise d'origine.</p>
+    <section class="prose">
+      <h2>Méthode</h2>
+      <ul>
+        <li>Nous reprenons le montant tel que la source l'écrit, avec sa réserve : « plus de », « environ ».</li>
+        <li>Un chiffre officiel vient d'un communiqué ou d'un document de la société, d'un investisseur ou d'une autorité. Une valorisation annoncée par la société reste sa déclaration.</li>
+        <li>Les investisseurs cités sont seulement ceux que la source nomme.</li>
+        <li>Aucune conversion en euros : notre base ne contient pas les taux de change aux dates des annonces.</li>
+        <li>Quand deux sources divergent sur un même tour, les deux lignes figurent dans le tableau.</li>
+      </ul>
+      <h2>Limites des données</h2>
+      <ul>
+        <li>Beaucoup de montants ne sont pas publiés. La ligne indique alors « non communiqué ». « Non collecté » veut dire que nous n'avons pas encore lu la source qui pourrait le donner.</li>
+        <li>Une levée « annoncée » ne dit pas quand les fonds ont été versés, ni à quelles conditions.</li>
+        <li>Le Bodacc n'est pas lu par notre chaîne.</li>
+        <li>Nous ne suivons ni les cours de bourse ni les résultats financiers ici.</li>
+      </ul>
+    </section>
+  </TrackerPage>
+</Base>

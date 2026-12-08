@@ -1,0 +1,21 @@
+id: humanoid-hmnd-01-alpha
+name: HMND 01 Alpha
+aliases: [ "Humanoid HMND 01 Alpha", "HMND 01 Alpha Wheeled" ]
+company_id: humanoid-uk
+category: humanoide-a-roues
+target_use: [ industrie ]
+lifecycle: prototype
+lifecycle_fact: f-20261208-rg09cr
+specs:
+  height_cm: { value: 220, unit: cm, fact: f-20261208-pefavx }
+  weight_kg: { value: 300, unit: kg, fact: f-20261208-bl3gcv }
+  degrees_of_freedom: { value: 29, fact: f-20261208-7502i2 }
+  hand_dof: { value: 12, unit: DOF, fact: f-20261208-p446pq }
+  payload_kg: { value: 15, unit: kg, fact: f-20261208-prk5of }
+  max_speed_m_s: { value: 2, unit: m/s, fact: f-20261208-eaccam }
+  runtime_h: { value: 4, unit: h, fact: f-20261208-zt32fw }
+  sensors: { value: "RGB, depth and 6D F/T sensors, haptic feedback", fact: f-20261208-vk3nw2 }
+  ai_model: { value: "KinetIQ, a proprietary four-layer AI stack built on NVIDIA compute", fact: f-20261208-80yuev }
+official_url: https://thehumanoid.ai/hmnd-01-alpha-wheeled/
+updated_at: 2026-12-08T23:00:00+01:00
+last_checked_at: 2026-12-08T22:00:00+01:00

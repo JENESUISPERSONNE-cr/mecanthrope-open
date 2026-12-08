@@ -1,0 +1,12 @@
+id: noetix
+name: Noetix Robotics
+aliases: [ "松延动力", "北京松延动力科技集团股份有限公司" ]
+country: CN
+headquarters: { value: "北京市昌平区小汤山镇未来科学城滨河大道 3 号院未来视界 1 号楼 (B 座)", fact: f-20261208-nchq01 }
+founded: { value: "2023-09", fact: f-20261208-ncfnd1 }
+role: [ constructeur ]
+robots: [ noetix-n2 ]
+official_url: https://www.noetixrobotics.com
+newsroom_url: https://www.noetixrobotics.com/news
+updated_at: 2026-12-08T12:30:00+01:00
+last_checked_at: 2026-12-08T12:30:00+01:00

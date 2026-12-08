@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "company.schema.json",
+  "title": "Fiche entreprise",
+  "description": "Une fiche par entreprise, dans data/companies/<id>.yaml. Mêmes règles que les fiches robots : chaque valeur factuelle référence un fait.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "country", "updated_at"],
+  "$defs": {
+    "sourced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "fact"],
+      "properties": {
+        "value": { "type": ["string", "number", "boolean"] },
+        "unit": { "type": "string" },
+        "fact": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "headquarters": { "$ref": "#/$defs/sourced" },
+    "founded": { "$ref": "#/$defs/sourced" },
+    "employees": { "$ref": "#/$defs/sourced" },
+    "role": {
+      "type": "array",
+      "items": { "enum": ["constructeur", "composants", "modele-ia", "integrateur", "distributeur", "client", "investisseur"] }
+    },
+    "listing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["non-cotee", "cotee", "introduction-en-cours", "filiale-de-cotee"] },
+        "exchange": { "type": "string" },
+        "ticker": { "type": "string" },
+        "parent_id": { "type": "string" },
+        "fact": { "type": "string" }
+      }
+    },
+    "funding_rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "fact"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "round": { "type": "string" },
+          "amount": { "type": "number" },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "valuation": { "type": "number" },
+          "investors": { "type": "array", "items": { "type": "string" } },
+          "fact": { "type": "string" }
+        }
+      }
+    },
+    "financials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period", "metric", "value", "fact"],
+        "properties": {
+          "period": { "type": "string" },
+          "metric": { "enum": ["chiffre-affaires", "resultat-net", "r-et-d", "unites-livrees", "carnet-de-commandes"] },
+          "value": { "type": "number" },
+          "currency": { "type": "string" },
+          "fact": { "type": "string" }
+        }
+      }
+    },
+    "robots": { "type": "array", "items": { "type": "string" }, "description": "Identifiants des fiches robots" },
+    "official_url": { "type": "string", "format": "uri" },
+    "newsroom_url": { "type": "string", "format": "uri" },
+    "investor_relations_url": { "type": "string", "format": "uri" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "last_checked_at": { "type": "string", "format": "date-time" }
+  }
+}

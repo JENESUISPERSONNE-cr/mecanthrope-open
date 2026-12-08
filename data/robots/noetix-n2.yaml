@@ -1,0 +1,21 @@
+id: noetix-n2
+name: Noetix N2
+company_id: noetix
+category: humanoide-bipede
+lifecycle: concept
+lifecycle_fact: f-20261208-n2cat1
+specs:
+  height_cm: { value: 114, unit: cm, fact: f-20261208-n2siz1 }
+  weight_kg: { value: 30, unit: kg, fact: f-20261208-n2wgt1 }
+  degrees_of_freedom: { value: 18, fact: f-20261208-n2dof1 }
+  payload_kg: { value: 5, unit: kg, fact: f-20261208-n2pay1 }
+  runtime_h: { value: "2~3", unit: h, fact: f-20261208-n2run1 }
+  compute: { value: "鲁班猫 RK3588S", fact: f-20261208-n2cpu1 }
+  sensors: { value: "IMU、深度相机", fact: f-20261208-n2sen1 }
+autonomy_notes:
+  - { value: "原厂运控功能暂不支持上下楼梯", fact: f-20261208-n2stp1 }
+  - { value: "不能走高于5cm的楼梯或者障碍，不能走大于25度的斜坡", fact: f-20261208-n2stp2 }
+  - { value: "遥控手柄 有", fact: f-20261208-n2rem1 }
+official_url: https://www.noetixrobotics.com/detail/N2
+updated_at: 2026-12-08T14:30:00+01:00
+last_checked_at: 2026-12-08T14:30:00+01:00

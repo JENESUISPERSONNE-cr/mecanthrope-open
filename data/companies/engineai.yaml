@@ -1,0 +1,19 @@
+id: engineai
+name: ENGINEAI
+aliases: [ "众擎机器人", "EngineAI Robotics" ]
+country: CN
+headquarters: { value: "深圳", fact: f-20261208-ea0hq1 }
+founded: { value: "2023-10", fact: f-20261208-ea0fnd }
+role: [ constructeur ]
+funding_rounds:
+  - date: "2026-04-10"
+    round: B
+    amount: 200000000
+    currency: USD
+    investors: [ "河南投资集团汇融基金", "立讯精密" ]
+    fact: f-20261208-ea0b01
+robots: [ engineai-se01, engineai-pm01, engineai-t800, engineai-sa01 ]
+official_url: https://www.engineai.com.cn
+newsroom_url: https://www.engineai.com.cn/about-news.html
+updated_at: 2026-12-08T13:40:00+01:00
+last_checked_at: 2026-12-08T13:40:00+01:00

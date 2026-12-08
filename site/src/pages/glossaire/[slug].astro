@@ -1,0 +1,32 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { fmtDate } from "../../lib/format.ts";
+export async function getStaticPaths() {
+  return (await getCollection("glossaire")).map((term) => ({ params: { slug: term.id }, props: { term } }));
+}
+interface Props {
+  term: CollectionEntry<"glossaire">;
+}
+const { term } = Astro.props;
+const { Content } = await render(term);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: term.data.term,
+    description: term.data.short,
+    url: new URL(Astro.url.pathname, Astro.site).href,
+    inDefinedTermSet: new URL("/glossaire/", Astro.site).href,
+  },
+];
+---
+<Base title={`${term.data.term} : définition`} description={term.data.short} searchable schema={schema}
+  crumbs={[{ name: "Glossaire", href: "/glossaire/" }, { name: term.data.term }]}>
+  <article class="prose">
+    <h1>{term.data.term}</h1>
+    <p class="answer">{term.data.short}</p>
+    <Content />
+    <p class="small muted">Mis à jour le {fmtDate(term.data.updated_at)}. Contenu produit avec l'IA Claude. <a href="/methode/">Notre méthode</a>.</p>
+  </article>
+</Base>

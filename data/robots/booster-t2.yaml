@@ -1,0 +1,22 @@
+id: booster-t2
+name: Booster T2
+company_id: booster
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-t2buy2
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-t2buy2 }
+announced_on: { value: "2026-07-10", fact: f-20261208-t2ann1 }
+specs:
+  height_cm: { value: 140, unit: cm, fact: f-20261208-t2hgt1 }
+  weight_kg: { value: 42, unit: kg, fact: f-20261208-t2wgt1 }
+  degrees_of_freedom: { value: 31, fact: f-20261208-t2dof1 }
+  payload_kg: { value: 10, unit: kg, fact: f-20261208-t2pay1 }
+  max_speed_m_s: { value: 3, unit: m/s, fact: f-20261208-t2spd1 }
+  runtime_h: { value: 2, unit: h, fact: f-20261208-t2run1 }
+  compute: { value: "Jetson Thor T5000, 2070 TFLOPS AI computing power", fact: f-20261208-t2cmp2 }
+  sensors: { value: "binocular head camera, binocular waist camera, microphone array + speaker; LiDAR optional", fact: f-20261208-t2sen1 }
+  sdk_open: { value: "Secondary Development: Supported", fact: f-20261208-t2sdk1 }
+official_url: https://www.booster.tech/booster-t2
+updated_at: 2026-12-08T19:30:00+01:00
+last_checked_at: 2026-12-08T19:30:00+01:00

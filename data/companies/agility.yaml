@@ -1,0 +1,40 @@
+id: agility
+name: Agility Robotics
+country: US
+headquarters:
+  value: "Salem, Oregon"
+  fact: f-20261208-g5c001
+founded:
+  value: 2015
+  fact: f-20261208-g5c002
+role:
+  - constructeur
+listing:
+  status: cotee
+  exchange: Nasdaq
+  ticker: AGLT
+  fact: f-20261208-g5c003
+funding_rounds:
+  - date: "2022-04-22"
+    round: Series B
+    amount: 150000000
+    currency: USD
+    investors:
+      - DCVC
+      - Playground Global
+      - Amazon Industrial Innovation Fund
+    fact: f-20261208-g5c007
+  - date: "2026-11-04"
+    round: Fusion avec la SPAC Churchill Capital Corp XI et financements associés (« approximately $465 million in gross capital », avant frais)
+    amount: 465000000
+    currency: USD
+    investors:
+      - Foxconn
+    fact: f-20261208-g5c005
+robots:
+  - agility-digit-5
+official_url: https://www.agilityrobotics.com
+newsroom_url: https://www.agilityrobotics.com/press-releases
+investor_relations_url: https://investors.agilityrobotics.com/
+updated_at: "2026-12-08T17:00:00+01:00"
+last_checked_at: "2026-12-08T17:00:00+01:00"

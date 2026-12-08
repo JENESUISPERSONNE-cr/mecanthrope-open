@@ -1,0 +1,29 @@
+# Hébergement OVH (Apache). Fichier copié tel quel à la racine du site construit.
+
+# Page d'erreur du site plutôt que celle de l'hébergeur.
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Une seule adresse : https://mecanthrope.fr (sans www).
+RewriteCond %{HTTP_HOST} ^www\.mecanthrope\.fr$ [NC]
+RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=302,L]
+
+# HTTPS partout (activé le 2026-12-08, certificat servi par OVH). Le dossier de validation du certificat reste en HTTP.
+# Redirections temporaires (302) le temps de l'observation ; à passer en 301 ensuite.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://mecanthrope.fr/$1 [R=302,L]
+
+# Le dépôt Git du déploiement n'est jamais servi.
+RedirectMatch 404 /\.git
+
+# Pas de mise en cache longue des pages : une correction doit être visible tout de suite.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt|json|csv)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

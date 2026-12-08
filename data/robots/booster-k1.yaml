@@ -1,0 +1,20 @@
+id: booster-k1
+name: Booster K1
+company_id: booster
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-k1buy2
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-k1buy2 }
+target_use: [ education, recherche ]
+specs:
+  height_cm: { value: 95, unit: cm, fact: f-20261208-k1siz1 }
+  weight_kg: { value: 19.5, unit: kg, fact: f-20261208-k1wgt1 }
+  degrees_of_freedom: { value: 22, fact: f-20261208-k1dof1 }
+  max_speed_m_s: { value: 2, unit: m/s, fact: f-20261208-k1spd1 }
+  compute: { value: Up to 200 TOPS of on-device AI compute, fact: f-20261208-k1cmp2 }
+  sensors: { value: "stereo depth camera, 9-axis IMU, microphone array, speaker", fact: f-20261208-k1sen1 }
+  sdk_open: { value: SDK support for Python and C++, fact: f-20261208-k1sdk1 }
+official_url: https://www.booster.tech/booster-k1
+updated_at: 2026-12-08T18:00:00+01:00
+last_checked_at: 2026-12-08T18:00:00+01:00

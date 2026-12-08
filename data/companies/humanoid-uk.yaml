@@ -1,0 +1,26 @@
+id: humanoid-uk
+name: Humanoid (SKL Robotics LTD)
+aliases: [ Humanoid, SKL Robotics LTD, SKL ROBOTICS LTD ]
+country: GB
+headquarters: { value: "Registered office : Fourth Floor, 4-8 Ludgate Circus, London, United Kingdom, EC4M 7LF", fact: f-20261208-7y8td6 }
+founded: { value: 2024, fact: f-20261208-vnwj3u }
+employees: { value: "almost 300 engineers, researchers, and innovators", fact: f-20261208-vf9t3p }
+role: [ constructeur ]
+funding_rounds:
+  - date: "2026-07-21"
+    round: Series A
+    amount: 152000000
+    currency: USD
+    valuation: 1350000000
+    investors:
+      - Prime Movers Lab (tête de tour)
+      - Schaeffler
+      - Bosch
+      - Fubon Financial Holding Venture Capital
+      - Aglaé Ventures
+    fact: f-20261208-e9inkp
+robots: [ humanoid-hmnd-01-alpha ]
+official_url: https://thehumanoid.ai/
+newsroom_url: https://thehumanoid.ai/newsroom/
+updated_at: 2026-12-08T22:30:00+01:00
+last_checked_at: 2026-12-08T22:00:00+01:00

@@ -1,0 +1,29 @@
+id: pollen-reachy-2
+name: Pollen Reachy 2
+aliases: [ Reachy 2 ]
+company_id: pollen
+category: humanoide-a-roues
+target_use: [ recherche ]
+lifecycle: commercialise
+lifecycle_fact: f-20261208-r2avl1
+specs:
+  height_cm: { value: 136-166, unit: cm, fact: f-20261208-r2hgt1 }
+  weight_kg: { value: Up to 50, unit: kg, fact: f-20261208-r2wgt1 }
+  payload_kg: { value: 3, unit: kg, fact: f-20261208-r2pay1 }
+  max_speed_m_s: { value: 2.5, unit: m/s, fact: f-20261208-r2spd1 }
+  compute: { value: Solidrun Bedrock v3000, fact: f-20261208-r2cpu1 }
+  sensors: { value: Stereo + RGB-D, fact: f-20261208-r2sen1 }
+  sdk_open: { value: Fully open source, fact: f-20261208-r2oss1 }
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-r2qte1 }
+  - { kind: public, amount: 70000, currency: USD, as_of: "2025-04-14", variant: "Prix donné par le blog de Hugging Face (commande par e-mail) ; HT ou TTC non précisé ; absent du site Pollen", fact: f-20261208-r2prc1 }
+europe:
+  warranty: { value: Durée indiquée sur le devis, fact: f-20261208-r2war1 }
+deployments:
+  - { customer: Cornell University, stage: pilote, fact: f-20261208-r2cus1 }
+  - { customer: Carnegie Mellon University, stage: pilote, fact: f-20261208-r2cus2 }
+autonomy_notes:
+  - { value: VR teleoperation, fact: f-20261208-r2tel1 }
+official_url: https://pollen-robotics.com/reachy-2/
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00

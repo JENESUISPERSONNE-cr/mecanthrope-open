@@ -1,0 +1,13 @@
+id: neura
+name: NEURA Robotics
+aliases: [ Neura Robotics GmbH ]
+country: DE
+headquarters: { value: "Gutenbergstraße 44, 72555 Metzingen, Germany", fact: f-20261208-ncohq1 }
+founded: { value: 2019, fact: f-20261208-ncofnd }
+employees: { value: "Over 1500", fact: f-20261208-ncoem1 }
+role: [ constructeur ]
+robots: [ neura-4ne1, neura-4ne1-mini ]
+official_url: https://neura-robotics.com
+newsroom_url: https://neura-robotics.com/news/
+updated_at: 2026-12-08T13:45:00+01:00
+last_checked_at: 2026-12-08T13:45:00+01:00

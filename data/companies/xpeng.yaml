@@ -1,0 +1,15 @@
+id: xpeng
+name: XPENG
+country: CN
+headquarters: { value: "Guangzhou, China", fact: f-20261208-xpe5m3 }
+role: [ constructeur ]
+listing:
+  status: cotee
+  exchange: "NYSE; HKEX"
+  ticker: "XPEV; 9868"
+  fact: f-20261208-xpe6m3
+robots: [ xpeng-iron ]
+official_url: https://www.xpeng.com
+newsroom_url: https://www.xpeng.com/news
+updated_at: 2026-12-08T15:00:00+01:00
+last_checked_at: 2026-12-08T15:00:00+01:00

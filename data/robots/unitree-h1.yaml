@@ -1,0 +1,19 @@
+id: unitree-h1
+name: Unitree H1
+company_id: unitree
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-h1avl1
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-h1avl1 }
+specs:
+  height_cm: { value: 180, unit: cm, fact: f-20261208-h1siz1 }
+  weight_kg: { value: 47, unit: kg, fact: f-20261208-h1wgt1 }
+  max_speed_m_s: { value: 3.3, unit: m/s, fact: f-20261208-h1spd1 }
+  battery_wh: { value: 864, unit: Wh, fact: f-20261208-h1bat1 }
+  compute: { value: "Intel Core i5 (Platform Function), Intel Core i7 (User Development)", fact: f-20261208-h1cpu1 }
+  sensors: { value: 3D LIDAR + Depth Camera, fact: f-20261208-h1sen1 }
+official_url: https://www.unitree.com/h1
+updated_at: 2026-12-08T16:00:00+01:00
+last_checked_at: 2026-12-08T16:00:00+01:00
+completeness: 0.31

@@ -1,0 +1,78 @@
+---
+// Corps commun des articles et des guides : en-tête, mentions, texte, fiches citées, sources.
+import Cover from "./Cover.astro";
+import SourceList from "./SourceList.astro";
+import type { CoverSpec } from "../lib/covers.ts";
+import { annotationsToLinks } from "../lib/annotations.ts";
+import { companyById, facts as allFacts, robotById } from "../lib/data.ts";
+import { fmtDate } from "../lib/format.ts";
+import { SIGNATURE, SITE } from "../lib/site.ts";
+import type { Fact } from "../../../scripts/lib/io.ts";
+interface Props {
+  kicker: string;
+  /** Couverture originale, affichée quand le contenu n'a pas de visuel de presse sous licence. */
+  cover?: CoverSpec;
+  /** Texte rendu de l'entrée : ses annotations [^f:…] deviennent des appels de note vers la liste des sources. */
+  html?: string;
+  data: {
+    title: string;
+    description: string;
+    published_at: Date;
+    updated_at?: Date | null;
+    robots: string[];
+    companies: string[];
+    facts: string[];
+    affiliate: boolean;
+    sponsored: boolean;
+    image?: { path?: string; alt?: string; credit?: string; license?: string };
+  };
+}
+const { kicker, data, html, cover } = Astro.props;
+// Une source par adresse : plusieurs faits tirés du même document ne donnent qu'une ligne.
+const seen = new Set<string>();
+const sources = data.facts
+  .map((id) => allFacts.get(id))
+  .filter((f): f is Fact => Boolean(f))
+  .filter((f) => !seen.has(String(f.source_url)) && Boolean(seen.add(String(f.source_url))));
+// Numéro d'une source dans la liste : celui de l'adresse du fait, puisque la liste est dédoublonnée par adresse.
+const sourceNumber = (id: string): number | null => {
+  const url = allFacts.get(id)?.source_url;
+  const i = sources.findIndex((f) => String(f.source_url) === String(url));
+  return i === -1 ? null : i + 1;
+};
+const body = html ? annotationsToLinks(html, sourceNumber) : null;
+const cited = [
+  ...data.robots.map((id) => ({ href: `/robots/${id}/`, name: robotById.get(id)?.name })),
+  ...data.companies.map((id) => ({ href: `/entreprises/${id}/`, name: companyById.get(id)?.name })),
+].filter((c): c is { href: string; name: string } => Boolean(c.name));
+const updated = data.updated_at && data.updated_at.getTime() !== data.published_at.getTime() ? data.updated_at : null;
+const licensed = data.image?.path && data.image.license && data.image.credit;
+---
+<article class="prose article">
+  <p class="kicker">{kicker}</p>
+  <h1>{data.title}</h1>
+  <p class="lede">{data.description}</p>
+  <p class="meta">
+    <span>Publié le <time datetime={data.published_at.toISOString()}>{fmtDate(data.published_at)}</time></span>
+    {updated && <span>Mis à jour le <time datetime={updated.toISOString()}>{fmtDate(updated)}</time></span>}
+  </p>
+  <p class="small muted">{SIGNATURE}. <a href="/methode/">Notre méthode</a>.</p>
+  {data.sponsored && <p class="notice"><strong>Contenu sponsorisé.</strong> Ce contenu est réalisé en partenariat commercial et identifié comme tel.</p>}
+  {data.affiliate && <p class="notice"><strong>Liens affiliés.</strong> Cette page contient des liens rémunérés : nous touchons une commission si vous achetez via eux, sans surcoût pour vous. Cela ne modifie ni les faits ni les classements.</p>}
+  {licensed && (
+    <figure>
+      <img src={data.image?.path} alt={data.image?.alt ?? ""} />
+      <figcaption class="small muted">Crédit : {data.image?.credit} — {data.image?.license}</figcaption>
+    </figure>
+  )}
+  {!licensed && cover && <figure class="article-cover"><Cover spec={cover} /></figure>}
+  <div class="article-body">{body ? <Fragment set:html={body} /> : <slot />}</div>
+  {cited.length > 0 && (
+    <aside class="box" aria-labelledby="h-fiches" data-pagefind-ignore>
+      <h2 id="h-fiches">Fiches citées</h2>
+      <ul>{cited.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>
+    </aside>
+  )}
+  <SourceList facts={sources} />
+  <p class="small muted">Contenu produit avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a> · <a href="/corrections/">Corrections</a>. <a href={`mailto:${SITE.email}`}>Signaler une erreur</a>.</p>
+</article>

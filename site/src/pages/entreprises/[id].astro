@@ -1,0 +1,126 @@
+---
+import ArticleItem from "../../components/ArticleItem.astro";
+import Refs from "../../components/Refs.astro";
+import RobotCard from "../../components/RobotCard.astro";
+import SourceList from "../../components/SourceList.astro";
+import Base from "../../layouts/Base.astro";
+import { allArticles } from "../../lib/content.ts";
+import { Sources, companies, companyName, isClaim, label, money, robots, type Company, type Sourced } from "../../lib/data.ts";
+import { NC, country, fmtDate, fmtNum, fmtValue } from "../../lib/format.ts";
+import { SITE } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return companies.map((company) => ({ params: { id: company.id }, props: { company } }));
+}
+interface Props {
+  company: Company;
+}
+const { company } = Astro.props;
+const src = new Sources();
+const sourced = (s?: Sourced) => ({ text: s ? fmtValue(s.value, s.unit) : NC, n: src.ref(s?.fact), known: Boolean(s) });
+const roles = company.role?.length ? company.role.map((r) => label("role", r)).join(", ") : null;
+const listing = company.listing ?? {};
+const listingText = listing.status
+  ? `${label("listing", listing.status)}${listing.exchange ? `, ${listing.exchange}` : ""}${listing.ticker ? ` (${listing.ticker})` : ""}${listing.parent_id ? `, maison mère : ${companyName(listing.parent_id)}` : ""}`
+  : NC;
+const facts = [
+  { name: "Pays", text: country(company.country), n: null, known: true },
+  { name: "Siège", ...sourced(company.headquarters) },
+  // L'année de création s'affiche sans séparateur de milliers.
+  { name: "Création", ...sourced(company.founded), ...(company.founded ? { text: String(company.founded.value) } : {}) },
+  { name: "Effectifs", ...sourced(company.employees) },
+  { name: "Rôle", text: roles ?? NC, n: null, known: Boolean(roles) },
+  { name: "Cotation", text: listingText, n: src.ref(listing.fact), known: Boolean(listing.status) },
+];
+const rounds = [...(company.funding_rounds ?? [])].sort((a, b) => b.date.localeCompare(a.date)).map((r) => ({ r, n: src.ref(r.fact) }));
+const financials = [...(company.financials ?? [])].sort((a, b) => b.period.localeCompare(a.period)).map((f) => ({ f, n: src.ref(f.fact), claim: isClaim(f.fact) }));
+const models = robots.filter((r) => r.company_id === company.id);
+const related = (await allArticles()).filter((a) => a.data.companies.includes(company.id)).slice(0, 10);
+const answer = `${company.name} est une entreprise ${roles ? `(${roles}) ` : ""}basée en ${country(company.country)}. ${models.length} ${models.length > 1 ? "fiches robots publiées" : "fiche robot publiée"} sur Mécanthrope.`;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: company.name,
+    alternateName: company.aliases,
+    url: company.official_url,
+    description: answer,
+    ...(company.founded ? { foundingDate: String(company.founded.value) } : {}),
+  },
+];
+const links = [
+  ["Site officiel", company.official_url],
+  ["Espace presse", company.newsroom_url],
+  ["Relations investisseurs", company.investor_relations_url],
+].filter((l): l is [string, string] => typeof l[1] === "string");
+---
+<Base title={`${company.name} : robots, financement, chiffres clés`} description={answer} searchable schema={schema}
+  crumbs={[{ name: "Entreprises", href: "/entreprises/" }, { name: company.name }]}>
+  <h1>{company.name}</h1>
+  <p class="meta">
+    <span>{country(company.country)}</span>
+    {roles && <span>{roles}</span>}
+    <span>Dernière vérification : <time datetime={String(company.last_checked_at ?? company.updated_at)}>{fmtDate(company.last_checked_at ?? company.updated_at)}</time></span>
+  </p>
+  <p class="answer">{answer}</p>
+
+  <section aria-labelledby="h-cles">
+    <h2 id="h-cles">Chiffres clés</h2>
+    <div class="table-wrap">
+      <table><tbody>{facts.map((r) => <tr><th scope="row">{r.name}</th><td class={r.known ? undefined : "nc"}>{r.text}<Refs n={r.n} /></td></tr>)}</tbody></table>
+    </div>
+    {links.length > 0 && <p>{links.map(([name, href], i) => <>{i > 0 && " · "}<a href={href} rel="noopener">{name}</a></>)}</p>}
+  </section>
+
+  <section aria-labelledby="h-robots">
+    <h2 id="h-robots">Robots</h2>
+    {models.length === 0 ? <p class="muted">Aucune fiche publiée pour l'instant.</p> : <ul class="cards">{models.map((r) => <li><RobotCard robot={r} level="h3" /></li>)}</ul>}
+  </section>
+
+  <section aria-labelledby="h-fonds">
+    <h2 id="h-fonds">Levées de fonds</h2>
+    {rounds.length === 0 ? (
+      <p class="nc">Levées de fonds : {NC}.</p>
+    ) : (
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Tour</th><th scope="col">Montant</th><th scope="col">Valorisation</th><th scope="col">Investisseurs</th></tr></thead>
+          <tbody>
+            {rounds.map(({ r, n }) => (
+              <tr>
+                <td>{fmtDate(r.date)}</td>
+                <td>{r.round ?? "—"}</td>
+                <td class={r.amount !== undefined ? undefined : "nc"}>{r.amount !== undefined && r.currency ? money(r.amount, r.currency, r.date) : NC}<Refs n={n} /></td>
+                <td class={r.valuation !== undefined ? undefined : "nc"}>{r.valuation !== undefined && r.currency ? money(r.valuation, r.currency, r.date) : NC}</td>
+                <td class={r.investors?.length ? undefined : "nc"}>{r.investors?.length ? r.investors.join(", ") : NC}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    <p class="small muted">Information générale, qui ne constitue pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
+  </section>
+
+  <section aria-labelledby="h-fin">
+    <h2 id="h-fin">Résultats et volumes</h2>
+    {financials.length === 0 ? (
+      <p class="nc">Résultats financiers et volumes : {NC}.</p>
+    ) : (
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Période</th><th scope="col">Indicateur</th><th scope="col">Valeur</th></tr></thead>
+          <tbody>{financials.map(({ f, n, claim }) => <tr><td>{f.period}</td><td>{label("metric", f.metric)}{claim && <>, {label("status", "declare")}</>}</td><td>{f.currency ? money(f.value, f.currency) : fmtNum(f.value)}<Refs n={n} /></td></tr>)}</tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section aria-labelledby="h-lies" data-pagefind-ignore>
+    <h2 id="h-lies">Articles liés</h2>
+    {related.length === 0 ? <p class="muted">Aucun article lié pour l'instant.</p> : <ul class="list">{related.map((a) => <ArticleItem article={a} level="h3" />)}</ul>}
+  </section>
+
+  <SourceList facts={src.list()} />
+  <p class="box small">Fiche produite avec l'IA Claude à partir de sources publiques, sous la responsabilité de {SITE.director}, directeur de publication. <a href="/methode/">Notre méthode</a>. Signaler une erreur : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Base>

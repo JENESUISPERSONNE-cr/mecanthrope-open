@@ -1,0 +1,53 @@
+---
+// Calcul sur les hypothèses du lecteur. Aucune durée de vie ni coût d'entretien n'est fourni par nous : nous n'en avons pas de sourcés.
+import Base from "../../layouts/Base.astro";
+import { ogPath } from "../../lib/cover-specs.ts";
+import { QUOTE, registryPrice, robots, toEur } from "../../lib/data.ts";
+const priced = robots
+  .map((r) => ({ r, p: registryPrice(r) }))
+  .flatMap(({ r, p }) => {
+    const c = p && p !== QUOTE ? toEur(p.amount, p.currency, p.as_of) : null;
+    return c ? [{ id: r.id, name: r.name, eur: Math.round(c.eur) }] : [];
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+const description = "Ramener le prix d'achat d'un robot humanoïde à un coût par heure d'usage, à partir de vos propres hypothèses de durée et d'entretien.";
+---
+<Base title="Calculateur de coût horaire d'un robot humanoïde" description={description} image={ogPath.page("cout-horaire")}
+  crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Coût horaire" }]}>
+  <div class="tool">
+    <p class="kicker">Outil</p>
+    <h1>Calculateur de coût horaire</h1>
+    <p class="lede">Un prix d'achat ne dit pas ce que coûte une heure de travail d'un robot. Ce calcul le ramène à l'heure d'usage, avec vos hypothèses.</p>
+    <p class="notice">Seul le prix public vient de notre base. La durée d'usage, les heures par jour et le coût d'entretien sont <strong>vos</strong> hypothèses : nous n'avons pas de chiffre sourcé sur la durée de vie ou l'entretien de ces robots, et nous n'en proposons donc aucun par défaut.</p>
+    <form id="cout" onsubmit="return false">
+      <div class="field"><label for="h-robot">Robot (prix public relevé)</label><select id="h-robot"><option value="">Saisir un prix moi-même</option>{priced.map((r) => <option value={r.eur}>{r.name} — {new Intl.NumberFormat("fr-FR").format(r.eur)} €</option>)}</select></div>
+      <div class="field"><label for="h-prix">Prix d'achat (€)</label><input id="h-prix" type="number" min="0" step="100" inputmode="numeric" /></div>
+      <div class="field"><label for="h-ans">Durée d'usage (années)</label><input id="h-ans" type="number" min="0" step="0.5" inputmode="decimal" /></div>
+      <div class="field"><label for="h-heures">Heures d'usage par jour</label><input id="h-heures" type="number" min="0" max="24" step="0.5" inputmode="decimal" /></div>
+      <div class="field"><label for="h-jours">Jours d'usage par an</label><input id="h-jours" type="number" min="0" max="366" step="1" inputmode="numeric" /></div>
+      <div class="field"><label for="h-entretien">Entretien et énergie par an (€)</label><input id="h-entretien" type="number" min="0" step="100" inputmode="numeric" placeholder="0" /></div>
+    </form>
+    <p class="result" id="h-resultat" aria-live="polite">Remplissez le prix, la durée, les heures et les jours.</p>
+    <p class="muted small">Formule : (prix d'achat + entretien annuel × années) ÷ (heures par jour × jours par an × années). Le prix public est converti en euros au taux de référence de la BCE, hors TVA, droits de douane et transport. Ce calcul ne dit rien de ce que le robot sait faire pendant ces heures : voir sa fiche.</p>
+    <noscript><p class="notice">Le calcul demande JavaScript. La formule ci-dessus se pose aussi à la main.</p></noscript>
+    <script is:inline>
+      (() => {
+        const el = (id) => document.getElementById(id);
+        const out = el("h-resultat");
+        const nf = (n, d) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+        const apply = () => {
+          const prix = Number(el("h-prix").value), ans = Number(el("h-ans").value), h = Number(el("h-heures").value), j = Number(el("h-jours").value), ent = Number(el("h-entretien").value) || 0;
+          if (!(prix > 0 && ans > 0 && h > 0 && j > 0)) { out.textContent = "Remplissez le prix, la durée, les heures et les jours."; return; }
+          const heures = h * j * ans, total = prix + ent * ans, cout = total / heures;
+          out.textContent = "≈ " + nf(cout, cout >= 100 ? 0 : 2) + " € par heure d'usage";
+          const s = document.createElement("small");
+          s.textContent = nf(total, 0) + " € sur " + nf(heures, 0) + " heures";
+          out.appendChild(s);
+        };
+        el("h-robot").addEventListener("input", () => { if (el("h-robot").value) el("h-prix").value = el("h-robot").value; apply(); });
+        ["h-prix", "h-ans", "h-heures", "h-jours", "h-entretien"].forEach((id) => el(id).addEventListener("input", apply));
+      })();
+    </script>
+    <p class="more"><a href="/outils/trouver-un-robot/">Filtrer les robots par prix →</a></p>
+  </div>
+</Base>

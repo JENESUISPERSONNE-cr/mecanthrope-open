@@ -1,0 +1,22 @@
+id: pal-talos
+name: TALOS
+company_id: pal
+category: humanoide-bipede
+target_use: [ recherche ]
+lifecycle: commercialise
+lifecycle_fact: f-20261208-tlavl1
+announced_on: { value: "2017", fact: f-20261208-tllnc1 }
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-tlavl1 }
+specs:
+  height_cm: { value: 175, unit: cm, fact: f-20261208-tlsiz1 }
+  weight_kg: { value: 95, unit: kg, fact: f-20261208-tlwgt1 }
+  degrees_of_freedom: { value: 32, fact: f-20261208-tldof1 }
+  payload_kg: { value: 6, unit: kg, fact: f-20261208-tlpay1 }
+  battery_wh: { value: 1080, unit: Wh, fact: f-20261208-tlbat1 }
+  runtime_h: { value: "1.5 (walking) / 3 (stand-by)", unit: h, fact: f-20261208-tlrun1 }
+  compute: { value: "Intel Core i7 (x2) control and multimedia PC (COM Express Type-6)", fact: f-20261208-tlcmp1 }
+  sensors: { value: "6 axis F/T sensor (in both ankles and wrists)", fact: f-20261208-tlft01 }
+official_url: https://pal-robotics.com/robot/talos/
+updated_at: 2026-12-08T19:15:00+01:00
+last_checked_at: 2026-12-08T19:15:00+01:00

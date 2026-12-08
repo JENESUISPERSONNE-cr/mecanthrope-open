@@ -1,0 +1,24 @@
+id: galbot-g1
+name: Galbot G1
+company_id: galbot
+category: humanoide-a-roues
+lifecycle: precommande
+lifecycle_fact: f-20261208-gbg1by
+specs:
+  height_cm:
+    value: 173
+    unit: cm
+    fact: f-20261208-gbg1hg
+  weight_kg: { value: 92.5, unit: kg, fact: f-20261208-gbg1wg }
+  degrees_of_freedom: { value: 21, fact: f-20261208-gbg1df }
+  payload_kg: { value: 10, unit: kg, fact: f-20261208-gbg1pl }
+  max_speed_m_s: { value: 1.5, unit: m/s, fact: f-20261208-gbg1sp }
+  runtime_h: { value: 8, unit: h, fact: f-20261208-gbg1rt }
+  compute: { value: "NVIDIA AGX Orin 64GB, 275 TOPS", fact: f-20261208-gbg1cp }
+  sensors:
+    value: "Tête : caméra binoculaire x1 ; tronc : caméra RGB x4, IMU x1 ; poignets : caméra de profondeur x2, capteur de force 6 axes x2 ; châssis : lidar 3D x1, capteurs à ultrasons x8, IMU x1"
+    fact: f-20261208-gbg1sn
+  ai_model: { value: "AstraBrain (银河星脑)", fact: f-20261208-gbg1ai }
+official_url: https://www.galbot.com/g1
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00

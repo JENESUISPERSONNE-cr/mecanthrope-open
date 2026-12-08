@@ -1,0 +1,48 @@
+id: unitree-r1
+name: Unitree R1
+company_id: unitree
+category: humanoide-bipede
+lifecycle: commercialise
+lifecycle_fact: f-20261208-r1ord1
+announced_on: { value: "2025-07-25", fact: f-20261208-r1ann1 }
+specs:
+  height_cm: { value: 123, unit: cm, fact: f-20261208-r1siz1 }
+  weight_kg: { value: 29, unit: kg, fact: f-20261208-r1wgt1 }
+  degrees_of_freedom: { value: 26, fact: f-20261208-r1dof1 }
+  runtime_h: { value: 1, unit: h, fact: f-20261208-r1run1 }
+  compute: { value: 8-Core High-Performance Processor, fact: f-20261208-r1cpu1 }
+  sensors: { value: Binocular camera, fact: f-20261208-r1cam1 }
+  ai_model: { value: Integrated with a Large Multimodal Model for voice and images, fact: f-20261208-r1aim1 }
+prices:
+  - amount: 4900
+    currency: USD
+    variant: R1 AIR
+    tax_included: false
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-r1prc1
+  - amount: 5900
+    currency: USD
+    variant: R1
+    tax_included: false
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-r1pc9x
+  - amount: 29900
+    currency: CNY
+    variant: R1 AIR
+    tax_included: true
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-r1prc4
+  - amount: 39900
+    currency: CNY
+    variant: R1
+    tax_included: true
+    kind: public
+    as_of: 2026-12-08
+    fact: f-20261208-r1prc5
+official_url: https://www.unitree.com/R1
+updated_at: 2026-12-08T17:00:00+01:00
+last_checked_at: 2026-12-08T17:00:00+01:00
+completeness: 0.42

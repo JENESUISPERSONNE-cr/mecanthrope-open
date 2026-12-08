@@ -1,0 +1,23 @@
+id: agibot-a3
+name: AGIBOT A3
+company_id: agibot
+category: humanoide-bipede
+target_use:
+  - divertissement
+  - recherche
+  - education
+lifecycle: commercialise
+lifecycle_fact: f-20261208-a3prc1
+prices:
+  - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-a3prc1 }
+specs:
+  height_cm: { value: 173, unit: cm, fact: f-20261208-a3hgt1 }
+  weight_kg: { value: 55, unit: kg, fact: f-20261208-a3wgt1 }
+  degrees_of_freedom: { value: 31, fact: f-20261208-a3dof1 }
+  max_speed_m_s: { value: 5, unit: m/s, fact: f-20261208-a3spr1 }
+  battery_wh: { value: 1152, unit: Wh, fact: f-20261208-a3bat1 }
+  runtime_h: { value: "up to 10", unit: h, fact: f-20261208-a3run1 }
+  sdk_open: { value: developer version opens SDK and secondary development technical support, fact: f-20261208-a3sdk1 }
+official_url: https://www.agibot.com/products/A3
+updated_at: 2026-12-08T17:00:00+01:00
+last_checked_at: 2026-12-08T17:00:00+01:00

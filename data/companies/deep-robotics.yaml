@@ -1,0 +1,11 @@
+id: deep-robotics
+name: Deep Robotics
+aliases: [ "DEEP Robotics", "云深处科技", "云深处科技股份有限公司" ]
+country: CN
+founded: { value: 2017, fact: f-20261208-drcfnd }
+role: [ constructeur ]
+robots: [ deep-robotics-dr02 ]
+official_url: https://www.deeprobotics.cn
+newsroom_url: https://www.deeprobotics.cn/news.html
+updated_at: 2026-12-08T17:30:00+01:00
+last_checked_at: 2026-12-08T17:30:00+01:00

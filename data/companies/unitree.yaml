@@ -1,0 +1,13 @@
+id: unitree
+name: Unitree
+country: CN
+role: [ constructeur ]
+robots: [ unitree-g1, unitree-h1, unitree-h1-2, unitree-h2, unitree-h2-x, unitree-r1 ]
+listing:
+  status: introduction-en-cours
+  exchange: "STAR Market (Bourse de Shanghai)"
+  fact: f-20261208-unls7k
+official_url: https://www.unitree.com
+newsroom_url: https://www.unitree.com/news
+updated_at: 2026-12-08T10:00:00+01:00
+last_checked_at: 2026-12-08T10:00:00+01:00

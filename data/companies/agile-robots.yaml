@@ -1,0 +1,24 @@
+id: agile-robots
+name: Agile Robots SE
+country: DE
+headquarters: { value: "Plinganserstraße 134, 81369 Munich", fact: f-20261208-rwsxy8 }
+founded: { value: 2018, fact: f-20261208-0zs2pj }
+employees: { value: 3500, unit: "employees (plancher : « more than »)", fact: f-20261208-bdmk4b }
+role: [ constructeur ]
+funding_rounds:
+  - date: "2026-11-10"
+    round: Series F
+    amount: 500000000
+    currency: USD
+    valuation: 8500000000
+    investors:
+      - SoftBank Group (tête de tour)
+      - NVIDIA
+      - Hitachi Group (Hitachi et Hitachi Ventures)
+      - T.Capital
+    fact: f-20261208-iwf9xu
+robots: [ agile-one ]
+official_url: https://www.agile-robots.com/en/
+newsroom_url: https://www.agile-robots.com/en/news/
+updated_at: 2026-12-08T21:00:00+01:00
+last_checked_at: 2026-12-08T21:00:00+01:00

@@ -1,0 +1,142 @@
+id: financement
+updated_at: 2026-12-08
+searched:
+  - company_id: figure-ai
+    result: chiffres-trouves
+    note: "Pages lues : figure.ai/news (liste), /news/series-c, /news/figure-announces-strategic-partnership-with-brookfield, /news/figure-and-nscale-sign-strategic-partnership, /news/notice-regarding-unauthorized-attempts-to-sell-figure-stock. Seule la série C (2025-09-16) y figure avec un montant et une valorisation. La liste des actualités est paginée et n'a pas été lue en entier : les tours antérieurs ne sont pas collectés."
+  - company_id: wandercraft
+    result: chiffres-trouves
+    note: "Pages lues : wandercraft.eu/news (liste), /articles/renault-group-finalises-a-strategic-partnership-with-wandercraft, /articles/medical-robotics-company-wandercraft-receives-eu25-million-in-financing-from-eib-..., /about-us (frise). Ces pages ne donnent ni le montant de la participation de Renault ni celui de la série D."
+  - company_id: ubtech
+    result: chiffres-trouves
+    note: "Pages lues : ubtrobot.com/en/about/company-profile (cotation), /en/about/news, /en/investor-relations et quatre annonces PDF de placement d'actions H hébergées sur le site UBTECH (2024-08-08, 2024-10-29, 2025-02-24, 2025-12-02). Un placement antérieur dit « Third Placing », mentionné dans l'annonce du 2025-02-24, n'est pas daté par la source lue : non repris. Annonces du 2025-02-20 et du 2025-11-25, offre initiale de décembre 2023 : non extraites. HKEXnews non ouvert."
+  - company_id: xpeng
+    result: chiffres-trouves
+    note: "Pages lues : xpeng.com/news/01a03797fccda01e0de68a02a256006a (communiqué du 2026-08-24, levée de la branche robotique) et le communiqué du 2026-11-25 sur IRON (AI Day 2026), qui mentionne la cotation (f-20261208-xpe6m3). Aucun document réglementaire (SEC, HKEXnews) ouvert."
+  - company_id: unitree
+    result: source-inaccessible
+    note: "Pages lues : unitree.com/news et /about : aucun montant de levée, aucune valorisation, aucune introduction en Bourse."
+  - company_id: agibot
+    result: rien-de-publie
+    note: "Pages lues : agibot.com/news, agibot.com.cn/about/company, /news/company, /about/team (liste du conseil, sans investisseur). Aucune levée ni valorisation publiée par le constructeur. HKEXnews non consulté."
+rows:
+  - company_id: figure-ai
+    period: "2025-09-16"
+    measure: levee
+    nature: officiel
+    qualifier: plus-de
+    value: 1000000000
+    unit: USD
+    investors: [ Parkway Venture Capital, Brookfield Asset Management, NVIDIA, Macquarie Capital, Intel Capital, Align Ventures, Tamarack Global, LG Technology Ventures, Salesforce, T-Mobile Ventures, Qualcomm Ventures ]
+    scope: "more than $1 billion in committed capital, Series C financing round ; tour mené par Parkway Venture Capital"
+    fact: f-20261208-y9o3sf
+  - company_id: figure-ai
+    period: "2025-09-16"
+    measure: valorisation
+    nature: officiel
+    qualifier: exact
+    value: 39000000000
+    unit: USD
+    scope: "post-money valuation, annoncée avec la série C (titre du communiqué)"
+    fact: f-20261208-k6h4we
+  - company_id: wandercraft
+    period: "2024-04-03"
+    measure: pret
+    nature: officiel
+    qualifier: exact
+    value: 25000000
+    unit: EUR
+    investors: [ Banque européenne d'investissement ]
+    scope: "€25 million in financing from European Investment Bank ; le communiqué précise « loan » (prêt avec garantie InvestEU), pas une prise de capital ; le titre du communiqué rattache ce financement à la technologie d'exosquelette, pas à un robot humanoïde"
+    fact: f-20261208-wceib1
+  - company_id: wandercraft
+    period: "2025-06-06"
+    measure: participation
+    nature: officiel
+    investors: [ Renault Group ]
+    scope: "closing of a minority investment by Renault Group ; montant et part non communiqués ; date du communiqué, date de réalisation non communiquée"
+    fact: f-20261208-wc4102
+  - company_id: wandercraft
+    period: "2025"
+    measure: levee
+    nature: officiel
+    value_text: "non collecté"
+    scope: "Series D round mentionnée dans la frise de la page About us ; cette page ne donne ni montant, ni investisseurs, ni date"
+    fact: f-20261208-wcsrd1
+    note: "Année de la frise, pas date d'annonce. La frise associe la série D à l'entrée Renault Group ; le communiqué de Renault ne parle pas de série D."
+  - company_id: ubtech
+    period: "2023-12-29"
+    measure: cotation
+    nature: officiel
+    scope: "listed on the main board of the Hong Kong Stock Exchange (stock code: 9880.HK)"
+    fact: f-20261208-ubcoli
+    note: "Montant de l'offre initiale de décembre 2023 : non collecté."
+  - company_id: ubtech
+    period: "2024-08-08"
+    measure: levee
+    nature: officiel
+    qualifier: environ
+    value: 121850000
+    unit: HKD
+    scope: "net proceeds du placement de 1 420 000 actions H nouvelles, après frais (« approximately »)"
+    fact: f-20261208-ubpa24
+  - company_id: ubtech
+    period: "2024-10-29"
+    measure: levee
+    nature: officiel
+    qualifier: environ
+    value: 407730000
+    unit: HKD
+    scope: "net proceeds du placement de 5 060 000 actions H nouvelles, après frais (« approximately »)"
+    fact: f-20261208-ubpo24
+  - company_id: ubtech
+    period: "2025-02-24"
+    measure: levee
+    nature: officiel
+    qualifier: environ
+    value: 876320000
+    unit: HKD
+    scope: "net proceeds to be received du placement d'actions nouvelles, après frais ; produit attendu, annonce complémentaire du 2025-02-24"
+    fact: f-20261208-ubpf25
+    pending: true
+    note: "Clôture non confirmée par le document lu."
+  - company_id: ubtech
+    period: "2025-12-02"
+    measure: levee
+    nature: officiel
+    qualifier: environ
+    value: 3055710000
+    unit: HKD
+    scope: "net proceeds du placement de 31 468 000 actions H nouvelles, clôturé le 2025-12-02, après frais (« approximately »)"
+    fact: f-20261208-ubpd25
+  - company_id: xpeng
+    period: "2026-11-25"
+    measure: cotation
+    nature: officiel
+    scope: "dual-primary listed, NYSE: XPEV ; HKEX: 9868 (communiqué du 2026-11-25)"
+    fact: f-20261208-xpe6m3
+    note: "Période = date du communiqué qui énonce la cotation, pas la date d'introduction."
+  - company_id: xpeng
+    period: "2026-08-24"
+    measure: levee
+    nature: officiel
+    qualifier: plus-de
+    value: 900000000
+    unit: USD
+    investors: [ IDG Capital, Gaorong Ventures, Tencent, Alibaba ]
+    scope: "branche robotique de XPENG, share purchase agreements with multiple investors, raising over US$900 million ; IDG Capital chef de file, Tencent et Alibaba investisseurs stratégiques"
+    fact: f-20261208-xpelv1
+    pending: true
+    note: "Accords signés ; clôture non confirmée : la source écrit « Upon closing »."
+  - company_id: xpeng
+    period: "2026-08-24"
+    measure: valorisation
+    nature: officiel
+    qualifier: plus-de
+    value: 6300000000
+    unit: USD
+    scope: "post-money valuation of over US$6.3 billion, branche robotique de XPENG (pas la société cotée)"
+    fact: f-20261208-xpevl1
+    pending: true
+    note: "Valorisation liée à la levée du même jour, dont la clôture n'est pas confirmée."
+published: true
