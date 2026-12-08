@@ -47,5 +47,5 @@ Ouvrez un ticket sur ce dépôt ou écrivez à capstrat.contact@gmail.com, avec 
 
 ## Licences
 
-- Code : [MIT](LICENSE).
+- Code (`scripts/`, `tests/`, `site/` et fichiers de configuration) : [MIT](LICENSE).
 - Données et contenus : [CC BY 4.0](LICENSE-DATA.md), à condition de citer Mécanthrope.
