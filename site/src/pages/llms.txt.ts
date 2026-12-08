@@ -24,7 +24,7 @@ Les contenus sont produits avec l'IA Claude sous la responsabilité d'un directe
 - [Registre complet en texte](${abs("/llms-full.txt")}) : un tableau, une ligne par robot
 - [Fiches robots](${abs("/robots/")}) : caractéristiques, prix, disponibilité en Europe, livraisons
 - [Fiches entreprises](${abs("/entreprises/")}) : pays, financement, cotation, robots
-${trackers}- [Données ouvertes](${abs("/donnees/")}) : exports CSV et JSON du registre
+${trackers}- [Données ouvertes](${abs("/donnees/")}) : exports CSV et JSON du registre, sous licence CC BY 4.0
 
 ## Guides
 ${guides.map((g) => `- [${g.data.title}](${abs(`/guides/${g.id}/`)}) : ${g.data.description} (mis à jour le ${fmtDate(g.data.updated_at ?? g.data.published_at)})`).join("\n")}

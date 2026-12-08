@@ -8,6 +8,7 @@ const schema = [{
   description: `Fiches de ${robots.length} robots humanoïdes : constructeur, catégorie, statut, prix public, disponibilité en Europe, date de vérification.`,
   url: new URL("/donnees/", Astro.site).href, inLanguage: "fr-FR",
   creator: { "@id": new URL("/#organisation", Astro.site).href },
+  license: "https://creativecommons.org/licenses/by/4.0/",
   distribution: [
     { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: new URL("/donnees/robots.csv", Astro.site).href },
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/donnees/robots.json", Astro.site).href },
@@ -29,6 +30,7 @@ const schema = [{
     <p>Une ligne par fiche publiée. Le statut d'un robot est notre classement, selon la grille décrite dans <a href="/methode/">la méthode</a> ; ce n'est pas une déclaration du constructeur. Un prix est donné dans sa monnaie d'origine, avec sa date, puis converti en euros au taux de référence de la BCE. Une valeur absente est vide : elle n'a pas été communiquée, ou pas vérifiée.</p>
     <p>Chaque valeur renvoie à sa source sur la page de la fiche, dont l'adresse figure dans l'export.</p>
     <h2>Réutilisation</h2>
-    <p>Si vous reprenez ces données, citez « Mécanthrope » avec un lien vers la page de la fiche ou vers cette page, et la date de l'export. Une erreur ? <a href="/corrections/">Dites-le-nous</a> : nous corrigeons publiquement.</p>
+    <p>Les exports de cette page sont publiés sous licence <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Vous pouvez les copier, les redistribuer et les adapter, y compris pour un usage commercial, à condition de citer la source et de signaler vos modifications.</p>
+    <p>Pour citer : « Mécanthrope », avec un lien vers la page de la fiche ou vers cette page, et la date de l'export. Une erreur ? <a href="/corrections/">Dites-le-nous</a> : nous corrigeons publiquement.</p>
   </article>
 </Base>
