@@ -13,6 +13,16 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 9 décembre 2026 — Guide « Robots en Europe : règlement machines, règlement IA et marquage CE »
+
+Le guide décrivait le règlement (UE) 2024/1689 sur l'intelligence artificielle d'après son seul texte d'origine. Le règlement (UE) 2026/1744, publié au Journal officiel de l'Union européenne le 24.7.2026, le modifie. Nous l'avons lu le 9 décembre 2026. Les dates d'application et d'abrogation que le guide donnait pour le règlement machines ne sont pas modifiées par cette correction.
+
+- **Date d'application pour les systèmes de l'article 6, paragraphe 1.** Ce qui était écrit : l'article 6, paragraphe 1, et les obligations correspondantes s'appliquent à partir du 2 août 2027. Ce qui est exact : c'est la date du texte d'origine ; dans sa version modifiée, l'article 113, troisième alinéa, point c), fixe l'application du chapitre III, sections 1, 2 et 3, à l'exception de l'article 6, paragraphe 5, à partir du 2 août 2028 pour les systèmes d'IA classés à haut risque en vertu de l'article 6, paragraphe 1, et de l'annexe I. Le guide donne les deux dates, chacune avec son texte.
+- **Annexe I du règlement IA.** Ce qui était écrit : l'annexe I, section A, point 1, cite la directive 2006/42/CE relative aux machines, sans mention de modification. Ce qui est exact : le règlement (UE) 2026/1744 supprime ce point 1 et ajoute à la section B un point 21, qui vise le règlement (UE) 2023/1230 sur les machines ; il remplace aussi l'article 2, paragraphe 2, qui dit quelles dispositions s'appliquent aux systèmes liés aux produits de la section B. Le guide présente ces textes côte à côte, sans en tirer de conclusion juridique.
+- **Actes modificatifs.** Ce qui était écrit : aucun acte modificatif du règlement machines n'avait été lu, et des modifications du règlement IA pouvaient exister sans avoir été lues. Ce qui est exact : le règlement (UE) 2026/1744, lu le 9 décembre 2026, modifie ces deux règlements ; pour le règlement machines, le guide mentionne ses ajouts aux articles 8 et 20. Nous n'avons pas vérifié s'il existe d'autres actes modificatifs.
+
+Sources : règlement (UE) 2026/1744, Journal officiel de l'Union européenne, série L 2026/1744 du 24.7.2026 ; règlement (UE) 2024/1689, Journal officiel de l'Union européenne, série L 2024/1689 du 12.7.2024.
+
 ### 9 décembre 2026 — Fiches robots : intitulé du prix et courbe « Historique des prix »
 
 Sur quatre fiches, le bandeau de chiffres en tête de page affichait sous l'intitulé « Prix public » un montant qui n'est pas un prix public. Les montants eux-mêmes, leurs sources et le panneau « Prix » de ces fiches, qui donnait déjà la bonne nature, ne changent pas.
