@@ -10,6 +10,6 @@ specs:
   weight_kg: { value: 63, unit: kg, fact: f-20261208-eh2fap }
   degrees_of_freedom: { value: 53, fact: f-20261208-8zd0r5 }
   hand_dof: { value: 12, fact: f-20261208-d2h9kq }
-  payload_kg: { value: 3, unit: kg, fact: f-20261208-2ad61h }
-updated_at: 2026-12-08T15:10:00+01:00
+  sensors: { value: "6 array-type tactile sensors (Dexterous Hand)", fact: f-20261208-t6s3wm }
+updated_at: 2026-12-09T12:30:00+01:00
 last_checked_at: 2026-12-08T14:45:00+01:00

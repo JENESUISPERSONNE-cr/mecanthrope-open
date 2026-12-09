@@ -1,6 +1,6 @@
 ---
 robot: limx-oli
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 sensitive: false
 sensitive_reasons: []
 facts: [f-20261208-vo3c4d, f-20261208-rhi3oi, f-20261208-isl6xy, f-20261208-kdamfi, f-20261208-9dvxrb, f-20261208-e4tz6d, f-20261208-llaotj, f-20261208-phiebw, f-20261208-ly2hys, f-20261208-r9f8my, f-20261208-58w7w6, f-20261208-2phntd, f-20261208-14mpub, f-20261208-kvo54r, f-20261208-tq777k, f-20261208-qcb155, f-20261208-0gz66w, f-20261208-9zn76y, f-20261208-7pugl1, f-20261208-mbnbbd, f-20261208-nenp7o, f-20261208-ku2wei, f-20261208-fme5ho]
@@ -19,3 +19,5 @@ Démonstrations revendiquées par le constructeur, connues par des titres : rama
 Livraisons, clients, certifications, marquage CE, distribution en Europe : aucun fait dans notre base.
 
 Correction du 08/12/2026 : cette fiche classait l'Oli « précommande », sur la foi de l'ouverture des réservations annoncée par le communiqué du 30 juillet 2025 [^f:f-20261208-mbnbbd] ; elle le classe désormais « commercialisé », prix sur devis, au sens de notre grille précisée le 8 décembre 2026 : le bouton « Buy Now » de la page produit mène à un formulaire d'intention, sans prix affiché [^f:f-20261208-7pugl1] [^f:f-20261208-9zn76y].
+
+Correction du 09/12/2026 : la fiche de données portait un autre nom du robot, « 逐际动力 LimX Oli », qu'aucune source lue n'emploie : « 逐际动力 » est le nom de la société. Ce nom est retiré.

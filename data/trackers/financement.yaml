@@ -1,5 +1,5 @@
 id: financement
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 searched:
   - company_id: figure-ai
     result: chiffres-trouves
@@ -13,9 +13,6 @@ searched:
   - company_id: xpeng
     result: chiffres-trouves
     note: "Pages lues : xpeng.com/news/01a03797fccda01e0de68a02a256006a (communiqué du 2026-08-24, levée de la branche robotique) et le communiqué du 2026-11-25 sur IRON (AI Day 2026), qui mentionne la cotation (f-20261208-xpe6m3). Aucun document réglementaire (SEC, HKEXnews) ouvert."
-  - company_id: unitree
-    result: source-inaccessible
-    note: "Pages lues : unitree.com/news et /about : aucun montant de levée, aucune valorisation, aucune introduction en Bourse."
   - company_id: agibot
     result: rien-de-publie
     note: "Pages lues : agibot.com/news, agibot.com.cn/about/company, /news/company, /about/team (liste du conseil, sans investisseur). Aucune levée ni valorisation publiée par le constructeur. HKEXnews non consulté."

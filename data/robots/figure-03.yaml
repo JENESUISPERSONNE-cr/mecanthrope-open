@@ -24,10 +24,6 @@ specs:
     value: 20
     unit: kg
     fact: f-20261208-p4w9ze
-  max_speed_m_s:
-    value: 1.2
-    unit: m/s
-    fact: f-20261208-s5c1xb
   battery_wh:
     value: 2300
     unit: Wh
@@ -42,12 +38,7 @@ specs:
   ai_model:
     value: Helix 02
     fact: f-20261208-n8e5rv
-deployments:
-  - customer: BMW Group
-    site: Plant Spartanburg, Hall 52
-    stage: annonce
-    fact: f-20261208-m5d9je
 official_url: https://www.figure.ai/figure
-updated_at: "2026-12-08T14:00:00+01:00"
+updated_at: "2026-12-09T12:30:00+01:00"
 last_checked_at: "2026-12-08T14:00:00+01:00"
 completeness: 0.5

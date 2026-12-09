@@ -1,6 +1,5 @@
 id: limx-oli
 name: LimX Oli
-aliases: [ "逐际动力 LimX Oli" ]
 company_id: limx
 category: humanoide-bipede
 target_use: [ recherche ]

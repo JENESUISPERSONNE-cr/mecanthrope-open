@@ -1,6 +1,6 @@
 ---
 robot: figure-03
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 sensitive: false
 sensitive_reasons: []
 facts: [f-20261208-q4n7ka, f-20261208-h3d4qm, f-20261208-m5d9je, f-20261208-w8c2rx, f-20261208-n8e5rv, f-20261208-v2b8ny, f-20261208-p6s1gd, f-20261208-h8k2vn, f-20261208-m7t3qa, f-20261208-p4w9ze, f-20261208-s5c1xb, f-20261208-r2y6dj, f-20261208-b1x5uh, f-20261208-j7y3tq, f-20261208-e6u4hz, f-20261208-d4k0ap, f-20261208-r3k9dv, f-20261208-t3n8fo, f-20261208-u6e2ph, f-20261208-w1j7ky, f-20261208-z5g8lm, f-20261208-c9r4we]
@@ -23,3 +23,5 @@ Certifié : rien d'attesté dans notre base. Figure affirme, dans son communiqu�
 Nous classons Figure 03 « prototype » au sens de notre grille : démonstration revendiquée par le constructeur [^f:f-20261208-w8c2rx], aucun client en service attesté dans notre base.
 
 Prix : non communiqué sur les pages lues [^f:f-20261208-c9r4we]. Information pour l'Europe et marquage CE : non trouvés dans les pages lues. Chez BMW, nombre d'unités, contrat et calendrier : non trouvés dans les pages lues.
+
+Correction du 09/12/2026 : la fiche de données indiquait BMW Group comme client d'un déploiement de Figure 03 [^f:f-20261208-m5d9je] et affichait 1,2 m/s comme vitesse maximale [^f:f-20261208-s5c1xb]. La page de Figure sur l'arrivée du robot chez BMW parle d'un partenariat avec BMW Group, sans le dire client, et la page produit écrit cette vitesse sans la dire maximale. Les deux champs sont retirés ; le texte de la fiche ne change pas.

@@ -4,7 +4,7 @@ slug: "deep-robotics-jueying-x50-quadrupede-50-kg"
 type: actu
 description: "Deep Robotics annonce le Jueying X50, robot quadrupède en deux versions, X50 et X50 Pro : 50 kg de charge en continu et 2 h d'autonomie avec cette charge."
 published_at: 2026-12-08T19:00:00+01:00
-updated_at:
+updated_at: 2026-12-09
 robots: []
 companies: [deep-robotics]
 signal: s-20261208-0020
@@ -41,7 +41,6 @@ facts:
   - f-20261208-drcfnd
   - f-20261208-drcbiz
   - f-20261208-dr02pl
-  - f-20261208-dr02dp
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -87,7 +86,7 @@ Selon le communiqué du 27 novembre 2026, le X50 a gravi en continu une platefor
 
 ## Le contexte
 
-Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Elle se présente comme active dans les robots quadrupèdes, les robots humanoïdes et leurs composants[^f:f-20261208-drcbiz]. Son humanoïde DR02, que notre grille classe comme prototype[^f:f-20261208-dr02dp], affiche 10 kg de charge en fonctionnement continu sur sa page produit[^f:f-20261208-dr02pl]. Les deux chiffres viennent de deux pages du même constructeur, pour deux catégories de robots.
+Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Elle se présente comme active dans les robots quadrupèdes, les robots humanoïdes et leurs composants[^f:f-20261208-drcbiz]. Son humanoïde DR02 affiche 10 kg de charge en fonctionnement continu sur sa page produit[^f:f-20261208-dr02pl]. Les deux chiffres viennent de deux pages du même constructeur, pour deux catégories de robots.
 
 ## Ce qu'on ne sait pas encore
 
@@ -96,6 +95,8 @@ Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Elle se présente c
 - La certification IP67 : aucun fait en base ne cite d'organisme.
 - La disponibilité en Europe : aucun fait en base.
 - Les conditions des essais de franchissement cités dans l'article de lancement : non vérifiées.
+
+Correction du 09/12/2026 : cet article écrivait que notre grille classe l'humanoïde DR02 comme prototype. C'était inexact : notre fiche le classe « commercialisé », prix sur devis. La mention est retirée.
 
 ## Sources
 

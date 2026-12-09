@@ -1,5 +1,5 @@
 id: livraisons
-updated_at: 2026-12-08
+updated_at: 2026-12-09
 searched:
   - company_id: unitree
     result: chiffres-trouves
@@ -165,7 +165,7 @@ rows:
     qualifier: "objectif"
     value: 350
     unit: "unités"
-    scope: "« Calvin-40 is running on the line at Renault's Douai plant, with a fleet of 350 robots committed by 2027 » (page À propos, frise datée 2026)"
+    scope: "« a fleet of 350 robots committed by 2027 », à propos de Calvin-40 et de l'usine Renault de Douai (page À propos, frise datée 2026)"
     fact: "f-20261208-wc4017"
     note: "Engagement annoncé, pas une commande ni une livraison. La phrase nomme Calvin-40 et l'usine Renault de Douai. Même chiffre (350), autre échéance : voir l'autre ligne Wandercraft à 350 ; les sources ne disent pas s'il s'agit du même parc."
   - company_id: "wandercraft"
@@ -175,7 +175,7 @@ rows:
     qualifier: "objectif"
     value: 350
     unit: "unités"
-    scope: "« Renault Group has announced it plans to deploy 350 humanoid robots in the next 18 months » : plan de Renault Group, attribué par le communiqué de Wandercraft ; modèle non nommé"
+    scope: "« plans to deploy 350 humanoid robots in the next 18 months » : plan de Renault Group, attribué par le communiqué de Wandercraft ; modèle non nommé"
     fact: "f-20261208-wcrngi"
     note: "Annonce attribuée à Renault, source primaire de Renault non lue ; le communiqué ne dit pas que ce sont des Calvin-40. Même chiffre (350) que la ligne 2027 mais échéance différente (échéance « in the next 18 months » sans point de départ daté, contre « by 2027 ») : deux sources, deux échéances."
   - company_id: "wandercraft"
@@ -374,7 +374,7 @@ rows:
     measure: "production"
     nature: "officiel"
     value_text: "« several hundred », sans nombre"
-    scope: "premier lot de Walker S2 « in production and delivery », « several hundred » (formulation qualitative), communiqué de novembre 2025"
+    scope: "premier lot de Walker S2, « several hundred » (formulation qualitative) ; production en série et livraison commencées selon le communiqué de novembre 2025"
     fact: "f-20261208-ubs2ba"
     note: "Aucun nombre : « several hundred » est une formulation qualitative ; rien ne dit combien ont été livrés à la date du communiqué. Ligne sans valeur."
   - company_id: "ubtech"
