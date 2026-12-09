@@ -16,7 +16,12 @@ const { term } = Astro.props;
 const all = await glossaryTerms();
 // Les annotations [^f:…] du texte deviennent des appels de note vers la liste des sources.
 const src = new Sources();
-const html = annotationsToLinks(term.rendered?.html ?? "", (id) => src.ref(id));
+// Un renvoi vers un terme qui n'est pas publié garde son texte et perd son lien : jamais de lien mort.
+const known = new Set(all.map((t) => t.id));
+const html = annotationsToLinks(term.rendered?.html ?? "", (id) => src.ref(id)).replace(
+  /<a href="\/glossaire\/([a-z0-9-]+)\/">(.*?)<\/a>/g,
+  (link: string, slug: string, text: string) => (known.has(slug) ? link : text),
+);
 for (const id of term.data.facts) src.ref(id);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const title = `${term.data.term} : définition`;

@@ -13,6 +13,22 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 9 décembre 2026 — Fiches robots : intitulé du prix et courbe « Historique des prix »
+
+Sur quatre fiches, le bandeau de chiffres en tête de page affichait sous l'intitulé « Prix public » un montant qui n'est pas un prix public. Les montants eux-mêmes, leurs sources et le panneau « Prix » de ces fiches, qui donnait déjà la bonne nature, ne changent pas.
+
+- **Fiche 1X NEO.** Ce qui était écrit : « Prix public », au-dessus du montant de l'abonnement mensuel. Ce qui est écrit désormais : « Location, par mois ».
+- **Fiches KEPLERBOT Forerunner K2, NEURA 4NE1 et NEURA 4NE1 Mini.** Ce qui était écrit : « Prix public », au-dessus d'un prix de précommande. Ce qui est écrit désormais : « Prix de précommande ».
+
+L'intitulé suit maintenant la nature du prix enregistrée dans la fiche : prix public, précommande, location mensuelle ou cible annoncée.
+
+Sur deux fiches, une courbe « Historique des prix » reliait deux montants relevés le même jour, qui ne sont pas deux états successifs d'un même prix.
+
+- **Fiche 1X NEO.** Ce qui était affiché : une courbe reliant l'abonnement mensuel et le prix d'achat en précommande. La courbe est retirée ; les deux montants restent dans le panneau « Prix », chacun avec sa nature.
+- **Fiche NEURA 4NE1 Mini.** Ce qui était affiché : une courbe reliant les prix de précommande de deux versions. La courbe est retirée ; les deux prix restent dans le panneau « Prix ».
+
+Une courbe n'est plus tracée que pour des prix d'achat relevés à deux dates au moins ; un loyer mensuel n'y entre pas.
+
 ### 9 décembre 2026 — Audit qualité : sept contenus corrigés
 
 L'audit du 9 décembre 2026 a recontrôlé 663 affirmations dans douze contenus publiés. Douze étaient inexactes ou disaient plus que leur source. Aucun prix de robot, aucune conversion et aucun chiffre de livraison ne change.

@@ -16,6 +16,8 @@ const schema = [{
     { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL("/donnees/robots.json", Astro.site).href },
   ],
 }];
+import { glossaryHref } from "../../lib/glossary.ts";
+const gridHref = await glossaryHref("Statut d'un robot");
 ---
 <Base title="Données ouvertes" description={description} crumbs={[{ name: "Données ouvertes" }]} schema={schema} searchable art={pageCover("Données", "Données ouvertes", "registre")}>
   <Fragment slot="head">
@@ -32,7 +34,7 @@ const schema = [{
       {TRACKER_IDS.filter(isTrackerPublished).map((id) => <li>Tracker {TRACKER_TITLES[id].title.toLowerCase()} : <a href={`/trackers/${id}.csv`}>CSV</a> · <a href={`/trackers/${id}.json`}>JSON</a></li>)}
     </ul>
     <h2>Ce que contiennent les exports</h2>
-    <p>Une ligne par fiche publiée. Le statut d'un robot est notre classement, selon la grille décrite dans <a href="/methode/">la méthode</a> ; ce n'est pas une déclaration du constructeur. Un prix est donné dans sa monnaie d'origine, avec sa date, puis converti en euros au taux de référence de la BCE. Une valeur absente est vide : elle n'a pas été communiquée, ou pas vérifiée.</p>
+    <p>Une ligne par fiche publiée. Le statut d'un robot est notre classement, selon {gridHref ? <a href={gridHref}>la grille de notre glossaire</a> : "notre grille"} ; ce n'est pas une déclaration du constructeur. Un prix est donné dans sa monnaie d'origine, avec sa date, puis converti en euros au taux de référence de la BCE. Une valeur absente est vide : elle n'a pas été communiquée, ou pas vérifiée.</p>
     <p>Chaque valeur renvoie à sa source sur la page de la fiche, dont l'adresse figure dans l'export.</p>
     <h2>Réutilisation</h2>
     <p>Les exports de cette page sont publiés sous licence <a rel="license" href="https://creativecommons.org/licenses/by/4.0/deed.fr">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Vous pouvez les copier, les redistribuer et les adapter, y compris pour un usage commercial, à condition de citer la source et de signaler vos modifications.</p>

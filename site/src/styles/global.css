@@ -430,7 +430,12 @@ label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; acce
   .tracker-top { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .glossary-group dl > div { grid-template-columns: minmax(0, 1fr); }
   .specs { table-layout: fixed; width: 100%; }
-  .table-wrap .specs tbody th { width: 40%; padding-right: 12px; white-space: normal; }
+  .table-wrap .specs tbody th { width: 34%; padding-right: 10px; white-space: normal; }
+  .specs td.val { font-size: 13px; }
+  .keyfacts dd:not(.nc) { font-size: 19px; }
+  .keyfacts:not(.facts-grid) dd:not(.nc) { white-space: nowrap; }
+  .keyfacts.facts-grid dd { font-size: 15px; }
+  .keyfacts > div { padding: 14px 14px; }
   .specs td { padding-right: 8px; }
   .specs td.src { width: 68px; }
   .specs td.val, .specs tr.missing td { overflow-wrap: break-word; }

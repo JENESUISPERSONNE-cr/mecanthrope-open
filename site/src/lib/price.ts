@@ -50,11 +50,18 @@ export function priceOffer(p: Price | undefined, url: string): Record<string, un
   return { "@type": "Offer", price: p.amount, priceCurrency: p.currency, url };
 }
 
-/** Points de l'historique de prix : prix chiffrés et datés, dans une seule devise. Sinon null. */
+/**
+ * Points de l'historique de prix : prix d'achat chiffrés et datés, dans une seule devise, à deux dates au moins. Sinon null.
+ * Un loyer mensuel n'est pas un prix d'achat : il n'entre pas dans la courbe. Deux prix relevés le même jour
+ * (deux versions, ou un loyer et un achat) ne font pas un historique.
+ */
 export function priceHistory(prices: Price[]): { currency: string; points: { as_of: string; amount: number }[] } | null {
-  const dated = prices.filter(hasAmount).filter((p): p is AmountPrice & { as_of: string } => typeof p.as_of === "string" && p.as_of !== "");
+  const dated = prices
+    .filter(hasAmount)
+    .filter((p) => p.kind !== "location-mensuelle")
+    .filter((p): p is AmountPrice & { as_of: string } => typeof p.as_of === "string" && p.as_of !== "");
   const first = dated[0];
-  if (!first || dated.length < 2 || !dated.every((p) => p.currency === first.currency)) return null;
+  if (!first || new Set(dated.map((p) => p.as_of)).size < 2 || !dated.every((p) => p.currency === first.currency)) return null;
   return {
     currency: first.currency,
     points: [...dated].sort((a, b) => a.as_of.localeCompare(b.as_of)).map((p) => ({ as_of: p.as_of, amount: p.amount })),

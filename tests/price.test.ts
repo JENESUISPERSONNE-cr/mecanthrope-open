@@ -51,6 +51,14 @@ describe("prix sur devis", () => {
     });
   });
 
+  it("pas d'historique avec un loyer mensuel ou deux prix du même jour", () => {
+    const rent: Price = { kind: "location-mensuelle", amount: 499, currency: "USD", as_of: "2026-12-08", fact: F1 };
+    const preorder: Price = { kind: "precommande", amount: 20000, currency: "USD", as_of: "2026-12-08", fact: F2 };
+    expect(priceHistory([rent, preorder])).toBeNull();
+    expect(priceHistory([preorder, { ...preorder, amount: 30000 }])).toBeNull();
+    expect(priceHistory([rent, publicPrice, target])?.points).toHaveLength(2);
+  });
+
   it("pas d'historique quand les devises diffèrent", () => {
     expect(priceHistory([publicPrice, { ...target, currency: "CNY" }])).toBeNull();
   });

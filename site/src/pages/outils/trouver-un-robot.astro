@@ -15,13 +15,15 @@ const rows = robots.map((r) => {
 const cats = [...new Set(robots.map((r) => r.category))].sort();
 const stages = Object.keys(LABELS.lifecycle).filter((k) => robots.some((r) => r.lifecycle === k));
 const makers = [...new Set(robots.map((r) => r.company_id))].sort((a, b) => companyName(a).localeCompare(companyName(b), "fr"));
+import { glossaryHref } from "../../lib/glossary.ts";
+const gridHref = await glossaryHref("Statut d'un robot");
 ---
 <Base title="Trouver un robot humanoïde : filtre par prix, statut, catégorie" description={description} image={ogPath.page("trouver-un-robot")}
   crumbs={[{ name: "Outils", href: "/outils/" }, { name: "Trouver un robot" }]} art={pageArt("trouver-un-robot")}>
   <Fragment slot="head">
     <p class="kicker">Outil</p>
     <h1>Trouver un robot</h1>
-    <p class="lede">{robots.length} fiches publiées. Le statut est notre classement, expliqué dans <a href="/methode/">la méthode</a> ; le prix est le prix public relevé chez le constructeur, converti en euros au taux de la BCE.</p>
+    <p class="lede">{robots.length} fiches publiées. Le statut est notre classement{gridHref && <>, expliqué dans <a href={gridHref}>le glossaire</a></>} ; le prix est le prix public relevé chez le constructeur, converti en euros au taux de la BCE.</p>
   </Fragment>
   <div class="tool" style="max-width:none">
     <form id="filtre" onsubmit="return false">

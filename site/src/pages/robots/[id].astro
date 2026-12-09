@@ -113,9 +113,16 @@ const related = (await allArticles()).filter((a) => a.data.robots.includes(robot
 const checkedAt = robot.last_checked_at ?? robot.updated_at;
 // Bandeau de chiffres : les mêmes valeurs sourcées que le tableau, sans rien ajouter.
 const shortPrice = isQuote(price) ? QUOTE : hasAmount(price) ? `${new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(price.amount)} ${price.currency}` : NC;
+// L'intitulé dit la nature du prix affiché : une précommande ou un loyer ne s'appelle pas « prix public ».
+const priceName =
+  hasAmount(price) && price.kind === "public" ? "Prix public"
+  : hasAmount(price) && price.kind === "precommande" ? "Prix de précommande"
+  : hasAmount(price) && price.kind === "location-mensuelle" ? "Location, par mois"
+  : hasAmount(price) && price.kind === "cible-annoncee" ? "Prix cible annoncé"
+  : "Prix";
 const spec = (key: string) => specRows[Object.keys(LABELS.spec).indexOf(key)];
 const keyFacts = [
-  { name: "Prix public", text: shortPrice, known: shortPrice !== NC },
+  { name: priceName, text: shortPrice, known: shortPrice !== NC },
   ...["height_cm", "weight_kg", "degrees_of_freedom"].map((k) => spec(k)).filter(Boolean).map((r) => ({ name: r.name, text: r.text, known: r.known })),
 ];
 // Tableau : les valeurs relevées d'abord ; les champs sans valeur sont regroupés par mention, sur une ligne chacune.
@@ -281,7 +288,7 @@ const schema = [
             </dl>
           ))
         )}
-        {anyAmount && <p class="small muted">Les prix en euros sont des conversions indicatives au taux de référence de la BCE du jour indiqué. Ils n'incluent ni frais d'import ni TVA, sauf mention contraire.</p>}
+        {anyAmount && <p class="small muted">Les prix en euros sont des conversions indicatives au taux de référence de la BCE du jour indiqué. La conversion porte sur le montant publié, tel quel : elle n'ajoute ni frais d'import ni TVA.</p>}
       </section>
 
       <section aria-labelledby="h-europe">
