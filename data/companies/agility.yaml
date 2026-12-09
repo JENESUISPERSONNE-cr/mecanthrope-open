@@ -31,10 +31,41 @@ funding_rounds:
     investors:
       - Foxconn
     fact: f-20261208-g5c005
+financials:
+  - period: "2025"
+    metric: chiffre-affaires
+    value: 1781967
+    currency: USD
+    fact: f-20261209-s1a010
+  - period: "2025"
+    metric: resultat-net
+    value: -138086332
+    currency: USD
+    fact: f-20261209-s1a012
+  - period: "2025-01 à 2025-09"
+    metric: chiffre-affaires
+    value: 1739458
+    currency: USD
+    fact: f-20261209-s1a015
+  - period: "2025-01 à 2025-09"
+    metric: resultat-net
+    value: -97660152
+    currency: USD
+    fact: f-20261209-s1a017
+  - period: "2026-01 à 2026-09"
+    metric: chiffre-affaires
+    value: 360861
+    currency: USD
+    fact: f-20261209-s1a014
+  - period: "2026-01 à 2026-09"
+    metric: resultat-net
+    value: -458702088
+    currency: USD
+    fact: f-20261209-s1a016
 robots:
   - agility-digit-5
 official_url: https://www.agilityrobotics.com
 newsroom_url: https://www.agilityrobotics.com/press-releases
 investor_relations_url: https://investors.agilityrobotics.com/
-updated_at: "2026-12-08T17:00:00+01:00"
-last_checked_at: "2026-12-08T17:00:00+01:00"
+updated_at: "2026-12-09T14:00:00+01:00"
+last_checked_at: "2026-12-09T14:00:00+01:00"
