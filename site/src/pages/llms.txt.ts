@@ -6,6 +6,7 @@ import { companies, publicFactCount, robots } from "../lib/data.ts";
 import { fmtDate } from "../lib/format.ts";
 import { TRACKER_IDS, TRACKER_TITLES, isTrackerPublished } from "../lib/trackers.ts";
 import { SITE, TOOLS } from "../lib/site.ts";
+import { glossaryTerms } from "../lib/glossary.ts";
 export const GET: APIRoute = async ({ site }) => {
   const abs = (path: string) => new URL(path, site).href;
   // Seuls les trackers publiés sont cités.
@@ -14,6 +15,9 @@ export const GET: APIRoute = async ({ site }) => {
     .join("");
   const guides = (await getCollection("guides")).sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"));
   const articles = (await allArticles()).slice(0, 20);
+  // Le glossaire n'est cité que s'il a des termes.
+  const terms = await glossaryTerms();
+  const glossary = terms.length > 0 ? `## Glossaire\n${terms.map((t) => `- [${t.data.term}](${abs(`/glossaire/${t.id}/`)}) : ${t.data.short}`).join("\n")}\n\n` : "";
   const text = `# ${SITE.name}
 
 > Média francophone sur les robots humanoïdes et l'IA physique. Base de faits sourcés : ${robots.length} fiches robots, ${companies.length} fiches entreprises, ${publicFactCount} faits, chacun avec l'adresse de sa source et sa date de consultation.
@@ -33,7 +37,7 @@ ${guides.map((g) => `- [${g.data.title}](${abs(`/guides/${g.id}/`)}) : ${g.data.
 ${articles.map((a) => `- [${a.data.title}](${abs(articleHref(a))}) : ${a.data.description} (${fmtDate(a.data.published_at)})`).join("\n") || "Aucun article publié pour l'instant."}
 - [Toutes les actualités](${abs("/actu/")}) et [flux RSS](${abs("/rss.xml")})
 
-## Outils
+${glossary}## Outils
 ${TOOLS.map((t) => `- [${t.title}](${abs(t.href)}) : ${t.text}`).join("\n")}
 
 ## Investir

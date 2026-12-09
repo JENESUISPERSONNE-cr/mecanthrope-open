@@ -1,32 +1,60 @@
 ---
-import { getCollection } from "astro:content";
+import AboutRail from "../../components/AboutRail.astro";
 import Base from "../../layouts/Base.astro";
-const terms = (await getCollection("glossaire")).sort((a, b) => a.data.term.localeCompare(b.data.term, "fr"));
-const description = "Le glossaire de la robotique humanoïde : les termes techniques expliqués simplement.";
+import { pageCover } from "../../lib/cover-specs.ts";
+import { fmtDate } from "../../lib/format.ts";
+import { glossaryTerms } from "../../lib/glossary.ts";
+const terms = await glossaryTerms();
+const description = "Le vocabulaire de Mécanthrope : ce que veulent dire, précisément, les statuts, les prix et les mentions de nos fiches robots et de nos trackers.";
+// Regroupement par initiale, sans accent.
+const initial = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase();
+const groups = [...new Set(terms.map((t) => initial(t.data.term)))].map((letter) => ({ letter, terms: terms.filter((t) => initial(t.data.term) === letter) }));
+const updated = terms.map((t) => t.data.updated_at).sort((a, b) => b.getTime() - a.getTime())[0];
 const schema = [
   {
     "@context": "https://schema.org",
     "@type": "DefinedTermSet",
+    "@id": new URL("/glossaire/#termes", Astro.site).href,
     name: "Glossaire de la robotique humanoïde",
+    description,
+    inLanguage: "fr-FR",
+    url: new URL("/glossaire/", Astro.site).href,
+    ...(updated ? { dateModified: updated.toISOString() } : {}),
     hasDefinedTerm: terms.map((t) => ({ "@type": "DefinedTerm", name: t.data.term, description: t.data.short, url: new URL(`/glossaire/${t.id}/`, Astro.site).href })),
   },
 ];
 ---
-<Base title="Glossaire de la robotique humanoïde" description={description} schema={schema} crumbs={[{ name: "Glossaire" }]}>
+<Base title="Glossaire de la robotique humanoïde" description={description} schema={schema} noindex={terms.length === 0} searchable={terms.length > 0}
+  crumbs={[{ name: "Glossaire" }]} art={pageCover("Glossaire", "Glossaire", "registre")}>
   <Fragment slot="head">
     <p class="kicker">Glossaire</p>
     <h1>Glossaire</h1>
+    <p class="lede">Les mots de nos fiches et de nos trackers, et le sens précis que nous leur donnons.</p>
+    {terms.length > 0 && <p class="meta"><span>{terms.length} {terms.length > 1 ? "termes" : "terme"}</span>{updated && <span>Mis à jour le <time datetime={updated.toISOString()}>{fmtDate(updated)}</time></span>}</p>}
   </Fragment>
-  {terms.length === 0 ? (
-    <p class="muted">Aucun terme publié pour l'instant.</p>
-  ) : (
-    <dl class="prose">
-      {terms.map((t) => (
+  <div class="article-layout">
+    <div>
+      {terms.length === 0 ? (
+        <p class="muted">Les premières définitions sont en cours de vérification. En attendant, notre vocabulaire est décrit sur la page <a href="/methode/">Méthode</a>.</p>
+      ) : (
         <>
-          <dt><strong><a href={`/glossaire/${t.id}/`}>{t.data.term}</a></strong></dt>
-          <dd>{t.data.short}</dd>
+          <nav class="letters" aria-label="Aller à une lettre">{groups.map((g) => <a href={`#lettre-${g.letter}`}>{g.letter}</a>)}</nav>
+          {groups.map((g) => (
+            <section class="glossary-group" aria-labelledby={`lettre-${g.letter}`}>
+              <h2 id={`lettre-${g.letter}`}>{g.letter}</h2>
+              <dl>
+                {g.terms.map((t) => (
+                  <div>
+                    <dt><a href={`/glossaire/${t.id}/`}>{t.data.term}</a></dt>
+                    <dd>{t.data.short}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ))}
         </>
-      ))}
-    </dl>
-  )}
+      )}
+    </div>
+    <AboutRail />
+  </div>
 </Base>

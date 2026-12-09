@@ -3,9 +3,13 @@ import RegistryTable from "../../components/RegistryTable.astro";
 import Base from "../../layouts/Base.astro";
 import { ogPath, pageArt } from "../../lib/cover-specs.ts";
 import { robots } from "../../lib/data.ts";
+const schema = [{
+  "@context": "https://schema.org", "@type": "ItemList", name: "Fiches robots Mécanthrope", numberOfItems: robots.length,
+  itemListElement: robots.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.name, url: new URL(`/robots/${r.id}/`, Astro.site).href })),
+}];
 const description = "La liste des robots humanoïdes suivis par Mécanthrope : constructeur, statut, prix public, disponibilité en Europe et date de dernière vérification.";
 ---
-<Base title="Robots humanoïdes : toutes les fiches" description={description} crumbs={[{ name: "Robots" }]} image={ogPath.page("robots")} art={pageArt("robots")}>
+<Base title="Robots humanoïdes : toutes les fiches" description={description} schema={schema} crumbs={[{ name: "Robots" }]} image={ogPath.page("robots")} art={pageArt("robots")}>
   <Fragment slot="head">
     <p class="kicker">Le registre</p>
     <h1>Robots humanoïdes : toutes les fiches</h1>

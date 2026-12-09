@@ -9,9 +9,13 @@ const articles = await allArticles();
 const flashes = articles.filter((a) => a.data.type === "flash").slice(0, 12);
 const others = articles.filter((a) => a.data.type !== "flash");
 const paris = (d: Date) => new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(d).replace(":", " h ");
+const schema = [{
+  "@context": "https://schema.org", "@type": "ItemList", name: "Actualités Mécanthrope", numberOfItems: articles.length,
+  itemListElement: articles.slice(0, 50).map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.data.title, url: new URL(articleHref(a), Astro.site).href })),
+}];
 const description = "Les actualités de la robotique humanoïde, écrites à partir de sources primaires : annonces, prix, livraisons, financements, réglementation.";
 ---
-<Base title="Actualités de la robotique humanoïde" description={description} crumbs={[{ name: "Actualités" }]} image={ogPath.page("actu")} art={pageArt("actu")}>
+<Base title="Actualités de la robotique humanoïde" description={description} schema={schema} crumbs={[{ name: "Actualités" }]} image={ogPath.page("actu")} art={pageArt("actu")}>
   <Fragment slot="head">
     <p class="kicker">Actualité</p>
     <h1>Actualités</h1>

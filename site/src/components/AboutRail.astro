@@ -1,11 +1,13 @@
 ---
 // Colonne latérale des pages d'information : les autres pages de transparence du site.
 import { SITE } from "../lib/site.ts";
+import { glossaryTerms } from "../lib/glossary.ts";
+const hasGlossary = (await glossaryTerms()).length > 0;
 const links = [
   { href: "/methode/", label: "Charte et méthode" },
   { href: "/corrections/", label: "Corrections" },
   { href: "/donnees/", label: "Données ouvertes" },
-  { href: "/glossaire/", label: "Glossaire" },
+  ...(hasGlossary ? [{ href: "/glossaire/", label: "Glossaire" }] : []),
   { href: "/mentions-legales/", label: "Mentions légales" },
   { href: "/confidentialite/", label: "Confidentialité" },
 ];

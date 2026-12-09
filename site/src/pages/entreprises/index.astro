@@ -3,9 +3,13 @@ import { pageArt } from "../../lib/cover-specs.ts";
 import Base from "../../layouts/Base.astro";
 import { companies, label, robots } from "../../lib/data.ts";
 import { NC, country } from "../../lib/format.ts";
+const schema = [{
+  "@context": "https://schema.org", "@type": "ItemList", name: "Fiches entreprises Mécanthrope", numberOfItems: companies.length,
+  itemListElement: companies.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: new URL(`/entreprises/${c.id}/`, Astro.site).href })),
+}];
 const description = "Les entreprises de la robotique humanoïde suivies par Mécanthrope : constructeurs, fournisseurs de composants, éditeurs de modèles d'IA.";
 ---
-<Base title="Entreprises de la robotique humanoïde" description={description} crumbs={[{ name: "Entreprises" }]} art={pageArt("entreprises")}>
+<Base title="Entreprises de la robotique humanoïde" description={description} schema={schema} crumbs={[{ name: "Entreprises" }]} art={pageArt("entreprises")}>
   <Fragment slot="head">
     <p class="kicker">Entreprises</p>
     <h1>Entreprises de la robotique humanoïde</h1>

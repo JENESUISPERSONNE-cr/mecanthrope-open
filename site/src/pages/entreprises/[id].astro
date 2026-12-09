@@ -35,12 +35,29 @@ const facts = [
 const rounds = [...(company.funding_rounds ?? [])].sort((a, b) => b.date.localeCompare(a.date)).map((r) => ({ r, n: src.ref(r.fact) }));
 const financials = [...(company.financials ?? [])].sort((a, b) => b.period.localeCompare(a.period)).map((f) => ({ f, n: src.ref(f.fact), claim: isClaim(f.fact) }));
 const models = robots.filter((r) => r.company_id === company.id);
+// Les cases sans valeur ne sont pas affichées une à une : elles sont nommées ensemble, sur une ligne.
+// Un champ absent de la fiche entreprise veut dire « pas relevé », pas « la société ne le dit pas » (règle 8 bis).
+const knownFacts = facts.filter((f) => f.known);
+const unknownFacts = facts.filter((f) => !f.known).map((f) => f.name.toLowerCase());
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const related = (await allArticles()).filter((a) => a.data.companies.includes(company.id)).slice(0, 10);
 const answer = `${company.name} est une entreprise ${roles ? `(${roles}) ` : ""}basée en ${country(company.country)}. ${models.length} ${models.length > 1 ? "fiches robots publiées" : "fiche robot publiée"} sur Mécanthrope.`;
 const schema = [
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    url: pageUrl,
+    name: `${company.name} : robots, financement, chiffres clés`,
+    inLanguage: "fr-FR",
+    dateModified: new Date(String(company.updated_at)).toISOString(),
+    lastReviewed: new Date(String(company.last_checked_at ?? company.updated_at)).toISOString(),
+    reviewedBy: { "@id": new URL("/#organisation", Astro.site).href },
+    mainEntity: { "@id": `${pageUrl}#entreprise` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${pageUrl}#entreprise`,
     name: company.name,
     alternateName: company.aliases,
     url: company.official_url,
@@ -71,8 +88,9 @@ const links = [
   <section aria-labelledby="h-cles">
     <h2 id="h-cles" class="vh">Chiffres clés</h2>
     <dl class="keyfacts facts-grid">
-      {facts.map((r) => <div><dt>{r.name}</dt><dd class={r.known ? undefined : "nc"}>{r.text}<Refs n={r.n} /></dd></div>)}
+      {knownFacts.map((r) => <div><dt>{r.name}</dt><dd>{r.text}<Refs n={r.n} /></dd></div>)}
     </dl>
+    {unknownFacts.length > 0 && <p class="nc facts-nc">Pas encore relevé dans notre base : {unknownFacts.join(", ")}.</p>}
   </section>
 
   <section aria-labelledby="h-robots">
@@ -88,6 +106,7 @@ const links = [
 
   <div class="two-col fiche-body">
     <div>
+      {rounds.length > 0 && (
       <section aria-labelledby="h-fonds">
         <h2 id="h-fonds">Levées de fonds</h2>
         {rounds.length === 0 ? (
@@ -112,7 +131,9 @@ const links = [
         )}
         <p class="small muted">Information générale, qui ne constitue pas un conseil en investissement. Investir comporte un risque de perte en capital.</p>
       </section>
+      )}
 
+      {financials.length > 0 && (
       <section aria-labelledby="h-fin">
         <h2 id="h-fin">Résultats et volumes</h2>
         {financials.length === 0 ? (
@@ -126,6 +147,14 @@ const links = [
           </div>
         )}
       </section>
+      )}
+      {rounds.length === 0 && financials.length === 0 && (
+        <section aria-labelledby="h-finances">
+          <h2 id="h-finances">Financement et résultats</h2>
+          <p class="nc">Levées de fonds, résultats financiers et volumes : pas encore relevés dans notre base.</p>
+          <p class="small muted">Ce que les sociétés du secteur publient est suivi dans le <a href="/trackers/financement/">tracker des financements</a>. Information générale, qui ne constitue pas un conseil en investissement.</p>
+        </section>
+      )}
     </div>
 
     <aside class="article-rail" data-pagefind-ignore>
@@ -135,6 +164,7 @@ const links = [
           <ul>{links.map(([name, href]) => <li><a href={href} rel="noopener">{name} ↗</a></li>)}</ul>
         </section>
       )}
+      {related.length > 0 && (
       <section class="rail-box" aria-labelledby="h-lies">
         <h2 id="h-lies">Articles liés</h2>
         {related.length === 0 ? (
@@ -143,12 +173,13 @@ const links = [
           <ul>{related.map((a) => <li><a href={articleHref(a)}>{a.data.title}</a><span class="rail-sub"><time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></span></li>)}</ul>
         )}
       </section>
+      )}
       <section class="rail-box" aria-labelledby="h-fiche">
         <h2 id="h-fiche">Cette fiche</h2>
-        <p class="small">Établie à partir de sources publiques. <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${company.name}`)}`}>Signaler une erreur</a>.</p>
+        <p class="small">Établie à partir de sources publiques.{src.list().length === 0 && " Aucun fait propre à l'entreprise n'est encore enregistré : les sources des prix et des statuts sont sur chaque fiche robot."} <a href="/methode/">Notre méthode</a>. <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Erreur sur la fiche ${company.name}`)}`}>Signaler une erreur</a>.</p>
       </section>
     </aside>
   </div>
 
-  <SourceList facts={src.list()} />
+  <SourceList facts={src.list()} hideEmpty />
 </Base>

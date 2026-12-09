@@ -6,9 +6,12 @@ const open = newsletterEnabled();
 const description = "La lettre hebdomadaire de Mécanthrope : le chiffre de la semaine, trois faits à retenir, les nouveautés de la base, un document à lire.";
 ---
 <Base title="La lettre hebdomadaire" description={description} noindex={!open} crumbs={[{ name: "Newsletter" }]}>
-  <div class="prose">
+  <Fragment slot="head">
+    <p class="kicker">Newsletter</p>
     <h1>La lettre hebdomadaire</h1>
     <p class="lede">Une fois par semaine : le chiffre de la semaine, trois faits à retenir, les nouveautés de la base, un document à lire, l'agenda.</p>
+  </Fragment>
+  <div class="prose">
     {!open && <p class="notice">Les inscriptions ne sont pas encore ouvertes.</p>}
     {open && <NewsletterForm id="page" />}
     {open && <Fragment>

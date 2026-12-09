@@ -5,7 +5,7 @@ import { COMPARE_MIN, comparePairs, compareHref, robots } from "../../lib/data.t
 const pairs = comparePairs();
 const description = "Comparer deux robots humanoïdes côte à côte : taille, masse, prix, disponibilité en Europe. Tableaux générés depuis notre base de faits sourcés.";
 ---
-<Base title="Comparateur de robots humanoïdes" description={description} crumbs={[{ name: "Comparer" }]} art={pageCover("Outil", "Comparateur", "registre")}>
+<Base title="Comparateur de robots humanoïdes" description={description} noindex={pairs.length === 0} crumbs={[{ name: "Comparer" }]} art={pageCover("Outil", "Comparateur", "registre")}>
   <Fragment slot="head">
     <p class="kicker">Outil</p>
     <h1>Comparateur de robots</h1>

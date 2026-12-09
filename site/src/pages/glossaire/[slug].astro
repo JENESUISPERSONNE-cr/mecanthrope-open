@@ -1,32 +1,65 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
+import SourceList from "../../components/SourceList.astro";
 import Base from "../../layouts/Base.astro";
+import { annotationsToLinks } from "../../lib/annotations.ts";
+import { pageCover } from "../../lib/cover-specs.ts";
+import { Sources } from "../../lib/data.ts";
 import { fmtDate } from "../../lib/format.ts";
+import { glossaryTerms, type Term } from "../../lib/glossary.ts";
 export async function getStaticPaths() {
-  return (await getCollection("glossaire")).map((term) => ({ params: { slug: term.id }, props: { term } }));
+  return (await glossaryTerms()).map((term) => ({ params: { slug: term.id }, props: { term } }));
 }
 interface Props {
-  term: CollectionEntry<"glossaire">;
+  term: Term;
 }
 const { term } = Astro.props;
-const { Content } = await render(term);
+const all = await glossaryTerms();
+// Les annotations [^f:…] du texte deviennent des appels de note vers la liste des sources.
+const src = new Sources();
+const html = annotationsToLinks(term.rendered?.html ?? "", (id) => src.ref(id));
+for (const id of term.data.facts) src.ref(id);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const title = `${term.data.term} : définition`;
 const schema = [
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    url,
+    name: title,
+    inLanguage: "fr-FR",
+    dateModified: term.data.updated_at.toISOString(),
+    mainEntity: { "@id": `${url}#terme` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "DefinedTerm",
+    "@id": `${url}#terme`,
     name: term.data.term,
     description: term.data.short,
-    url: new URL(Astro.url.pathname, Astro.site).href,
-    inDefinedTermSet: new URL("/glossaire/", Astro.site).href,
+    url,
+    inDefinedTermSet: { "@type": "DefinedTermSet", "@id": new URL("/glossaire/#termes", Astro.site).href, name: "Glossaire de la robotique humanoïde", url: new URL("/glossaire/", Astro.site).href },
   },
 ];
 ---
-<Base title={`${term.data.term} : définition`} description={term.data.short} searchable schema={schema}
-  crumbs={[{ name: "Glossaire", href: "/glossaire/" }, { name: term.data.term }]}>
-  <article class="prose">
+<Base title={title} description={term.data.short} searchable schema={schema}
+  crumbs={[{ name: "Glossaire", href: "/glossaire/" }, { name: term.data.term }]} art={pageCover("Glossaire", term.data.term, "registre")}>
+  <Fragment slot="head">
+    <p class="kicker">Glossaire</p>
     <h1>{term.data.term}</h1>
-    <p class="answer">{term.data.short}</p>
-    <Content />
-    <p class="small muted">Mis à jour le {fmtDate(term.data.updated_at)}. <a href="/methode/">Notre méthode</a>.</p>
-  </article>
+    <p class="lede">{term.data.short}</p>
+    <p class="meta"><span>Mis à jour le <time datetime={term.data.updated_at.toISOString()}>{fmtDate(term.data.updated_at)}</time></span></p>
+  </Fragment>
+  <div class="article-layout">
+    <article class="article">
+      <div class="article-body"><Fragment set:html={html} /></div>
+      <SourceList facts={src.list()} hideEmpty />
+      <p class="small muted"><a href="/glossaire/">Tout le glossaire</a> · <a href="/methode/">Notre méthode</a> · <a href="/corrections/">Corrections</a></p>
+    </article>
+    <aside class="article-rail" data-pagefind-ignore>
+      <nav class="rail-box" aria-labelledby="h-termes">
+        <h2 id="h-termes">Glossaire</h2>
+        <ul>{all.map((t) => <li><a href={`/glossaire/${t.id}/`} aria-current={t.id === term.id ? "page" : undefined}>{t.data.term}</a></li>)}</ul>
+      </nav>
+    </aside>
+  </div>
 </Base>

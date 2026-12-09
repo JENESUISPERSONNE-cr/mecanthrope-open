@@ -45,3 +45,18 @@ export function country(code: unknown): string {
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 export const xmlEscape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Description pour les moteurs : le texte entier s'il tient, sinon ses premières phrases complètes,
+ * sinon coupé au dernier mot. On ne réécrit rien : on s'arrête plus tôt.
+ */
+export function clipSentence(text: string, max: number): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const head = clean.slice(0, max + 1);
+  // Fin de phrase : un point suivi d'une espace et d'une majuscule (pas une décimale ni une abréviation collée).
+  const ends = [...head.matchAll(/[.!?»](?= [A-ZÀ-ÖØ-Þ0-9«])/g)].map((m) => (m.index ?? 0) + 1);
+  const cut = ends.filter((i) => i >= 70).pop();
+  if (cut) return clean.slice(0, cut);
+  return `${clean.slice(0, clean.lastIndexOf(" ", max - 1)).replace(/[ ,;:(«]+$/, "")}…`;
+}

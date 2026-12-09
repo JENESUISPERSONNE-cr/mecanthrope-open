@@ -10,8 +10,9 @@ import "@fontsource/ibm-plex-mono/latin-600.css";
 import "../styles/global.css";
 import { DEMO, QUOTE, SHOW_ALL, SHOW_DRAFTS, registryPrice, robots, toEur } from "../lib/data.ts";
 import { newsletterEnabled } from "../lib/publication.ts";
-import { jsonLd } from "../lib/format.ts";
+import { clipSentence, jsonLd } from "../lib/format.ts";
 import { NAV, SITE } from "../lib/site.ts";
+import { glossaryTerms } from "../lib/glossary.ts";
 import Cover from "../components/Cover.astro";
 import { headArt } from "../lib/cover-specs.ts";
 import type { CoverSpec } from "../lib/covers.ts";
@@ -23,6 +24,8 @@ interface Crumb {
 interface Props {
   title: string;
   description: string;
+  /** Version courte pour les moteurs (160 caractères au plus) ; par défaut, la description coupée à la phrase. */
+  metaDescription?: string;
   noindex?: boolean;
   /** Fil d'Ariane, sans l'accueil (ajouté automatiquement). */
   crumbs?: Crumb[];
@@ -38,11 +41,15 @@ interface Props {
   /** Illustration du bandeau de tête (affichée seulement si la page remplit le slot « head »). */
   art?: CoverSpec;
 }
-const { title, description, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false, art } = Astro.props;
+const { title, description, metaDescription: shortDescription, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false, art } = Astro.props;
 const hasHead = Astro.slots.has("head");
+// Jamais de lien vers une page vide.
+const hasGlossary = (await glossaryTerms()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (href: string) => new URL(href, Astro.site).href;
-const fullTitle = home ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
+// Le nom du site ne s'ajoute au titre que s'il tient dans la largeur affichée par les moteurs (environ 65 caractères).
+const fullTitle = home ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`.length <= 65 ? `${title} — ${SITE.name}` : title;
+const metaDescription = clipSentence(shortDescription ?? description, 160);
 const trail: Crumb[] = [{ name: "Accueil", href: "/" }, ...crumbs];
 const graph = [
   ...schema,
@@ -89,14 +96,14 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     {noindex || SHOW_ALL ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large, max-snippet:-1" />}
     {home && <meta name="msvalidate.01" content="38C880F9415C8A4BCBAF9236593F0A7B" />}
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={home ? fullTitle : title} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:image" content={ogImage} />
@@ -182,7 +189,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
             <ul>
               <li><a href="/outils/">Outils</a></li>
               <li><a href="/donnees/">Données ouvertes</a></li>
-              <li><a href="/glossaire/">Glossaire</a></li>
+              {hasGlossary && <li><a href="/glossaire/">Glossaire</a></li>}
               <li><a href="/recherche/">Recherche</a></li>
               <li><a href="/rss.xml">Flux RSS</a></li>
             </ul>

@@ -15,6 +15,7 @@ import Chart from "../../components/Chart.astro";
 import { ogPath, robotCover } from "../../lib/cover-specs.ts";
 import type { ChartSpec } from "../../../../scripts/charts.ts";
 import { SITE } from "../../lib/site.ts";
+import { glossaryHref } from "../../lib/glossary.ts";
 
 export function getStaticPaths() {
   return robots.map((robot) => ({ params: { id: robot.id }, props: { robot } }));
@@ -39,6 +40,10 @@ const priceText = isQuote(price)
     : NC;
 const eu = robot.europe ?? {};
 const euText = eu.sold_in_eu ? fmtValue(eu.sold_in_eu.value) : NC;
+// Description pour les moteurs : le prix d'abord, l'Europe si la place le permet (160 caractères).
+const metaBase = `${robot.name}, ${cat} de ${companyName(robot.company_id)}, statut « ${status} ». Prix : ${priceText}.`;
+const metaEu = `${metaBase} Europe : ${euText}.`;
+const metaDescription = metaEu.length <= 160 ? metaEu : metaBase;
 const answer = `Le ${robot.name} est un ${cat} de ${companyName(robot.company_id)}, au statut « ${status} ». Prix : ${priceText}. Disponibilité en Europe : ${euText}.`;
 
 // 3. Caractéristiques
@@ -121,13 +126,37 @@ const extraRows = [
 ];
 const tableRows = [...specRows.map((r) => ({ ...r, note: "" })), ...extraRows];
 const knownRows = tableRows.filter((r) => r.known);
-const missing = [NC, NV].map((mention) => ({ mention, names: tableRows.filter((r) => !r.known && r.text === mention).map((r) => r.name) })).filter((g) => g.names.length > 0);
+// Une section sans aucune donnée n'est pas affichée : son sujet rejoint la ligne « Non communiqué » du tableau.
+const showDeliveries = deliveries.length > 0 || deployments.length > 0;
+const showAutonomy = autonomy.length > 0;
+const noSection = [
+  ...(showDeliveries ? [] : ["Chiffres de livraison", "Déploiements chez des clients nommés"]),
+  ...(showAutonomy ? [] : ["Degré d'autonomie et part de téléopération"]),
+];
+const missing = [NC, NV]
+  .map((mention) => ({ mention, names: [...tableRows.filter((r) => !r.known && r.text === mention).map((r) => r.name), ...(mention === NC ? noSection : [])] }))
+  .filter((g) => g.names.length > 0);
+const missingLinks = new Map(await Promise.all([NC, NV].map(async (m) => [m, await glossaryHref(m)] as const)));
+const statusHref = await glossaryHref(status);
+const euAllUnknown = euRows.every((r) => !r.known) && certs.length === 0 && distributors.length === 0;
 const title = `${robot.name} : prix, caractéristiques, disponibilité en Europe`;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [
   {
     "@context": "https://schema.org",
+    "@type": "WebPage",
+    url,
+    name: title,
+    inLanguage: "fr-FR",
+    dateModified: toDate(robot.updated_at)?.toISOString(),
+    lastReviewed: toDate(checkedAt)?.toISOString(),
+    reviewedBy: { "@id": new URL("/#organisation", Astro.site).href },
+    mainEntity: { "@id": `${url}#robot` },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${url}#robot`,
     name: robot.name,
     alternateName: robot.aliases,
     category: cat,
@@ -140,7 +169,7 @@ const schema = [
   },
 ];
 ---
-<Base title={title} description={answer} noindex={!robot.stats.indexable} searchable schema={schema} image={ogPath.robot(robot.id)}
+<Base title={title} description={answer} metaDescription={metaDescription} noindex={!robot.stats.indexable} searchable schema={schema} image={ogPath.robot(robot.id)}
   crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]} art={robotCover(robot)}>
   <Fragment slot="head">
     <p class="kicker">Fiche robot · {cat}</p>
@@ -152,7 +181,7 @@ const schema = [
       <span>{cat}</span>
     </p>
     <p class="tags">
-      <span class="tag tag-strong">Statut : {status}</span>
+      {statusHref ? <a class="tag tag-strong" href={statusHref}>Statut : {status}</a> : <span class="tag tag-strong">Statut : {status}</span>}
       <span class="tag">VÉRIFIÉ LE <time datetime={toDate(checkedAt)?.toISOString()}>{fmtDateShort(checkedAt)}</time></span>
     </p>
   </Fragment>
@@ -172,7 +201,11 @@ const schema = [
             <tbody>
               <tr><th scope="row">Statut</th><td class="val">{status}</td><td class="src"><Src fact={robot.lifecycle_fact} /></td></tr>
               {knownRows.map((r) => <tr><th scope="row">{r.name}</th><td class="val">{r.text}{r.note}</td><td class="src"><Src fact={r.fact} /></td></tr>)}
-              {missing.map((g) => <tr class="missing"><th scope="row">{g.mention.charAt(0).toUpperCase() + g.mention.slice(1)}</th><td colspan="2">{g.names.join(" · ")}</td></tr>)}
+              {missing.map((g) => {
+                const name = g.mention.charAt(0).toUpperCase() + g.mention.slice(1);
+                const href = missingLinks.get(g.mention);
+                return <tr class="missing"><th scope="row">{href ? <a href={href}>{name}</a> : name}</th><td colspan="2">{g.names.join(" · ")}</td></tr>;
+              })}
             </tbody>
           </table>
         </div>
@@ -191,6 +224,7 @@ const schema = [
         {analysisHtml ? <Fragment set:html={analysisHtml} /> : <p class="nc">Analyse à venir.</p>}
       </section>
 
+      {showDeliveries && (
       <section aria-labelledby="h-livraisons">
         <h2 id="h-livraisons">Livraisons et déploiements</h2>
         {deliveries.length === 0 ? (
@@ -217,6 +251,9 @@ const schema = [
         )}
       </section>
 
+      )}
+
+      {showAutonomy && (
       <section aria-labelledby="h-autonomie" class="prose-wide">
         <h2 id="h-autonomie">Autonomie réelle</h2>
         {autonomy.length === 0 ? (
@@ -225,6 +262,7 @@ const schema = [
           <ul>{autonomy.map((a) => <li>{a.text} <Src fact={a.fact} /></li>)}</ul>
         )}
       </section>
+      )}
     </div>
 
     <aside>
@@ -248,11 +286,15 @@ const schema = [
 
       <section aria-labelledby="h-europe">
         <h2 id="h-europe">Europe</h2>
+        {euAllUnknown ? (
+          <p class="nc panel-nc">Vente dans l'Union européenne, marquage CE, garantie, certifications, distributeurs : {NC}.</p>
+        ) : (
         <dl class="kv">
           {euRows.map((r) => <div><dt>{r.name}</dt><dd class={r.known ? undefined : "nc"}>{r.text} <Src fact={r.fact} /></dd></div>)}
           <div><dt>Certifications</dt><dd class={certs.length ? undefined : "nc"}>{certs.length ? certs.map((c, i) => <>{i > 0 && ", "}{c.text} <Src fact={c.fact} /></>) : NC}</dd></div>
           <div><dt>Distributeurs dans l'UE</dt><dd class={distributors.length ? undefined : "nc"}>{distributors.length ? distributors.map((d, i) => <>{i > 0 && ", "}{d.text} <Src fact={d.fact} /></>) : NC}</dd></div>
         </dl>
+        )}
       </section>
 
       <div class="rail-stack" data-pagefind-ignore>
@@ -272,6 +314,7 @@ const schema = [
         </section>
       )}
 
+      {related.length > 0 && (
       <section class="rail-box" aria-labelledby="h-lies">
         <h2 id="h-lies">Articles liés</h2>
         {related.length === 0 ? (
@@ -280,6 +323,7 @@ const schema = [
           <ul>{related.map((a) => <li><a href={articleHref(a)}>{a.data.title}</a><span class="rail-sub"><time datetime={a.data.published_at.toISOString()}>{fmtDate(a.data.published_at)}</time></span></li>)}</ul>
         )}
       </section>
+      )}
 
       <section class="rail-box" aria-labelledby="h-modifs">
         <h2 id="h-modifs">Cette fiche</h2>

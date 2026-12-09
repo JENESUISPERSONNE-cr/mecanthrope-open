@@ -5,9 +5,12 @@ import { fmtDateShort } from "../lib/format.ts";
 interface Props {
   facts: Fact[];
   heading?: string;
+  /** Sans source, ne rien afficher plutôt qu'une section vide (la page dit ailleurs où sont ses sources). */
+  hideEmpty?: boolean;
 }
-const { facts, heading = "Sources" } = Astro.props;
+const { facts, heading = "Sources", hideEmpty = false } = Astro.props;
 ---
+{!(hideEmpty && facts.length === 0) && (
 <section class="sources-block" aria-labelledby="sources-titre">
   <h2 id="sources-titre">{heading}</h2>
   {facts.length === 0 ? (
@@ -24,3 +27,4 @@ const { facts, heading = "Sources" } = Astro.props;
     </ol>
   )}
 </section>
+)}
