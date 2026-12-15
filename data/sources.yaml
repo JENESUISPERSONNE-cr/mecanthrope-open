@@ -79,7 +79,7 @@ analystes:
   - { id: omdia, name: Omdia, url: "https://omdia.tech.informa.com", news_url: null, rss: null, robots_txt: "Disallow / pour Claude-User, ClaudeBot, GPTBot, CCBot et d'autres robots d'IA", type: analyste, verified: false, verified_at: 2026-12-08, collecte: humain }
 medias_secondaires:
   - { id: ieee-spectrum, name: IEEE Spectrum (robotique), url: "https://spectrum.ieee.org", news_url: "https://spectrum.ieee.org/topic/robotics/", rss: "https://spectrum.ieee.org/feeds/topic/robotics.rss", robots_txt: "robots d'entraînement interdits ; Claude-User et Claude-SearchBot autorisés", type: media-secondaire, verified: true, verified_at: 2026-12-08 }
-  - { id: the-robot-report, name: The Robot Report, url: "https://www.therobotreport.com", news_url: null, rss: "https://www.therobotreport.com/feed/", robots_txt: "Crawl-delay 10 ; tout autorisé", type: media-secondaire, verified: true, verified_at: 2026-12-08 }
+  - { id: the-robot-report, name: The Robot Report, url: "https://www.therobotreport.com", news_url: null, rss: "https://www.therobotreport.com/feed/", robots_txt: "Crawl-delay 10 ; tout autorisé", type: media-secondaire, verified: false, verified_at: 2026-12-15 }
   - { id: rest-of-world, name: Rest of World, url: "https://restofworld.org", news_url: null, rss: "https://restofworld.org/feed/latest/", robots_txt: "robots d'IA interdits sauf /about/ (ClaudeBot, Claude-Web, anthropic-ai, GPTBot…)", type: media-secondaire, verified: true, verified_at: 2026-12-08, collecte: humain }
 evenements:
   - { id: ces, name: CES, city: Las Vegas, url: "https://www.ces.tech/", next_start: 2027-01-06, next_end: 2027-01-09, verified_at: 2026-12-08 }
