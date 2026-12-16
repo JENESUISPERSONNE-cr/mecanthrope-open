@@ -1,14 +1,14 @@
 ---
 robot: ubtech-walker-s1
-updated_at: 2026-12-08
+updated_at: 2026-12-16
 sensitive: false
 sensitive_reasons: []
-facts: [f-20261208-ubs1gn, f-20261208-ubs1uz, f-20261208-ubs1an, f-20261208-ubs1fy, f-20261208-ubs1ht, f-20261208-ubs1wt, f-20261208-ubs1pl, f-20261208-ubs1tq, f-20261208-ubs1pc, f-20261208-ubs1tc, f-20261208-ubs1ai, f-20261208-ubs1nv, f-20261208-ubs1ro, f-20261208-ubs1lc, f-20261208-ubs1by, f-20261208-ubs1zk, f-20261208-ubs1lk, f-20261208-ubs1fx, f-20261208-ubs1dc, f-20261208-ubs1pt]
+facts: [f-20261208-ubs1gn, f-20261208-ubs1uz, f-20261208-ubs1an, f-20261208-ubs1fy, f-20261208-ubs1ai, f-20261208-ubs1nv, f-20261208-ubs1lc, f-20261208-ubs1by, f-20261208-ubs1zk, f-20261208-ubs1lk, f-20261208-ubs1fx, f-20261208-ubs1dc, f-20261208-ubs1pt]
 ---
 
 Le Walker S1 est un robot humanoïde industriel d'UBTECH [^f:f-20261208-ubs1gn]. La page produit le destine aux scénarios industriels [^f:f-20261208-ubs1uz]. UBTECH range sa sortie sous l'année 2024 dans la frise de sa page de présentation [^f:f-20261208-ubs1an]. Son rapport annuel 2024 le présente comme sa deuxième génération de robot humanoïde industriel [^f:f-20261208-ubs1gn]. Dans l'annonce de ses résultats annuels 2025, datée du 31 mars 2026, UBTECH écrit avoir lancé sa version industrielle [^f:f-20261208-ubs1fy].
 
-UBTECH annonce 172 cm [^f:f-20261208-ubs1ht], 76 kg [^f:f-20261208-ubs1wt] et une charge de 15 kg [^f:f-20261208-ubs1pl]. Le couple de crête des articulations est annoncé à 250 N·m [^f:f-20261208-ubs1tq]. Capteurs annoncés : caméras fisheye panoramiques et vision stéréoscopique 3D [^f:f-20261208-ubs1pc]. Les mains portent des capteurs tactiles de pression, sous la mention « 6 Tactile Sensor Array for Pressure Sensing » [^f:f-20261208-ubs1tc]. La page annonce aussi un grand modèle de langage pour la planification générale des tâches [^f:f-20261208-ubs1ai], une navigation VSLAM sémantique [^f:f-20261208-ubs1nv] et le cadre logiciel ROSA 2.0 [^f:f-20261208-ubs1ro].
+La page produit annonce un grand modèle de langage pour la planification générale des tâches [^f:f-20261208-ubs1ai] et une navigation VSLAM sémantique [^f:f-20261208-ubs1nv].
 
 Nous classons le Walker S1 parmi les humanoïdes bipèdes au sens de notre grille. Ce classement reste à confirmer : la page produit ne cite que la marche [^f:f-20261208-ubs1lc].
 
@@ -22,6 +22,8 @@ Europe (vente dans l'UE, marquage CE, distributeur, garantie) : non vérifié.
 
 ## Ce qu'on ne sait pas encore
 
-Clients et nombre d'unités derrière l'introduction revendiquée sur des lignes d'assemblage. Prix. Degrés de liberté, vitesse, batterie, autonomie, calcul embarqué. Situation en Europe.
+Clients et nombre d'unités derrière l'introduction revendiquée sur des lignes d'assemblage. Prix. Taille, masse, charge utile, capteurs. Degrés de liberté, vitesse, batterie, autonomie, calcul embarqué. Situation en Europe.
 
 Correction du 08/12/2026 : la phrase qui disait non communiqués les degrés de liberté, la vitesse, la batterie, l'autonomie et le calcul embarqué est retirée, et la fiche de données les affiche désormais « non vérifié » ; une partie des spécifications de la page produit [^f:f-20261208-ubs1ai] est une image que notre chaîne ne lit pas, et nous ne pouvons pas affirmer que ces informations en sont absentes.
+
+Correction du 16/12/2026 : la taille, la masse, la charge utile, le couple de crête, les capteurs de vision, les capteurs tactiles des mains et le cadre logiciel ROSA sont retirés du texte et de la fiche de données ; ces valeurs avaient été lues sur une image de la page produit dont notre chaîne ne conserve pas de copie, et l'audit du 16 décembre 2026 n'a pas pu les relire. Rien n'établit qu'elles soient fausses ; elles ne sont pas confirmées.

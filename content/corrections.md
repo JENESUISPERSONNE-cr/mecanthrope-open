@@ -13,6 +13,14 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 16 décembre 2026 — Audit qualité : deux fiches et un guide allégés
+
+L'audit du 16 décembre 2026 a revérifié 20 contenus. Aucune affirmation publiée n'a été trouvée fausse. Des affirmations qui n'ont pas pu être relues ont été retirées de deux fiches et d'un guide.
+
+- **Fiche Fourier GR-3.** Ce qui était écrit : Fourier liste un modèle URDF du GR-3 (gr3v2_1_1) dans un dépôt GitHub. Ce qui est exact : ce dépôt n'a pas pu être relu à l'audit ; l'information n'est pas confirmée. Rien n'établit qu'elle soit fausse. La phrase est retirée. Source : contrôle interne du 16 décembre 2026.
+- **Fiche UBTECH Walker S1.** Ce qui était écrit : la taille, la masse, la charge utile, le couple de crête, les capteurs de vision, les capteurs tactiles des mains et le cadre logiciel ROSA 2.0, lus sur une image de la page produit. Ce qui est exact : notre chaîne ne conserve pas de copie de cette image, et ces valeurs n'ont pas pu être relues à l'audit ; elles ne sont pas confirmées. Rien n'établit qu'elles soient fausses. Elles sont retirées du texte et de la fiche de données, qui affiche « non vérifié » pour la taille, la masse, la charge utile et les capteurs. Source : contrôle interne du 16 décembre 2026.
+- **Guide « Peut-on acheter un robot humanoïde en France ? Ce que disent les constructeurs ».** Ce qui était écrit, pour Atlas : un classement « pilote » ; la page produit présente un « First customer pilot » chez Hyundai ; vente dans l'UE, marquage CE et distributeur non communiqués sur les pages consultées. Ce qui est exact : les pages de Boston Dynamics n'ont pas pu être relues en entier à l'audit ; ces informations ne sont pas confirmées. Rien n'établit qu'elles soient fausses. Elles sont retirées. Source : contrôle interne du 16 décembre 2026.
+
 ### 9 décembre 2026 — Guide « Robots en Europe : règlement machines, règlement IA et marquage CE »
 
 Le guide décrivait le règlement (UE) 2024/1689 sur l'intelligence artificielle d'après son seul texte d'origine. Le règlement (UE) 2026/1744, publié au Journal officiel de l'Union européenne le 24.7.2026, le modifie. Nous l'avons lu le 9 décembre 2026. Les dates d'application et d'abrogation que le guide donnait pour le règlement machines ne sont pas modifiées par cette correction.

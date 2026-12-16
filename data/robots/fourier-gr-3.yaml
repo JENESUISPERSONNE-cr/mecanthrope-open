@@ -13,5 +13,5 @@ specs:
   sensors: { value: RGB and structured-light camera module, fact: f-20261208-9j4ie7 }
   ai_model: { value: "large language model (« slow thinking »)", fact: f-20261208-4tnvsv }
 official_url: https://www.fftai.com/grx/gr3
-updated_at: 2026-12-08T14:45:00+01:00
+updated_at: 2026-12-16T08:40:00+01:00
 last_checked_at: 2026-12-08T14:45:00+01:00
