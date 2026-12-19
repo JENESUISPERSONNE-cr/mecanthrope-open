@@ -130,7 +130,8 @@
           "path": { "type": "string" },
           "license": { "type": "string" },
           "credit": { "type": "string" },
-          "license_url": { "type": "string", "format": "uri" }
+          "license_url": { "type": "string", "format": "uri" },
+          "focus": { "type": "string", "pattern": "^[0-9]{1,3}% [0-9]{1,3}%$", "description": "Point de cadrage de la photo dans les vignettes (object-position CSS)." }
         }
       }
     },

@@ -21,3 +21,9 @@ specs:
 official_url: https://www.agibot.com/products/A3
 updated_at: 2026-12-08T17:00:00+01:00
 last_checked_at: 2026-12-14T07:45:00+01:00
+images:
+  - path: /images/robots/agibot-a3.jpg
+    license: "Licence Creative Commons BY-SA 4.0. Photo prise au Web Summit 2026 à Lisbonne, redimensionnée."
+    credit: "Runawaymo / WikiPortraits, CC BY-SA 4.0, via Wikimedia Commons"
+    license_url: https://commons.wikimedia.org/wiki/File:AGIBot_A3_at_2026_Web_Summit.jpg
+    focus: "50% 34%"

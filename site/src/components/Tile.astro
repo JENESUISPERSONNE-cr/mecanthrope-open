@@ -20,7 +20,7 @@ const { href, title, cover, photo, kicker, text, meta, tag, level: H = "h3" } = 
 ---
 <li class="tile">
   <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
-    {photo ? <span class="cover cover-photo"><img src={photo.src} alt="" width="1372" height="772" loading="lazy" decoding="async" /><span class="photo-credit">{photo.credit}</span></span> : <Cover spec={cover} />}
+    {photo ? <span class="cover cover-photo"><img src={photo.src} alt="" loading="lazy" decoding="async" style={photo.focus ? `object-position:${photo.focus}` : undefined} /><span class="photo-credit">{photo.credit}</span></span> : <Cover spec={cover} />}
   </a>
   {kicker && <p class="kicker">{kicker}</p>}
   <H><a href={href}>{title}</a></H>

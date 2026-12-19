@@ -23,3 +23,9 @@ official_url: https://bostondynamics.com/products/atlas/
 updated_at: 2026-12-08T17:00:00+01:00
 last_checked_at: 2026-12-08T13:30:00+01:00
 completeness: 0.46
+images:
+  - path: /images/robots/boston-dynamics-atlas.jpg
+    license: "Licence Creative Commons BY-SA 4.0. Photo prise au Hyundai Motorstudio Goyang en juillet 2026, redimensionnée ; elle ne vient pas du constructeur."
+    credit: "Damian B Oh, CC BY-SA 4.0, via Wikimedia Commons"
+    license_url: https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(3).jpg
+    focus: "50% 36%"

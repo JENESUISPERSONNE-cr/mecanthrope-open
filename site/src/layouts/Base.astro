@@ -160,7 +160,7 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
             <div class={art || photo ? "page-head-grid" : undefined}>
               <div class="page-head-text"><slot name="head" /></div>
               {photo
-                ? <div class="page-head-art page-head-photo" data-pagefind-ignore><img src={photo.src} alt={photo.alt} width="1372" height="772" decoding="async" /></div>
+                ? <div class="page-head-art page-head-photo" data-pagefind-ignore><img src={photo.src} alt={photo.alt} decoding="async" style={photo.focus ? `object-position:${photo.focus}` : undefined} /></div>
                 : art && <div class="page-head-art" data-pagefind-ignore><Cover spec={headArt(art)} /></div>}
             </div>
           </div>

@@ -17,5 +17,10 @@ specs:
   sensors: { value: "RGB, depth and 6D F/T sensors, haptic feedback", fact: f-20261208-vk3nw2 }
   ai_model: { value: "KinetIQ, a proprietary four-layer AI stack built on NVIDIA compute", fact: f-20261208-80yuev }
 official_url: https://thehumanoid.ai/hmnd-01-alpha-wheeled/
+images:
+  - path: /images/robots/humanoid-hmnd-01-alpha.jpg
+    license: "Kit presse Humanoid, proposé en téléchargement libre sur la page presse du constructeur, sans conditions écrites. Image du dossier « Wheeled » du kit, téléchargé le 19 décembre 2026 ; confirmation écrite demandée le même jour."
+    credit: Humanoid
+    license_url: https://thehumanoid.ai/newsroom/
 updated_at: 2026-12-08T23:00:00+01:00
 last_checked_at: 2026-12-08T22:00:00+01:00

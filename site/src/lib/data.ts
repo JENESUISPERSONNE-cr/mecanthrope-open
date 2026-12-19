@@ -47,7 +47,7 @@ export interface Robot {
   deployments?: { customer: string; site?: string; units?: number; stage: string; fact: string }[];
   autonomy_notes?: Sourced[];
   official_url?: string;
-  images?: { path: string; license: string; credit: string; license_url?: string }[];
+  images?: { path: string; license: string; credit: string; license_url?: string; focus?: string }[];
   updated_at: string;
   last_checked_at?: string;
   specs_not_verified?: string[];
