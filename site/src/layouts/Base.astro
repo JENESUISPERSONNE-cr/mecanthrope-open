@@ -13,6 +13,7 @@ import { newsletterEnabled } from "../lib/publication.ts";
 import { clipSentence, jsonLd } from "../lib/format.ts";
 import { NAV, SITE } from "../lib/site.ts";
 import { glossaryTerms } from "../lib/glossary.ts";
+import type { Photo } from "../lib/photos.ts";
 import Cover from "../components/Cover.astro";
 import { headArt } from "../lib/cover-specs.ts";
 import type { CoverSpec } from "../lib/covers.ts";
@@ -40,8 +41,10 @@ interface Props {
   wide?: boolean;
   /** Illustration du bandeau de tête (affichée seulement si la page remplit le slot « head »). */
   art?: CoverSpec;
+  /** Photo de kit presse sous licence notée : prend la place de la couverture dans le bandeau. */
+  photo?: Photo;
 }
-const { title, description, metaDescription: shortDescription, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false, art } = Astro.props;
+const { title, description, photo, metaDescription: shortDescription, noindex = false, crumbs = [], schema = [], ogType = "website", searchable = false, home = false, image = "/og/site.png", wide = false, art } = Astro.props;
 const hasHead = Astro.slots.has("head");
 // Jamais de lien vers une page vide.
 const hasGlossary = (await glossaryTerms()).length > 0;
@@ -154,9 +157,11 @@ const current = (href: string) => (Astro.url.pathname.startsWith(href) ? "page" 
                 </ol>
               </nav>
             )}
-            <div class={art ? "page-head-grid" : undefined}>
+            <div class={art || photo ? "page-head-grid" : undefined}>
               <div class="page-head-text"><slot name="head" /></div>
-              {art && <div class="page-head-art" data-pagefind-ignore><Cover spec={headArt(art)} /></div>}
+              {photo
+                ? <div class="page-head-art page-head-photo" data-pagefind-ignore><img src={photo.src} alt={photo.alt} width="1372" height="772" decoding="async" /></div>
+                : art && <div class="page-head-art" data-pagefind-ignore><Cover spec={headArt(art)} /></div>}
             </div>
           </div>
         </div>

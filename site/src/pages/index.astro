@@ -1,5 +1,6 @@
 ---
 // Accueil « magazine sobre » : à la une et fil, puis robots, guides, outils, investir (docs/09-direction-visuelle.md).
+import { robotPhoto } from "../lib/photos.ts";
 import { getCollection } from "astro:content";
 import Chart from "../components/Chart.astro";
 import Cover from "../components/Cover.astro";
@@ -139,7 +140,7 @@ const schema = [
       <div class="section-head"><h2 id="h-robots">Les robots</h2><a href="/robots/">Tout le registre ({robots.length}) →</a></div>
       <ul class="grid">
         {featuredRobots.map((r) => (
-          <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={companyName(r.company_id)} tag={label("lifecycle", r.lifecycle)} meta={`Vérifiée le ${fmtDateShort(checked(r))}`} />
+          <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} photo={robotPhoto(r)} kicker={companyName(r.company_id)} tag={label("lifecycle", r.lifecycle)} meta={`Vérifiée le ${fmtDateShort(checked(r))}`} />
         ))}
       </ul>
     </section>

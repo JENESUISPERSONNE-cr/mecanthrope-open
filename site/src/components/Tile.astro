@@ -2,10 +2,13 @@
 // Carte illustrée : couverture, surtitre, titre, une ligne. Sert aux articles, guides, fiches et outils.
 import Cover from "./Cover.astro";
 import type { CoverSpec } from "../lib/covers.ts";
+import type { Photo } from "../lib/photos.ts";
 interface Props {
   href: string;
   title: string;
   cover: CoverSpec;
+  /** Photo de kit presse sous licence notée : remplace la couverture, avec son crédit. */
+  photo?: Photo;
   kicker?: string;
   text?: string;
   meta?: string;
@@ -13,10 +16,12 @@ interface Props {
   tag?: string;
   level?: "h2" | "h3";
 }
-const { href, title, cover, kicker, text, meta, tag, level: H = "h3" } = Astro.props;
+const { href, title, cover, photo, kicker, text, meta, tag, level: H = "h3" } = Astro.props;
 ---
 <li class="tile">
-  <a class="tile-media" href={href} tabindex="-1" aria-hidden="true"><Cover spec={cover} /></a>
+  <a class="tile-media" href={href} tabindex="-1" aria-hidden="true">
+    {photo ? <span class="cover cover-photo"><img src={photo.src} alt="" width="1372" height="772" loading="lazy" decoding="async" /><span class="photo-credit">{photo.credit}</span></span> : <Cover spec={cover} />}
+  </a>
   {kicker && <p class="kicker">{kicker}</p>}
   <H><a href={href}>{title}</a></H>
   {text && <p>{text}</p>}

@@ -1,4 +1,5 @@
 ---
+import { robotPhoto } from "../../lib/photos.ts";
 import { pageCover, robotCover } from "../../lib/cover-specs.ts";
 import Tile from "../../components/Tile.astro";
 import Refs from "../../components/Refs.astro";
@@ -99,7 +100,7 @@ const links = [
       <p class="muted">Aucune fiche publiée pour l'instant.</p>
     ) : (
       <ul class="grid">
-        {models.map((r) => <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} kicker={label("category", r.category)} tag={label("lifecycle", r.lifecycle)} meta={`Prix : ${priceText(headlinePrice(r)) ?? NC}`} />)}
+        {models.map((r) => <Tile href={`/robots/${r.id}/`} title={r.name} cover={robotCover(r)} photo={robotPhoto(r)} kicker={label("category", r.category)} tag={label("lifecycle", r.lifecycle)} meta={`Prix : ${priceText(headlinePrice(r)) ?? NC}`} />)}
       </ul>
     )}
   </section>

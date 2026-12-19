@@ -13,6 +13,7 @@ import {
 import { NC, NV, country, fmtDate, fmtDateShort, fmtValue, toDate } from "../../lib/format.ts";
 import Chart from "../../components/Chart.astro";
 import { ogPath, robotCover } from "../../lib/cover-specs.ts";
+import { robotPhoto } from "../../lib/photos.ts";
 import type { ChartSpec } from "../../../../scripts/charts.ts";
 import { SITE } from "../../lib/site.ts";
 import { glossaryHref } from "../../lib/glossary.ts";
@@ -175,9 +176,10 @@ const schema = [
     ...(priceOffer(price, robot.official_url ?? url) ? { offers: priceOffer(price, robot.official_url ?? url) } : {}),
   },
 ];
+const photo = robotPhoto(robot);
 ---
 <Base title={title} description={answer} metaDescription={metaDescription} noindex={!robot.stats.indexable} searchable schema={schema} image={ogPath.robot(robot.id)}
-  crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]} art={robotCover(robot)}>
+  crumbs={[{ name: "Robots", href: "/robots/" }, { name: robot.name }]} art={robotCover(robot)} photo={photo}>
   <Fragment slot="head">
     <p class="kicker">Fiche robot · {cat}</p>
     <h1>{robot.name}</h1>
@@ -196,7 +198,14 @@ const schema = [
   <dl class="keyfacts" aria-label="L'essentiel en chiffres">
     {keyFacts.map((k) => <div><dt>{k.name}</dt><dd class={k.known ? undefined : "nc"}>{k.text}</dd></div>)}
   </dl>
+  {photo ? (
+    <figure class="robot-photo">
+      <img src={photo.src} alt={photo.alt} width="1372" height="772" decoding="async" />
+      <figcaption class="small muted">Photo : {photo.credit}. {photo.license}{photo.licenseUrl && <> <a href={photo.licenseUrl} rel="nofollow noopener">Conditions du constructeur</a>.</>}</figcaption>
+    </figure>
+  ) : (
   <p class="art-note small muted">Illustration du bandeau : pictogramme générique{typeof robot.specs?.height_cm?.value === "number" ? ", à l'échelle de la taille relevée" : ""} ; ce n'est pas un dessin du robot.</p>
+  )}
 
   <div class="two-col">
     <div>

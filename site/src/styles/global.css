@@ -245,6 +245,13 @@ label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; acce
 /* Couvertures et cartes */
 .cover { display: block; aspect-ratio: 1200 / 630; background: #111111; overflow: hidden; }
 .cover svg { display: block; width: 100%; height: 100%; }
+.cover-photo { position: relative; background: #f0f0ee; }
+.cover-photo img, .page-head-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.page-head-photo { aspect-ratio: 1200 / 630; overflow: hidden; background: #f0f0ee; }
+.photo-credit { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: rgba(17, 17, 17, 0.78); color: #fff; font-size: 11px; line-height: 1.4; }
+.robot-photo { margin: 0 0 8px; }
+.robot-photo img { display: none; width: 100%; border: 1px solid var(--line); }
+.robot-photo figcaption { margin: 0; }
 .grid { display: grid; gap: 32px 24px; list-style: none; padding: 0; margin: 0 0 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tile { display: flex; flex-direction: column; gap: 12px; }
@@ -395,6 +402,7 @@ label.check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; acce
   .crumbs li:last-child:not(:first-child) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .page-head-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .page-head-art { display: none; }
+  .robot-photo img { display: block; margin-bottom: 6px; }
   .page-head-text { padding-bottom: 32px; }
   .page-head h1 { font-size: 34px; }
   .page-head .lede { font-size: 17px; }

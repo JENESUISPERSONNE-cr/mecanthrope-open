@@ -68,5 +68,10 @@ autonomy_notes:
   - value: Pilotage à distance depuis une application mobile et un casque VR
     fact: f-20261208-nxk5yf
 official_url: https://www.1x.tech/neo
+images:
+  - path: /images/robots/1x-neo.jpg
+    license: "Kit presse 1X : reprise autorisée aux médias d'information pour un article sur 1X ou ses produits, hors publicité et usage commercial, avec la mention « Courtesy of 1X ». Conditions lues le 19 décembre 2026."
+    credit: Courtesy of 1X
+    license_url: https://www.1x.tech/press
 updated_at: 2026-12-08T18:00:00+01:00
 last_checked_at: 2026-12-14T07:45:00+01:00
