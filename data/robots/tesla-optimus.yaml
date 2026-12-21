@@ -5,6 +5,7 @@ category: humanoide-bipede
 lifecycle: concept
 lifecycle_fact: f-20261208-vzssg7
 updated_at: 2026-12-08T13:45:00+01:00
+last_checked_at: 2026-12-21T07:42:00+01:00
 images:
   - path: /images/robots/tesla-optimus.jpg
     license: "Domaine public (versée par son auteur). Modèle d'exposition photographié à Stockholm en mai 2024 : une génération antérieure, pas la version actuelle. Photo redimensionnée ; elle ne vient pas du constructeur."
