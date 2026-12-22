@@ -13,6 +13,13 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 22 décembre 2026 — Flash « X-Humanoid dit avoir mené la rédaction d'une norme d'articulations »
+
+- **Contenu concerné** : flash « X-Humanoid dit avoir mené la rédaction d'une norme d'articulations », publié le 9 décembre 2026.
+- **Ce qui était écrit** : le communiqué de X-Humanoid était daté du 26 novembre 2026.
+- **Ce qui est exact** : la page de l'entreprise affiche le 25 novembre 2026 comme date de publication. La date est corrigée.
+- **Source** : [page de X-Humanoid](https://www.x-humanoid.com/news-view-369.html).
+
 ### 16 décembre 2026 — Audit qualité : deux fiches et un guide allégés
 
 L'audit du 16 décembre 2026 a revérifié 20 contenus. Aucune affirmation publiée n'a été trouvée fausse. Des affirmations qui n'ont pas pu être relues ont été retirées de deux fiches et d'un guide.

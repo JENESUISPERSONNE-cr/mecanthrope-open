@@ -4,7 +4,7 @@ slug: "x-humanoid-norme-articulations-integrees"
 type: flash
 description: "X-Humanoid annonce la publication d'une norme sectorielle sur les articulations intégrées des humanoïdes, et affirme en avoir mené la rédaction."
 published_at: 2026-12-09T13:05:00+01:00
-updated_at:
+updated_at: 2026-12-22
 robots: []
 companies: []
 signal: s-20261208-0008
@@ -26,6 +26,7 @@ facts:
   - f-20261208-rg1kkq
   - f-20261208-rgyj1e
   - f-20261208-rgsp64
+  - f-20261222-rgpd25
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -33,7 +34,7 @@ sponsored: false
 ai_disclosure: true
 ---
 
-Dans un communiqué du 26 novembre 2026, X-Humanoid annonce la publication officielle d'une norme sectorielle sur les articulations intégrées à entraînement électrique des robots humanoïdes, dont l'entreprise affirme avoir mené la rédaction[^f:f-20261208-rg1cib][^f:f-20261208-rgxpp6][^f:f-20261208-rgmx5g].
+Dans un communiqué du 25 novembre 2026[^f:f-20261222-rgpd25], X-Humanoid annonce la publication officielle d'une norme sectorielle sur les articulations intégrées à entraînement électrique des robots humanoïdes, dont l'entreprise affirme avoir mené la rédaction[^f:f-20261208-rg1cib][^f:f-20261208-rgxpp6][^f:f-20261208-rgmx5g].
 
 ## L'essentiel
 
@@ -46,6 +47,8 @@ Selon l'entreprise, la norme fixe des exigences unifiées pour l'aspect et la st
 Le même communiqué indique qu'un « guide de gestion des données d'IA physique » a été approuvé et enregistré comme PWI[^f:f-20261208-rgsp64].
 
 Date de publication, entrée en vigueur, caractère obligatoire, seuils chiffrés : non trouvés dans les pages lues.
+
+Correction du 22/12/2026 : cet article datait le communiqué de X-Humanoid du 26 novembre 2026. La page de l'entreprise affiche le 25 novembre 2026[^f:f-20261222-rgpd25]. La date est corrigée.
 
 ## Sources
 
