@@ -75,11 +75,11 @@ facts:
   - f-20261222-vqrtnh
   - f-20261222-0r8qzx
   - f-20261222-ys6s3n
-  - f-20261208-rgxpp6
-  - f-20261208-rg3po7
-  - f-20261208-rgmx5g
-  - f-20261208-rg1cib
-  - f-20261208-rgmqfg
+  - f-20261223-rgxpp6
+  - f-20261223-rg3po7
+  - f-20261223-rgmx5g
+  - f-20261223-rg1cib
+  - f-20261223-rgmqfg
   - f-20261222-rgpd25
 sensitive: false
 sensitive_reasons: []
@@ -121,7 +121,7 @@ DOBOT, dans une actualité du 27 octobre 2026, parle d'un premier lot de six nor
 
 ## Le contexte
 
-Ces textes sont distincts de la norme sur les articulations intégrées [annoncée par X-Humanoid dans un communiqué du 25 novembre 2026](/actu/2026/12/x-humanoid-norme-articulations-integrees/)[^f:f-20261222-rgpd25], dont l'entreprise dit aussi avoir mené la rédaction[^f:f-20261208-rgmx5g][^f:f-20261208-rg1cib]. Celle-ci fait partie de cinq normes sectorielles, et non nationales[^f:f-20261208-rgxpp6][^f:f-20261208-rgmqfg]. Selon X-Humanoid, elles relèvent d'un comité du ministère chinois de l'Industrie et des Technologies de l'information[^f:f-20261208-rg3po7].
+Ces textes sont distincts de la norme sur les articulations intégrées [annoncée par X-Humanoid dans un communiqué du 25 novembre 2026](/actu/2026/12/x-humanoid-norme-articulations-integrees/)[^f:f-20261222-rgpd25], dont l'entreprise dit aussi avoir mené la rédaction[^f:f-20261223-rgmx5g][^f:f-20261223-rg1cib]. Celle-ci fait partie de cinq normes sectorielles, et non nationales[^f:f-20261223-rgxpp6][^f:f-20261223-rgmqfg]. Selon X-Humanoid, elles relèvent d'un comité du ministère chinois de l'Industrie et des Technologies de l'information[^f:f-20261223-rg3po7].
 
 Une page de la SAC datée du 23 octobre 2026 annonce un lot de 515 documents, tous secteurs confondus[^f:f-20261222-csd5to]. Il comprend 16 normes nationales sur des sujets comme l'intelligence artificielle, les robots humanoïdes et les robots en environnement industriel[^f:f-20261222-od0a4y]. La page ne cite aucun numéro de norme et ne précise pas combien concernent les humanoïdes.
 

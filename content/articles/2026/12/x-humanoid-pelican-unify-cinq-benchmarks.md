@@ -4,7 +4,7 @@ slug: "x-humanoid-pelican-unify-cinq-benchmarks"
 type: science
 description: "Selon sa page, la famille de modèles de monde Pelican-Unify de X-Humanoid arrive première sur cinq benchmarks. Non recoupé ; 2.0 annoncée pour le 19 décembre."
 published_at: 2026-12-18T20:00:00+01:00
-updated_at:
+updated_at: 2026-12-23
 robots: []
 companies: []
 signal: s-20261218-0004
@@ -45,8 +45,8 @@ facts:
   - f-20261218-mvbwch
   - f-20261218-2ytwur
   - f-20261218-jgdl3r
-  - f-20261208-rgmx5g
-  - f-20261208-rgxpp6
+  - f-20261223-rgmx5g
+  - f-20261223-rgxpp6
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -83,14 +83,16 @@ La page nomme des auteurs extérieurs pour plusieurs de ces benchmarks. Elle att
 
 La page dit Pelican-Sim 2.0 déjà open source[^f:f-20261218-4mw5mf] et renvoie vers un dépôt GitHub[^f:f-20261218-0vo69w].
 
-Dans un précédent communiqué, l'entreprise affirmait avoir mené la rédaction d'une norme sectorielle chinoise sur les articulations intégrées des humanoïdes[^f:f-20261208-rgmx5g][^f:f-20261208-rgxpp6].
+Dans un précédent communiqué, l'entreprise affirmait avoir mené la rédaction d'une norme sectorielle chinoise sur les articulations intégrées des humanoïdes[^f:f-20261223-rgmx5g][^f:f-20261223-rgxpp6].
 
 ## Ce qu'on ne sait pas encore
 
 - Les rangs et les scores : nous n'avons pas ouvert les classements publics des cinq benchmarks, donc rien n'est recoupé par nous.
-- Les scores des autres modèles classés : absents de la base. L'écart avec les suivants n'est pas connu.
+- Les scores des autres modèles classés : absents de la base.
 - Le dépôt de Pelican-Sim 2.0 n'a pas été ouvert[^f:f-20261218-0vo69w]. Son contenu et sa licence ne sont pas vérifiés.
 - La sortie de Pelican-Unify 2.0 le 19 décembre est annoncée[^f:f-20261218-2l8xk4]. Les conditions d'accès au modèle ne figurent pas dans la base.
+
+Correction du 23/12/2026 : cet article écrivait, à propos des scores des autres modèles, que « l'écart avec les suivants n'est pas connu ». C'était inexact : la page de X-Humanoid montre, dans des captures d'écran, des scores de modèles classés derrière. Nous ne reprenons pas ces scores, qui ne sont pas dans notre base. La phrase est retirée.
 
 ## Sources
 

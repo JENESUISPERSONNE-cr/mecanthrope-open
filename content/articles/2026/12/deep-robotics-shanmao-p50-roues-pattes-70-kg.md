@@ -4,7 +4,7 @@ slug: "deep-robotics-shanmao-p50-roues-pattes-70-kg"
 type: actu
 description: "Deep Robotics annonce le 山猫P50, robot à pattes et roues : jusqu'à 70 kg de charge, 40 km d'autonomie à vide et 30 km avec 70 kg, selon le constructeur."
 published_at: 2026-12-21T08:09:00+01:00
-updated_at:
+updated_at: 2026-12-23
 robots: []
 companies: [deep-robotics]
 signal: s-20261221-0001
@@ -88,7 +88,7 @@ La page produit porte un bouton « 我要订购 » (« je veux commander »)[^f:
 
 ## Le contexte
 
-Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Son quadrupède Jueying X50, dont l'article de lancement est daté du 7 novembre 2026[^f:f-20261208-x50dat], a fait l'objet d'[un article de Mécanthrope](/actu/2026/12/deep-robotics-jueying-x50-quadrupede-50-kg/). Chaque chiffre ci-dessous vient de la page du modèle concerné ; les conditions de mesure peuvent différer.
+Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Son quadrupède Jueying X50, dont l'article de lancement est daté du 7 novembre 2026[^f:f-20261208-x50dat], a fait l'objet d'[un article de Mécanthrope](/actu/2026/12/deep-robotics-jueying-x50-quadrupede-50-kg/). Les conditions de mesure peuvent différer.
 
 - Charge : jusqu'à 70 kg sur tout terrain pour le 山猫P50[^f:f-20261221-p50pl2] ; 50 kg en fonctionnement continu pour le X50[^f:f-20261208-x50pld].
 - Autonomie en charge : 4 h avec 70 kg pour le 山猫P50[^f:f-20261221-p50lh2] ; 2 h avec 50 kg pour le X50[^f:f-20261208-x50rt1].
@@ -104,6 +104,8 @@ Deep Robotics a été fondée en 2017[^f:f-20261208-drcfnd]. Son quadrupède Jue
 - Conditions de mesure de la vitesse (dont le sens de l'astérisque), de l'autonomie et des franchissements : non précisées dans les pages lues.
 - Indices IP67 et IP68 : aucun fait en base ne cite d'organisme de certification.
 - Bras manipulateur : modèle et capacité non décrits dans le communiqué.
+
+Correction du 23/12/2026 : la phrase « Chaque chiffre ci-dessous vient de la page du modèle concerné » est retirée. Elle était inexacte : les 80 cm du X50 viennent de son article de lancement, comme l'article l'indique déjà[^f:f-20261208-x50clm].
 
 ## Sources
 

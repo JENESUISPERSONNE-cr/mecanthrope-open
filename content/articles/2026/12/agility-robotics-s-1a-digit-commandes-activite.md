@@ -4,11 +4,11 @@ slug: "agility-robotics-s-1a-digit-commandes-activite"
 type: lecture-document
 description: "Le S-1/A déposé par Agility Robotics à la SEC le 16 novembre 2026 détaille l'activité de Digit v4, la commande de 1 000 Digit 5 et le modèle RaaS."
 published_at: 2026-12-09T13:37:00+01:00
-updated_at:
+updated_at: 2026-12-23
 robots: [agility-digit-5]
 companies: [agility]
 signal: s-20261209-0005
-facts: [f-20261209-s1a001, f-20261209-s1a003, f-20261209-s1a005, f-20261209-s1a010, f-20261209-s1a012, f-20261209-s1a014, f-20261209-s1a015, f-20261209-s1a016, f-20261209-s1a017, f-20261209-s1a022, f-20261209-s1a023, f-20261209-s1a024, f-20261209-s1a025, f-20261209-s1a026, f-20261209-s1a027, f-20261209-s1a028, f-20261209-s1a029, f-20261209-s1a030, f-20261209-s1a032, f-20261209-s1a034, f-20261209-s1a035, f-20261209-s1a036, f-20261209-s1a037, f-20261209-s1a038, f-20261209-s1a041, f-20261209-s1a042, f-20261209-s1a043, f-20261209-s1a044, f-20261209-s1a045, f-20261209-s1a047, f-20261209-s1a048, f-20261209-s1a049, f-20261209-s1a050, f-20261208-g5r014, f-20261208-g5r016, f-20261208-g5r020, f-20261208-g5c010]
+facts: [f-20261209-s1a001, f-20261209-s1a003, f-20261209-s1a005, f-20261209-s1a010, f-20261209-s1a012, f-20261209-s1a014, f-20261209-s1a015, f-20261209-s1a016, f-20261209-s1a017, f-20261209-s1a022, f-20261209-s1a023, f-20261209-s1a024, f-20261209-s1a025, f-20261209-s1a026, f-20261209-s1a027, f-20261209-s1a028, f-20261209-s1a029, f-20261209-s1a030, f-20261209-s1a032, f-20261209-s1a034, f-20261209-s1a035, f-20261209-s1a036, f-20261209-s1a037, f-20261209-s1a038, f-20261209-s1a041, f-20261209-s1a042, f-20261209-s1a043, f-20261209-s1a044, f-20261209-s1a045, f-20261209-s1a047, f-20261209-s1a048, f-20261209-s1a049, f-20261209-s1a050, f-20261208-g5r014, f-20261208-g5r016, f-20261208-g5r020, f-20261208-g5c010, f-20261223-agn10a, f-20261223-agn10b]
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -37,7 +37,7 @@ Agility cite parmi ses clients de Digit v4 Schaeffler, GXO, Toyota Motor Manufac
 
 ## Digit 5 : commandes et conditions
 
-Les commandes de Digit 5 dépendent de jalons contractuels, de fonctionnalités et de spécifications du produit[^f:f-20261209-s1a037]. Des bons de souscription sont émis à l'acheteur et s'acquièrent au prorata des robots déployés[^f:f-20261209-s1a036]. Le document indique qu'un seul client s'est engagé à déployer 300 millions de dollars de Digit 5, soit 276,12 millions d'euros au même taux[^f:f-20261209-s1a038]. Il ajoute que Schaeffler s'est engagé à étendre son usage de Digit 5, du pilote à l'intégration à grande échelle[^f:f-20261209-s1a030].
+Les commandes de Digit 5 dépendent de jalons contractuels, de fonctionnalités et de spécifications du produit[^f:f-20261209-s1a037]. La section Business du document mentionne, pour ces commandes, des bons de souscription émis à l'acheteur, qui s'acquièrent au prorata des robots déployés[^f:f-20261209-s1a036]. La note 10 des comptes intermédiaires du même document, qui porte sur un accord avec un client et ne nomme pas Digit 5, dit que l'accord définitif sur les bons n'est pas encore finalisé[^f:f-20261223-agn10a] et qu'aucun bon n'a donc été émis[^f:f-20261223-agn10b]. Ce constat vaut au 13 novembre 2026, date d'émission de ces comptes[^f:f-20261223-agn10a]. Le document indique qu'un seul client s'est engagé à déployer 300 millions de dollars de Digit 5, soit 276,12 millions d'euros au même taux[^f:f-20261209-s1a038]. Il ajoute que Schaeffler s'est engagé à étendre son usage de Digit 5, du pilote à l'intégration à grande échelle[^f:f-20261209-s1a030].
 
 Agility déclare avoir construit et produit des prototypes de Digit 5, dévoilés le 15 septembre 2026[^f:f-20261209-s1a049]. Sa page produit le dit en développement[^f:f-20261208-g5r020]. Le document prévoit une disponibilité croissante dans les six à neuf mois suivant l'accès anticipé[^f:f-20261209-s1a047]. Il prévoit aussi de proposer Digit 5 hors d'Amérique du Nord, Union européenne et Royaume-Uni compris[^f:f-20261209-s1a048]. La société écrit aussi que Digit 5 « may not launch on the anticipated timeline or with all anticipated product features »[^f:f-20261209-s1a050].
 
@@ -64,6 +64,8 @@ Le communiqué du 15 septembre 2026 attribuait déjà plus de 65 000 heures d'ex
 - Le nombre de Digit livrés ou en flotte : le document ne le dit pas.
 - Le nom du client de la commande de Digit 5 : le document ne le dit pas.
 - La date de production en série de Digit 5 : le document ne la dit pas.
+
+Correction du 23/12/2026 : cet article écrivait, sans réserve, que des bons de souscription « sont émis à l'acheteur ». Cette phrase reprenait la section Business du S-1/A[^f:f-20261209-s1a036]. La note 10 des comptes intermédiaires du même document dit que l'accord définitif sur les bons n'est pas finalisé et qu'aucun bon n'a été émis, au 13 novembre 2026[^f:f-20261223-agn10a][^f:f-20261223-agn10b]. Elle ne nomme pas Digit 5 et ne renvoie pas expressément à la commande de 1 000 robots Digit 5[^f:f-20261209-s1a034]. L'article présente désormais les deux passages.
 
 ## Sources
 

@@ -2,10 +2,10 @@
 title: "Robots en Europe : règlement machines, règlement IA et marquage CE"
 description: "Règlements (UE) 2023/1230 sur les machines et 2024/1689 sur l'IA, article par article, avec le règlement modificatif (UE) 2026/1744 lu le 9 décembre 2026."
 published_at: 2026-12-08
-updated_at: 2026-12-09
+updated_at: 2026-12-23
 robots: [agility-digit-5]
 companies: [agility]
-facts: [f-20261208-ikj6j9, f-20261208-lzy1gd, f-20261208-4xznd6, f-20261208-0dkn58, f-20261208-fkjcj0, f-20261208-7kf3yn, f-20261208-joe2bu, f-20261208-9m8tai, f-20261208-4cuii5, f-20261208-u06yew, f-20261208-uzmqcb, f-20261208-q32an8, f-20261208-s5dnb9, f-20261208-z7g943, f-20261208-20sfd6, f-20261208-lliug0, f-20261208-64ez5r, f-20261208-9fau7y, f-20261208-0zyv9h, f-20261208-209r6a, f-20261208-3ammqi, f-20261208-z276cj, f-20261208-g5r019, f-20261208-ib1xr3, f-20261208-map8nk, f-20261208-4zmg5x, f-20261208-rshrol, f-20261208-u3qc7g, f-20261208-m3p7j5, f-20261208-2uuqnr, f-20261208-as2401, f-20261209-awc9g8, f-20261209-th9hpq, f-20261209-qymzqb, f-20261209-xz24bm, f-20261209-g2fyp8, f-20261209-4yzptf, f-20261209-pysxyy, f-20261209-7fpx0u, f-20261209-xl3gzi, f-20261209-n8yzc5, f-20261209-7kpbna, f-20261209-msl64f, f-20261209-9ra58i, f-20261209-nbego1, f-20261209-anarqb, f-20261209-c4tmpv, f-20261209-1uxv7m]
+facts: [f-20261208-ikj6j9, f-20261208-lzy1gd, f-20261208-4xznd6, f-20261208-0dkn58, f-20261208-fkjcj0, f-20261208-7kf3yn, f-20261208-joe2bu, f-20261208-9m8tai, f-20261208-4cuii5, f-20261208-u06yew, f-20261208-uzmqcb, f-20261208-q32an8, f-20261208-s5dnb9, f-20261208-z7g943, f-20261208-20sfd6, f-20261208-lliug0, f-20261208-64ez5r, f-20261208-9fau7y, f-20261208-0zyv9h, f-20261208-209r6a, f-20261208-3ammqi, f-20261208-z276cj, f-20261208-g5r019, f-20261208-ib1xr3, f-20261208-map8nk, f-20261208-4zmg5x, f-20261208-rshrol, f-20261208-m3p7j5, f-20261208-2uuqnr, f-20261208-as2401, f-20261209-awc9g8, f-20261209-th9hpq, f-20261209-qymzqb, f-20261209-xz24bm, f-20261209-g2fyp8, f-20261209-4yzptf, f-20261209-pysxyy, f-20261209-7fpx0u, f-20261209-xl3gzi, f-20261209-n8yzc5, f-20261209-7kpbna, f-20261209-msl64f, f-20261209-9ra58i, f-20261209-nbego1, f-20261209-anarqb, f-20261209-c4tmpv, f-20261209-1uxv7m, f-20261209-9obuga, f-20261209-8d6fks]
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -28,8 +28,6 @@ Les dates ci-dessous sont celles écrites dans les versions lues : le texte d'or
 | Règlement (UE) 2026/1744, modifiant notamment le règlement IA et le règlement machines [^f:f-20261209-th9hpq] | 24.7.2026, série L 2026/1744 [^f:f-20261209-awc9g8] | « le troisième jour suivant celui de sa publication » (article 4, premier alinéa) [^f:f-20261209-xz24bm] | Non reprise dans notre base |
 
 Le règlement (UE) 2026/1744 est daté du 8 juillet 2026, à Strasbourg [^f:f-20261209-qymzqb]. Son titre indique qu'il modifie les règlements (UE) 2024/1689, (UE) 2018/1139 et (UE) 2023/1230 [^f:f-20261209-th9hpq]. Il le désigne comme *train de mesures omnibus numérique sur l'IA* [^f:f-20261209-th9hpq].
-
-La page Machines de la Commission européenne, lue le 8 décembre 2026, écrit en anglais que le règlement « applies on a mandatory basis as of 20 January 2027 » [^f:f-20261208-u3qc7g].
 
 Le règlement machines fixe aussi une date pour une directive. Dans le texte d'origine, la directive 2006/42/CE est abrogée avec effet au 14 janvier 2027 (article 51, paragraphe 2, première phrase) [^f:f-20261208-fkjcj0]. Le rectificatif publié au Journal officiel du 4.7.2023 [^f:f-20261208-map8nk] porte sur l'article 51, paragraphe 2, premier alinéa : au lieu de 14 janvier 2027, lire 20 janvier 2027 [^f:f-20261208-rshrol].
 
@@ -94,7 +92,7 @@ Le règlement (UE) 2026/1744 modifie aussi le règlement machines [^f:f-20261209
 - Le contenu de l'annexe III du règlement machines (exigences essentielles de santé et de sécurité), et le titre et les autres points de son annexe I.
 - Les autres obligations des fabricants, importateurs et distributeurs du règlement machines, au-delà des paragraphes cités.
 - Les obligations des importateurs et des distributeurs dans le règlement IA, le contenu de son article 16, et les deux cas de l'article 25, paragraphe 3 [^f:f-20261208-3ammqi].
-- Les autres points de l'article 113, troisième alinéa, du règlement IA, et les autres actes listés à son annexe I [^f:f-20261208-9m8tai].
+- Les autres actes listés à l'annexe I du règlement IA.
 - Ce que la suppression du point 1 de l'annexe I, section A, et l'ajout du point 21 à la section B [^f:f-20261209-7fpx0u] [^f:f-20261209-xl3gzi] changent pour l'article 25, paragraphe 3, du règlement IA et pour un fabricant de robots. Nous ne tirons pas de conclusion juridique.
 - Le contenu de l'article 60 bis et des articles 102 à 112 du règlement IA, auxquels renvoie l'article 2, paragraphe 2, modifié [^f:f-20261209-n8yzc5].
 - Les paragraphes 1 bis, 1 ter et 1 quater insérés à l'article 6 du règlement IA [^f:f-20261209-nbego1] [^f:f-20261209-anarqb] [^f:f-20261209-c4tmpv], et la nouvelle définition de « composant de sécurité » [^f:f-20261209-1uxv7m]. Notre base n'en reprend que des extraits. Ce guide ne les détaille pas : dire comment ils s'articulent avec l'article 6, paragraphe 1, demande une lecture juridique que nous ne faisons pas [^f:f-20261208-0zyv9h].
@@ -113,6 +111,10 @@ Correction du 09/12/2026 : ce guide écrivait, dans le tableau des dates et dans
 Correction du 09/12/2026 : ce guide écrivait que l'annexe I, section A, point 1, du règlement IA cite la directive 2006/42/CE [^f:f-20261208-209r6a], sans signaler de modification. Le règlement (UE) 2026/1744 supprime ce point 1 [^f:f-20261209-7fpx0u] et ajoute à la section B un point 21, qui vise le règlement (UE) 2023/1230 sur les machines [^f:f-20261209-xl3gzi]. La partie « Le lien entre les deux textes » le dit désormais, avec l'article 2, paragraphe 2, modifié [^f:f-20261209-n8yzc5].
 
 Correction du 09/12/2026 : ce guide écrivait n'avoir lu aucun acte modificatif du règlement machines, et que des modifications du règlement IA pouvaient exister sans avoir été lues. Le 9 décembre 2026, nous avons lu le règlement (UE) 2026/1744 [^f:f-20261209-awc9g8], qui modifie ces deux règlements [^f:f-20261209-th9hpq]. Nous n'avons pas vérifié s'il existe d'autres actes modificatifs.
+
+Correction du 23/12/2026 : la citation attribuée à la page Machines de la Commission européenne sur la date d'application du règlement machines est retirée. Ces mots n'ont pas été retrouvés sur la page à l'audit du 23 décembre 2026. La date du 20 janvier 2027 est inchangée : elle vient du rectificatif publié au Journal officiel [^f:f-20261208-map8nk] [^f:f-20261208-4zmg5x].
+
+Correction du 23/12/2026 : dans « Ce que nous ne savons pas encore », la mention des autres points de l'article 113, troisième alinéa, du règlement IA est retirée[^f:f-20261208-9m8tai]. Notre base en contient désormais deux[^f:f-20261209-9obuga][^f:f-20261209-8d6fks].
 
 ## Sources
 

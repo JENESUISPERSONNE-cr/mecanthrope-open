@@ -1,14 +1,14 @@
 ---
 robot: agibot-x2
-updated_at: 2026-12-08
+updated_at: 2026-12-23
 sensitive: false
 sensitive_reasons: []
-facts: [f-20261208-x2use1, f-20261208-x2use2, f-20261208-x2rela, f-20261208-x2prca, f-20261208-x2prna, f-20261208-x2qunb, f-20261208-x2dsta, f-20261208-x2hgta, f-20261208-x2wgta, f-20261208-x2dofa, f-20261208-x2hnaa, f-20261208-x2hnpa, f-20261208-x2legb, f-20261208-x2pay3, f-20261208-x2pay1, f-20261208-x2spd2, f-20261208-x2spd8, f-20261208-x2bata, f-20261208-x2runa, f-20261208-x2rk3a, f-20261208-x2jeta, f-20261208-x2sena, f-20261208-x2sdka, f-20261208-x2wara, f-20261208-x2neoa, f-20261208-x2edua, f-20261208-x2asda, f-20261208-x2asza, f-20261208-x2hdoa, f-20261208-x2cdua, f-20261208-x2pkub, f-20261208-x2ukmk, f-20261208-x2wrga, f-20261208-x2mpca, f-20261208-x2muna, f-20261208-x2mina, f-20261208-x2tuva, f-20261208-x2nava, f-20261208-x2cava, f-20261208-x2rmta, f-20261208-x2vrkt]
+facts: [f-20261208-x2use1, f-20261208-x2use2, f-20261208-x2rela, f-20261208-x2prca, f-20261208-x2prna, f-20261208-x2qunb, f-20261208-x2hgta, f-20261208-x2wgta, f-20261208-x2dofa, f-20261208-x2hnaa, f-20261208-x2hnpa, f-20261208-x2legb, f-20261208-x2pay3, f-20261208-x2pay1, f-20261208-x2spd2, f-20261208-x2spd8, f-20261208-x2bata, f-20261208-x2runa, f-20261208-x2rk3a, f-20261208-x2jeta, f-20261208-x2sena, f-20261208-x2sdka, f-20261208-x2wara, f-20261208-x2neoa, f-20261208-x2edua, f-20261208-x2asda, f-20261208-x2asza, f-20261208-x2hdoa, f-20261208-x2cdua, f-20261208-x2pkub, f-20261208-x2ukmk, f-20261208-x2wrga, f-20261208-x2mpca, f-20261208-x2muna, f-20261208-x2mina, f-20261208-x2tuva, f-20261208-x2nava, f-20261208-x2cava, f-20261208-x2rmta, f-20261208-x2vrkt]
 ---
 
 AGIBOT présente l'X2 (灵犀 X2 en chinois) comme un humanoïde « For tours, reception and live events. » [^f:f-20261208-x2use1]. La page produit cite aussi la recherche et l'éducation parmi ses domaines d'application [^f:f-20261208-x2use2]. Date de première annonce de l'X2 : non trouvée dans les pages officielles lues. Une actualité d'AGIBOT du 9 novembre 2026, en chinois, est titrée sur la sortie officielle d'une version rafraîchie [^f:f-20261208-x2rela].
 
-AGIBOT propose l'X2 sur devis. Sa boutique affiche « Price on request » pour la X2 Ultra New Version [^f:f-20261208-x2prca] et pour la X2 Neo [^f:f-20261208-x2prna]. Elle invite à contacter les commerciaux pour obtenir un devis pour la X2 Neo ou la X2 Ultra [^f:f-20261208-x2qunb], et pour confirmer la destination et le calendrier de livraison [^f:f-20261208-x2dsta]. Prix : sur devis. Prix en Chine : non vérifié.
+AGIBOT propose l'X2 sur devis. Sa boutique affiche « Price on request » pour la X2 Ultra New Version [^f:f-20261208-x2prca] et pour la X2 Neo [^f:f-20261208-x2prna]. Elle invite à contacter les commerciaux pour obtenir un devis pour la X2 Neo ou la X2 Ultra [^f:f-20261208-x2qunb]. Prix : sur devis. Prix en Chine : non vérifié.
 
 Nous classons l'X2 « commercialisé » au sens de notre grille : le constructeur propose une vente sur devis [^f:f-20261208-x2qunb]. Ce classement ne dit rien des volumes.
 
@@ -47,3 +47,5 @@ Le classement « humanoïde bipède » est celui de la rédaction, d'après les 
 ## Ce qu'on ne sait pas encore
 
 Date de première annonce de l'X2. Montant des devis, sur tous les marchés. Livraisons effectives et achats par les clients nommés. Durée des déploiements. Variante utilisée chez chaque client et en compétition. Dates de la compétition. Caractéristiques détaillées de la X2 EDU. Vente dans l'UE, marquage CE, nature de la certification TÜV Rheinland. Part de téléopération en exploitation.
+
+Correction du 23/12/2026 : la mention d'un renvoi aux commerciaux pour confirmer la destination et le calendrier de livraison est retirée. La phrase source n'a pas été retrouvée sur la page de la boutique à l'audit du 23 décembre 2026.
