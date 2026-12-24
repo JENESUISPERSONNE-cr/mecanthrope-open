@@ -6,6 +6,10 @@ import Base from "../../layouts/Base.astro";
 import { guideCover, ogPath } from "../../lib/cover-specs.ts";
 import { fmtDate } from "../../lib/format.ts";
 const guides = (await getCollection("guides")).sort((a, b) => a.data.title.localeCompare(b.data.title, "fr"));
+// Le guide mis à jour le plus récemment ouvre la page ; les autres suivent par ordre alphabétique.
+const stamp = (g: (typeof guides)[number]) => (g.data.updated_at ?? g.data.published_at).getTime();
+const latest = [...guides].sort((a, b) => stamp(b) - stamp(a) || a.data.title.localeCompare(b.data.title, "fr"))[0];
+const ordered = latest ? [latest, ...guides.filter((g) => g !== latest)] : guides;
 const description = "Les guides de référence de Mécanthrope : comprendre, acheter, suivre le marché et la réglementation des robots humanoïdes.";
 const schema = [{
   "@context": "https://schema.org", "@type": "ItemList", name: "Guides Mécanthrope",
@@ -22,8 +26,8 @@ const schema = [{
     <p class="muted">Aucun guide publié pour l'instant.</p>
   ) : (
     <ul class="grid grid-3" style="margin-top:32px">
-      {guides.map((g) => (
-        <Tile href={`/guides/${g.id}/`} title={g.data.title} cover={guideCover(g)} text={g.data.description} meta={`Mis à jour le ${fmtDate(g.data.updated_at ?? g.data.published_at)}`} level="h2" />
+      {ordered.map((g, i) => (
+        <Tile href={`/guides/${g.id}/`} title={g.data.title} cover={guideCover(g)} kicker={i === 0 ? "Dernière mise à jour" : undefined} text={g.data.description} meta={`Mis à jour le ${fmtDate(g.data.updated_at ?? g.data.published_at)}`} level="h2" feature={i === 0} />
       ))}
     </ul>
   )}

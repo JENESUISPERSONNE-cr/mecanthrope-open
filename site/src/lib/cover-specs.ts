@@ -40,6 +40,12 @@ export function guideCover(guide: CollectionEntry<"guides">): CoverSpec {
   };
 }
 
+function companyMark(article: Article): string | undefined {
+  if (article.data.companies.length !== 1) return undefined;
+  const name = companyName(article.data.companies[0]).replace(/\s*\(.*\)$/, "").replace(/,? (Inc\.|SE|GmbH|Ltd\.?|LTD|Technologies|Robotics)$/i, "");
+  return name.length >= 2 && name.length <= 9 ? name : undefined;
+}
+
 export function articleCover(article: Article): CoverSpec {
   // Le pictogramme est celui de la catégorie du premier robot cité qui a une fiche publiée.
   const robot = article.data.robots.map((id) => robotById.get(id)).find(Boolean);
@@ -47,7 +53,8 @@ export function articleCover(article: Article): CoverSpec {
   return {
     kicker: TYPE_LABELS[article.data.type],
     tone: article.data.type === "flash" ? "accent" : "dark",
-    mark: article.data.type === "flash" ? "Flash" : "Actu",
+    // En filigrane : le nom de l'entreprise quand l'article n'en concerne qu'une et qu'il est court, sinon la rubrique.
+    mark: companyMark(article) ?? (article.data.type === "flash" ? "Flash" : "Actu"),
     title: article.data.title,
     motif: motif === "registre" ? "fil" : motif,
     foot: plain(fmtDate(article.data.published_at)),

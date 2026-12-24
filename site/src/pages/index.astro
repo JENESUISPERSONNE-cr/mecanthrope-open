@@ -1,6 +1,6 @@
 ---
 // Accueil « magazine sobre » : à la une et fil, puis robots, guides, outils, investir (docs/09-direction-visuelle.md).
-import { robotPhoto } from "../lib/photos.ts";
+import { contentPhoto, robotPhoto } from "../lib/photos.ts";
 import { getCollection } from "astro:content";
 import Chart from "../components/Chart.astro";
 import Cover from "../components/Cover.astro";
@@ -20,9 +20,9 @@ const guides = (await getCollection("guides")).sort(
 
 // À la une : le dernier article ; sans article, le guide le plus récent.
 const lead = articles[0]
-  ? { href: articleHref(articles[0]), kicker: TYPE_LABELS[articles[0].data.type], title: articles[0].data.title, text: articles[0].data.description, cover: articleCover(articles[0]), date: articles[0].data.published_at }
+  ? { href: articleHref(articles[0]), kicker: TYPE_LABELS[articles[0].data.type], title: articles[0].data.title, text: articles[0].data.description, cover: articleCover(articles[0]), photo: contentPhoto(articles[0].data.robots, robots), date: articles[0].data.published_at }
   : guides[0]
-    ? { href: `/guides/${guides[0].id}/`, kicker: "Guide", title: guides[0].data.title, text: guides[0].data.description, cover: guideCover(guides[0]), date: guides[0].data.updated_at ?? guides[0].data.published_at }
+    ? { href: `/guides/${guides[0].id}/`, kicker: "Guide", title: guides[0].data.title, text: guides[0].data.description, cover: guideCover(guides[0]), photo: undefined, date: guides[0].data.updated_at ?? guides[0].data.published_at }
     : null;
 
 // Le fil : les dernières publications, toutes rubriques. L'heure n'est affichée que pour les articles, qui en ont une.
@@ -38,21 +38,22 @@ const wire = [
 const leadHref = lead?.href;
 const wireHrefs = new Set(wire.map((w) => w.href));
 const rows = [
-  ...articles.map((a) => ({ href: articleHref(a), title: a.data.title, text: a.data.description, kicker: TYPE_LABELS[a.data.type], date: a.data.published_at, cover: articleCover(a), article: true })),
+  ...articles.map((a) => ({ href: articleHref(a), title: a.data.title, text: a.data.description, kicker: TYPE_LABELS[a.data.type], date: a.data.published_at, cover: articleCover(a), photo: contentPhoto(a.data.robots, robots), article: true })),
   ...[...guides]
     .sort((a, b) => (b.data.updated_at ?? b.data.published_at).getTime() - (a.data.updated_at ?? a.data.published_at).getTime())
-    .map((g) => ({ href: `/guides/${g.id}/`, title: g.data.title, text: g.data.description, kicker: "Guide", date: g.data.updated_at ?? g.data.published_at, cover: guideCover(g), article: false })),
+    .map((g) => ({ href: `/guides/${g.id}/`, title: g.data.title, text: g.data.description, kicker: "Guide", date: g.data.updated_at ?? g.data.published_at, cover: guideCover(g), photo: undefined, article: false })),
 ]
   .filter((r) => r.href !== leadHref)
   // Un guide déjà visible dans le fil, juste à côté, n'est pas répété ici tant qu'il en reste d'autres.
   .sort((a, b) => Number(b.article) - Number(a.article) || Number(wireHrefs.has(a.href)) - Number(wireHrefs.has(b.href)))
-  .slice(0, 3);
+  .slice(0, 4);
 const rowsTitle = rows.every((r) => r.article) ? "Actualité" : "À lire";
 
 // Sans mesure d'audience, pas de « plus consultés » : les fiches vérifiées le plus récemment, puis les plus complètes.
 const checked = (r: (typeof robots)[number]) => String(r.last_checked_at ?? r.updated_at);
+// Les fiches illustrées passent devant : une rangée de photos vaut mieux qu'une rangée de pictogrammes.
 const featuredRobots = [...robots]
-  .sort((a, b) => checked(b).localeCompare(checked(a)) || b.stats.completeness - a.stats.completeness || a.name.localeCompare(b.name, "fr"))
+  .sort((a, b) => Number(Boolean(robotPhoto(b))) - Number(Boolean(robotPhoto(a))) || checked(b).localeCompare(checked(a)) || b.stats.completeness - a.stats.completeness || a.name.localeCompare(b.name, "fr"))
   .slice(0, 8);
 const lastCheck = robots.map(checked).sort().at(-1);
 const audit = lastAudit();
@@ -71,7 +72,7 @@ const schema = [
   },
 ];
 ---
-<Base title={SITE.name} description={SITE.description} schema={schema} home art={lead?.cover}>
+<Base title={SITE.name} description={SITE.description} schema={schema} home art={lead?.cover} photo={lead?.photo}>
   <Fragment slot="head">
     <h1 class="vh">{HERO.title}</h1>
     {lead ? (
@@ -105,7 +106,7 @@ const schema = [
           <ul class="rows">
             {rows.map((a) => (
               <li>
-                <a class="row-media" href={a.href} tabindex="-1" aria-hidden="true"><Cover spec={a.cover} /></a>
+                <a class="row-media" href={a.href} tabindex="-1" aria-hidden="true">{a.photo ? <span class="cover cover-photo"><img src={a.photo.src} alt="" loading="lazy" decoding="async" style={a.photo.focus ? `object-position:${a.photo.focus}` : undefined} /><span class="photo-credit">{a.photo.credit}</span></span> : <Cover spec={a.cover} />}</a>
                 <div>
                   <p class="kicker">{a.kicker} · <time datetime={a.date.toISOString()}>{fmtDate(a.date)}</time></p>
                   <h3><a href={a.href}>{a.title}</a></h3>
@@ -159,7 +160,7 @@ const schema = [
 
   <section aria-labelledby="h-outils">
     <div class="section-head"><h2 id="h-outils">Les outils</h2><a href="/outils/">Tous les outils →</a></div>
-    <ul class="grid">
+    <ul class="grid grid-tools-home">
       {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif, undefined, "accent")} text={t.text} />)}
     </ul>
   </section>

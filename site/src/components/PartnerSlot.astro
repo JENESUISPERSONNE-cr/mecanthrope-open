@@ -1,0 +1,28 @@
+---
+// Emplacement d'un lien partenaire (rubrique Investir). Il ne rend rien tant que AFFILIATE_LINKS est vide :
+// aucun lien n'est posé sans décision du directeur de publication (règle 9 de CLAUDE.md, docs/08-monetisation.md).
+import { AFFILIATE_LINKS, type AffiliatePlacement } from "../lib/site.ts";
+interface Props {
+  /** Enveloppe concernée par cet emplacement. */
+  placement: AffiliatePlacement;
+  title?: string;
+}
+const { placement, title = "Ouvrir un compte" } = Astro.props;
+const links = AFFILIATE_LINKS.filter((a) => a.placements.includes(placement));
+---
+{links.length > 0 && (
+  <aside class="partner" aria-label="Liens partenaires">
+    <p class="kicker">Liens partenaires</p>
+    <h3>{title}</h3>
+    <p class="small">Mécanthrope touche une commission si vous ouvrez un compte par l'un de ces liens, sans surcoût pour vous. L'ordre est alphabétique. Ce n'est pas une recommandation. <a href="/financement/">Comment nous nous finançons</a>.</p>
+    <ul>
+      {[...links].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((a) => (
+        <li>
+          <a href={a.href} rel="sponsored nofollow noopener">{a.name}</a> <span class="tag">lien partenaire</span>
+          <span class="small muted">{a.text}{a.regulator && ` Autorisation affichée : ${a.regulator}.`}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="small muted">Investir comporte un risque de perte en capital, qui peut être totale.</p>
+  </aside>
+)}

@@ -57,4 +57,15 @@ export const HERO = {
 
 // Liens rémunérés de la rubrique Investir. Vide tant que le directeur de publication n'en a pas fourni (règle 9 de CLAUDE.md).
 // Dès qu'il y en a un, la mention d'affiliation s'affiche en tête de la rubrique et chaque lien porte rel="sponsored".
-export const AFFILIATE_LINKS: { name: string; href: string; text: string }[] = [];
+/** Où un lien partenaire peut apparaître : pages sur le PEA, sur le compte-titres, ou rubrique Investir. */
+export type AffiliatePlacement = "pea" | "compte-titres" | "investir";
+export interface AffiliateLink {
+  name: string;
+  href: string;
+  /** Une phrase factuelle : ce que l'intermédiaire propose. Aucune appréciation. */
+  text: string;
+  /** Autorisation telle que l'intermédiaire l'affiche (régulateur, numéro), relevée sur un registre officiel. */
+  regulator?: string;
+  placements: AffiliatePlacement[];
+}
+export const AFFILIATE_LINKS: AffiliateLink[] = [];

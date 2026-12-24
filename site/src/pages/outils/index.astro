@@ -16,7 +16,7 @@ const schema = [{
     <h1>Les outils</h1>
     <p class="lede">Gratuits, sans inscription. Ils s'appuient sur les mêmes faits sourcés que nos fiches ; quand un calcul repose sur vos hypothèses, c'est écrit.</p>
   </Fragment>
-  <ul class="grid" style="margin-top:32px">
-    {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif, undefined, "accent")} text={t.text} level="h2" />)}
+  <ul class="grid grid-2 grid-tools" style="margin-top:32px">
+    {TOOLS.map((t) => <Tile href={t.href} title={t.title} cover={pageCover("Outil", t.title, t.motif, undefined, "accent")} text={t.text} level="h2" cta="Ouvrir l'outil" />)}
   </ul>
 </Base>

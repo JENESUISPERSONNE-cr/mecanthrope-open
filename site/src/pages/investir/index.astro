@@ -2,6 +2,7 @@
 import { pageArt } from "../../lib/cover-specs.ts";
 // Rubrique Investir : information générale uniquement (règle 9 de CLAUDE.md). Aucun conseil, aucune appréciation d'une valeur.
 import { getCollection } from "astro:content";
+import PartnerSlot from "../../components/PartnerSlot.astro";
 import Src from "../../components/Src.astro";
 import Tile from "../../components/Tile.astro";
 import Base from "../../layouts/Base.astro";
@@ -25,7 +26,7 @@ const description = "Quelles sociétés de la robotique humanoïde sont cotées 
     <p class="lede">Cette rubrique dit qui est coté, où, et renvoie aux documents officiels. Elle ne dit pas quoi acheter.</p>
   </Fragment>
   <p class="notice"><strong>Information générale, pas un conseil.</strong> Mécanthrope ne recommande l'achat ou la vente d'aucun titre et ne porte aucune appréciation sur une valeur. Investir comporte un risque de perte en capital, qui peut être totale. Les performances passées ne préjugent pas des performances futures. Avant toute décision, lisez les documents officiels de la société et, si besoin, consultez un conseiller en investissements financiers enregistré.</p>
-  {AFFILIATE_LINKS.length > 0 && <p class="notice"><strong>Liens affiliés.</strong> Cette page contient des liens rémunérés : nous touchons une commission si vous ouvrez un compte via eux, sans surcoût pour vous. Cela ne modifie ni les faits ni l'ordre des sociétés.</p>}
+  {AFFILIATE_LINKS.length > 0 && <p class="notice"><strong>Liens partenaires.</strong> Cette page contient des liens rémunérés : nous touchons une commission si vous ouvrez un compte via eux, sans surcoût pour vous. Cela ne modifie ni les faits ni l'ordre des sociétés.</p>}
 
   <h2>Sociétés cotées ou liées à une société cotée</h2>
   {listed.length === 0 ? (
@@ -59,13 +60,7 @@ const description = "Quelles sociétés de la robotique humanoïde sont cotées 
     <Tile href="/entreprises/" title="Fiches entreprises" cover={pageCover("Entreprises", "Entreprises", "monde")} text="Statut boursier, levées, résultats publiés et robots de chaque société." />
   </ul>
 
-  {AFFILIATE_LINKS.length > 0 && (
-    <section aria-labelledby="h-partenaires">
-      <h2 id="h-partenaires">Partenaires</h2>
-      <ul class="list">
-        {AFFILIATE_LINKS.map((a) => <li><h3><a href={a.href} rel="sponsored nofollow noopener">{a.name}</a></h3><p>{a.text} <span class="tag">lien affilié</span></p></li>)}
-      </ul>
-    </section>
-  )}
+  <PartnerSlot placement="investir" />
+  <p class="small muted">Mécanthrope ne touche aujourd'hui aucune commission. <a href="/financement/">Comment le site se finance</a>.</p>
   <SourceList facts={src.list()} />
 </Base>

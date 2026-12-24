@@ -10,9 +10,9 @@ export type Tone = "dark" | "paper" | "accent";
 interface Palette { bg: string; grid: string; line: string; ink: string; muted: string; accent: string; ghost: string; onAccent: string }
 // Trois teintes, une seule couleur d'accent : sombre (actualité, robots), papier (guides), pleine (outils, flashs).
 const TONES: Record<Tone, Palette> = {
-  dark: { bg: "#111111", grid: "#1f1f1f", line: "#3a3a3a", ink: "#f2f2f2", muted: "#a8a8a8", accent: "#f97316", ghost: "#2b2b2b", onAccent: "#111111" },
+  dark: { bg: "#111111", grid: "#1f1f1f", line: "#3a3a3a", ink: "#f2f2f2", muted: "#a8a8a8", accent: "#f97316", ghost: "#3d3d3d", onAccent: "#111111" },
   paper: { bg: "#f4f4f4", grid: "#e7e7e7", line: "#c4c4c4", ink: "#111111", muted: "#4a4a4a", accent: "#c2410c", ghost: "#dedede", onAccent: "#ffffff" },
-  accent: { bg: "#f97316", grid: "#ee6a0c", line: "#9a3c06", ink: "#111111", muted: "#3b1803", accent: "#ffffff", ghost: "#e2600a", onAccent: "#111111" },
+  accent: { bg: "#f97316", grid: "#ee6a0c", line: "#9a3c06", ink: "#111111", muted: "#3b1803", accent: "#ffffff", ghost: "#d4560a", onAccent: "#111111" },
 };
 const C = TONES.dark;
 const SANS = "IBM Plex Sans, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif";
@@ -292,7 +292,7 @@ export function coverSvg(spec: CoverSpec, standalone = false, bare = false): str
 /** Motif d'un guide ou d'un article, d'après les mots de son identifiant. Sans correspondance : le registre. */
 export function motifFromSlug(slug: string): Motif {
   const rules: [RegExp, Motif][] = [
-    [/cotee|bourse|invest|action|financ|levee/, "bourse"],
+    [/cotee|bourse|invest|action|financ|levee|^pea-|compte-titres/, "bourse"],
     [/reglement|loi|norme|conform|marquage/, "loi"],
     [/sdk|open-source|code|logiciel/, "code"],
     [/autonom|teleop|pilot/, "signal"],

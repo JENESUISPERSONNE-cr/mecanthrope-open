@@ -6,6 +6,8 @@ import Base from "../../../../layouts/Base.astro";
 import { TYPE_LABELS, allArticles, articleSlug, type Article } from "../../../../lib/content.ts";
 import { yearMonth } from "../../../../lib/format.ts";
 import { articleCover, ogPath } from "../../../../lib/cover-specs.ts";
+import { robots } from "../../../../lib/data.ts";
+import { contentPhoto } from "../../../../lib/photos.ts";
 
 export async function getStaticPaths() {
   return (await allArticles()).map((article) => ({
@@ -22,6 +24,7 @@ const { Content } = await render(article);
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const org = { "@id": new URL("/#organisation", Astro.site).href };
 const image = ogPath.article(article);
+const photo = contentPhoto(data.robots, robots);
 const schema = [
   {
     "@context": "https://schema.org",
@@ -41,7 +44,8 @@ const schema = [
 ];
 ---
 <Base title={data.title} description={data.description} ogType="article" searchable schema={schema} image={image}
-  crumbs={[{ name: "Actualités", href: "/actu/" }, { name: data.title }]} art={articleCover(article)}>
+  crumbs={[{ name: "Actualités", href: "/actu/" }, { name: data.title }]} art={articleCover(article)} photo={photo}>
+  {photo && <p class="small muted photo-line">{photo.alt}. Photo : {photo.credit}. {photo.license}{photo.licenseUrl && <> <a href={photo.licenseUrl} rel="nofollow noopener">Source et conditions</a>.</>}</p>}
   <EditorialHead slot="head" kicker={TYPE_LABELS[data.type]} data={data} />
   <Editorial data={data} html={article.rendered?.html}><Content /></Editorial>
 </Base>

@@ -5,6 +5,8 @@ import Base from "../../layouts/Base.astro";
 import { TYPE_LABELS, allArticles, articleHref } from "../../lib/content.ts";
 import { articleCover, ogPath } from "../../lib/cover-specs.ts";
 import { fmtDate } from "../../lib/format.ts";
+import { robots } from "../../lib/data.ts";
+import { contentPhoto } from "../../lib/photos.ts";
 const articles = await allArticles();
 const flashes = articles.filter((a) => a.data.type === "flash").slice(0, 12);
 const others = articles.filter((a) => a.data.type !== "flash");
@@ -24,9 +26,9 @@ const description = "Les actualités de la robotique humanoïde, écrites à par
   {articles.length === 0 && <p class="muted">Aucun article publié pour l'instant.</p>}
   <div class={flashes.length > 0 ? "front" : undefined}>
     {others.length > 0 && (
-      <ul class={flashes.length > 0 ? "grid" : "grid grid-3"} style={flashes.length > 0 ? "grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0" : "margin-top:32px"}>
-        {others.map((a) => (
-          <Tile href={articleHref(a)} title={a.data.title} cover={articleCover(a)} kicker={TYPE_LABELS[a.data.type]} text={a.data.description} meta={fmtDate(a.data.published_at)} level="h2" />
+      <ul class={flashes.length > 0 ? "grid grid-2" : "grid grid-3"} style={flashes.length > 0 ? "margin-top:0" : "margin-top:32px"}>
+        {others.map((a, i) => (
+          <Tile href={articleHref(a)} title={a.data.title} cover={articleCover(a)} photo={contentPhoto(a.data.robots, robots)} kicker={TYPE_LABELS[a.data.type]} text={a.data.description} meta={fmtDate(a.data.published_at)} level="h2" feature={i === 0} />
         ))}
       </ul>
     )}
