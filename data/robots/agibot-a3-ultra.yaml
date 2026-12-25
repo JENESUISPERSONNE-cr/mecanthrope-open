@@ -17,7 +17,12 @@ specs:
   runtime_h: { value: 8, unit: h, fact: f-20261208-aurun1 }
   compute: { value: 700, unit: TOPS, fact: f-20261208-autop1 }
   sdk_open: { value: Development versions offer interfaces for motion customization and system integration, fact: f-20261208-auopn1 }
+deployments:
+  - customer: "Chimelong Group"
+    site: "Chimelong Spaceship Hotel, hall d'accueil"
+    stage: pilote
+    fact: f-20261225-hcrri3
 official_url: https://www.agibot.com/products/A3Ultra
-updated_at: 2026-12-23T07:55:00+01:00
+updated_at: 2026-12-25T07:46:30+01:00
 last_checked_at: 2026-12-21T07:43:00+01:00
 specs_not_verified: [ max_speed_m_s, battery_wh ]

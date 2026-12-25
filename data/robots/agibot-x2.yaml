@@ -49,6 +49,11 @@ deployments:
   - customer: "Smart City Consultancy (Smart City, Milton Keynes, Royaume-Uni)"
     stage: annonce
     fact: f-20261208-x2ukmk
+  - customer: "Chimelong Group"
+    site: "Chimelong Spaceship Park, Hengqin (Zhuhai) : parade quotidienne"
+    units: 33
+    stage: pilote
+    fact: f-20261225-rehxsk
 autonomy_notes:
   - { value: "Omnidirectional navigation and active obstacle avoidance", fact: f-20261208-x2nava }
   - { value: "X2 Neo : autonomous navigation, LiDAR, RGB-D cameras and Secondary Development are not supported", fact: f-20261208-x2neoa }
@@ -57,6 +62,6 @@ autonomy_notes:
   - { value: "optional AGIBOT VR Kit for teleoperation beyond visual line of sight (BVLOS)", fact: f-20261208-x2vrkt }
   - { value: "In ASD stores, X2 hands the interaction over to store staff for promotions, inventory and transactions", fact: f-20261208-x2hdoa }
 official_url: https://www.agibot.com/products/X2
-updated_at: 2026-12-08T15:00:00+01:00
+updated_at: 2026-12-25T07:46:30+01:00
 last_checked_at: 2026-12-21T07:43:00+01:00
-completeness: 0.65
+completeness: 0.69
