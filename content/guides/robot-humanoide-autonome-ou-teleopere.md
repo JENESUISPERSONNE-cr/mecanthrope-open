@@ -2,10 +2,10 @@
 title: "Humanoïdes autonomes ou téléopérés : ce qu'écrivent les constructeurs"
 description: "Ce que les constructeurs d'une partie des humanoïdes de nos fiches écrivent eux-mêmes sur l'autonomie, la commande à distance et le modèle d'IA de leurs robots, modèle par modèle."
 published_at: 2026-12-08
-updated_at: 2026-12-08
+updated_at: 2026-12-29
 robots: [1x-neo, agibot-x2, agile-one, boston-dynamics-atlas, apptronik-apollo-2, noetix-n2, pollen-reachy-2, neura-4ne1-mini, pal-talos, booster-t2, agility-digit-5, deep-robotics-dr02, engineai-t800, figure-03, humanoid-hmnd-01-alpha, limx-oli, mentee-menteebot, tesla-optimus, ubtech-walker-s2, wandercraft-calvin-40, xpeng-iron, fourier-gr-3, galbot-g1, ubtech-walker-s1, unitree-r1, agibot-a3, agibot-x1, astribot-s1, booster-k1, engineai-sa01, engineai-se01, fourier-gr-2, kepler-forerunner-k2, pal-kangaroo, unitree-g1, unitree-h1, unitree-h1-2, unitree-h2, unitree-h2-x]
 companies: [1x, agibot, agile-robots, boston-dynamics, apptronik, noetix, pollen, neura, pal, booster, agility, deep-robotics, engineai, figure-ai, humanoid-uk, limx, mentee, tesla, ubtech, wandercraft, xpeng, fourier, galbot, unitree, astribot, kepler]
-facts: [f-20261208-nx507k, f-20261208-nxq9tm, f-20261208-nxk5yf, f-20261208-nxr98z, f-20261208-x2nava, f-20261208-x2neoa, f-20261208-x2vrkt, f-20261208-x2rmta, f-20261208-x2hdoa, f-20261208-y4h6qg, f-20261208-8qymhi, f-20261208-mchtog, f-20261208-bda041, f-20261208-bda039, f-20261208-1wpk16, f-20261208-jugn33, f-20261208-n2rem1, f-20261208-1ecq02, f-20261208-r2tel1, f-20261208-rwq5s3, f-20261208-tlsw01, f-20261208-t2rmt1, f-20261208-g5r025, f-20261208-dr02u1, f-20261208-dr02u4, f-20261208-t8vl00, f-20261208-t8sa00, f-20261208-t3n8fo, f-20261208-n8e5rv, f-20261208-0rlrrx, f-20261208-ws0l3w, f-20261208-80yuev, f-20261208-ku2wei, f-20261208-mncn01, f-20261208-mnbo01, f-20261208-mnba01, f-20261208-mnbv01, f-20261208-vzssg7, f-20261208-4vk86f, f-20261208-ubs2sw, f-20261208-ubs2ai, f-20261208-wc4005, f-20261208-wc4008, f-20261208-xpe4m3, f-20261208-xf04n4, f-20261208-xpb1k7, f-20261208-4tnvsv, f-20261208-gbg1ai, f-20261208-ubs1ai, f-20261208-r1aim1]
+facts: [f-20261208-nx507k, f-20261229-nx5rj6, f-20261229-nxy8nl, f-20261229-nx4hrc, f-20261208-nxr98z, f-20261208-x2nava, f-20261208-x2neoa, f-20261208-x2vrkt, f-20261208-x2rmta, f-20261208-x2hdoa, f-20261208-y4h6qg, f-20261208-8qymhi, f-20261208-mchtog, f-20261208-bda041, f-20261208-bda039, f-20261208-1wpk16, f-20261208-jugn33, f-20261208-n2rem1, f-20261208-1ecq02, f-20261208-r2tel1, f-20261208-rwq5s3, f-20261208-tlsw01, f-20261208-t2rmt1, f-20261208-g5r025, f-20261208-dr02u1, f-20261208-dr02u4, f-20261208-t8vl00, f-20261208-t8sa00, f-20261208-t3n8fo, f-20261208-n8e5rv, f-20261208-0rlrrx, f-20261208-ws0l3w, f-20261208-80yuev, f-20261208-ku2wei, f-20261208-mncn01, f-20261208-mnbo01, f-20261208-mnba01, f-20261208-mnbv01, f-20261208-vzssg7, f-20261208-4vk86f, f-20261208-ubs2sw, f-20261208-ubs2ai, f-20261208-wc4005, f-20261208-wc4008, f-20261208-xpe4m3, f-20261208-xf04n4, f-20261208-xpb1k7, f-20261208-4tnvsv, f-20261208-gbg1ai, f-20261208-ubs1ai, f-20261208-r1aim1]
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -19,7 +19,7 @@ Les premières sections couvrent des modèles pour lesquels notre base contient 
 
 ## Autonomie et commande à distance décrites ensemble
 
-**[1X NEO](/robots/1x-neo/).** Selon la page produit de [1X](/entreprises/1x/), NEO arrive avec une autonomie de base pour les premiers propriétaires [^f:f-20261208-nx507k]. Pour les tâches que le robot ne connaît pas, la page décrit un mode Expert : « an Expert from 1X can remotely supervise its actions at scheduled times » [^f:f-20261208-nxq9tm]. Elle annonce aussi un pilotage à distance, depuis n'importe où, par application mobile et appareil de réalité virtuelle [^f:f-20261208-nxk5yf]. Le modèle d'IA nommé est Redwood AI, le modèle généraliste de 1X [^f:f-20261208-nxr98z].
+**[1X NEO](/robots/1x-neo/).** Selon la page produit de [1X](/entreprises/1x/), NEO arrive avec une autonomie de base pour les premiers propriétaires [^f:f-20261208-nx507k]. Dans un article du 29 décembre 2026, 1X annonce le retrait du produit, en 2026, du mode Expert, défini comme une opération à distance [^f:f-20261229-nx5rj6]. Dans un autre article du même jour, 1X affirme qu'en décembre 2026 « the full product experience runs entirely autonomously » [^f:f-20261229-nxy8nl]. Cet article précise que la réussite des tâches varie encore selon leur complexité et l'environnement [^f:f-20261229-nx4hrc]. Le modèle d'IA nommé par la page produit est Redwood AI, le modèle généraliste de 1X [^f:f-20261208-nxr98z].
 
 **[AGIBOT X2](/robots/agibot-x2/).** La page produit indique que la navigation omnidirectionnelle et l'évitement actif d'obstacles aident l'X2 à rejoindre ses lieux de tâche [^f:f-20261208-x2nava]. Pour la version X2 Neo, la même page précise que la navigation autonome, le LiDAR, les caméras RGB-D et le développement secondaire ne sont pas pris en charge [^f:f-20261208-x2neoa]. Un kit VR en option doit « let you teleoperate X2 beyond visual line of sight (BVLOS) » [^f:f-20261208-x2vrkt]. Une télécommande figure dans la boîte [^f:f-20261208-x2rmta]. Dans un communiqué du 28 septembre 2026 sur un déploiement en magasins avec ASD, [AGIBOT](/entreprises/agibot/) écrit que l'X2 passe la main au personnel pour les promotions, les stocks ou les transactions [^f:f-20261208-x2hdoa].
 
@@ -51,7 +51,7 @@ Les premières sections couvrent des modèles pour lesquels notre base contient 
 
 **[Figure 03](/robots/figure-03/).** La page produit de [Figure AI](/entreprises/figure-ai/), consultée le 8 décembre 2026, écrit que le robot « takes care of household tasks like laundry, cleaning, and doing dishes, all autonomously » [^f:f-20261208-t3n8fo]. Dans une actualité de Figure AI datée du 30 juin 2026, le modèle d'IA nommé est Helix 02, décrit comme un VLA propriétaire « pixels-to-actions » [^f:f-20261208-n8e5rv].
 
-**[HMND 01 Alpha](/robots/humanoid-hmnd-01-alpha/).** Dans un communiqué du 16 avril 2026, [Humanoid](/entreprises/humanoid-uk/) indique un test réussi en exploitation, sur des tâches logistiques autonomes, à l'usine d'électronique de Siemens à Erlangen (Allemagne) [^f:f-20261208-0rlrrx]. Le communiqué fait état d'« autonomous pick-and-place success rates above 90 percent » [^f:f-20261208-ws0l3w]. La page produit nomme la pile logicielle : « KinetIQ, a proprietary four-layer AI stack built on NVIDIA compute » [^f:f-20261208-80yuev].
+**[HMND 01 Alpha](/robots/humanoid-hmnd-01-alpha/).** Dans un communiqué du 16 avril 2026, [Humanoid](/entreprises/humanoid-uk/) indique un test réussi en exploitation de la variante à roues, sur des tâches logistiques autonomes, à l'usine d'électronique de Siemens à Erlangen (Allemagne) [^f:f-20261208-0rlrrx]. Le communiqué fait état d'« autonomous pick-and-place success rates above 90 percent » [^f:f-20261208-ws0l3w]. La page produit nomme la pile logicielle : « KinetIQ, a proprietary four-layer AI stack built on NVIDIA compute » [^f:f-20261208-80yuev].
 
 **[LimX Oli](/robots/limx-oli/).** Une actualité de [LimX Dynamics](/entreprises/limx/) du 30 septembre 2025 porte le titre « Full-Size Humanoid Oli | Fully Autonomous Tennis Ball Picks Up & Tosses » [^f:f-20261208-ku2wei].
 
@@ -82,7 +82,7 @@ Ce constat porte sur notre base. Il ne veut pas dire que les constructeurs ne pu
 
 ## Ce que nous ne savons pas encore
 
-- La part du travail faite de façon autonome ou à distance, pour chaque robot. Aucun fait de notre base ne la chiffre, y compris pour le mode Expert de NEO et pour Apollo 2.
+- La part du travail faite de façon autonome ou à distance, pour chaque robot. Aucun fait de notre base ne la chiffre, y compris pour NEO et pour Apollo 2.
 - Ce que commandent les télécommandes de l'X2 et du T2.
 - Si l'autonomie annoncée pour Digit 5 et pour les déploiements MenteeBot a été obtenue.
 - Ce que les constructeurs des modèles de la dernière liste disent sur ce point.
@@ -96,6 +96,8 @@ Correction du 08/12/2026 : l'introduction présentait ce guide comme couvrant le
 Correction du 08/12/2026 : le paragraphe sur le Deep Robotics DR02 indiquait que la page produit de Deep Robotics « décrit deux usages » ; cette affirmation, non confirmée à la vérification, est retirée.
 
 Correction du 08/12/2026 : la section « Ce que nous ne savons pas encore » mentionnait « Les conditions des démonstrations d'Oli, de MenteeBot et du T800 » ; cette mention, non confirmée à la vérification, est retirée.
+
+Mise à jour du 29 décembre 2026 : le paragraphe sur 1X NEO indique le retrait du mode Expert annoncé par 1X [^f:f-20261229-nx5rj6] et l'affirmation d'autonomie de 1X, avec sa réserve [^f:f-20261229-nxy8nl] [^f:f-20261229-nx4hrc]. Le paragraphe sur le HMND 01 Alpha précise que le test chez Siemens porte sur la variante à roues [^f:f-20261208-0rlrrx].
 
 ## Sources
 

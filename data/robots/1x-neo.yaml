@@ -61,17 +61,19 @@ prices:
     as_of: "2026-12-08"
     fact: f-20261208-nxkovk
 autonomy_notes:
-  - value: Expert mode, un 1X Expert supervise NEO à distance à des heures planifiées pour les tâches inconnues
-    fact: f-20261208-nxq9tm
+  - value: Le constructeur annonce avoir retiré du produit le mode Expert (pilotage à distance)
+    fact: f-20261229-nx5rj6
+  - value: Le constructeur affirme que l'expérience produit complète fonctionne de façon entièrement autonome en décembre 2026
+    fact: f-20261229-nxy8nl
+  - value: La réussite des tâches varie selon leur complexité et l'environnement, selon le constructeur
+    fact: f-20261229-nx4hrc
   - value: NEO arrive avec une autonomie de base pour les premiers propriétaires
     fact: f-20261208-nx507k
-  - value: Pilotage à distance depuis une application mobile et un casque VR
-    fact: f-20261208-nxk5yf
 official_url: https://www.1x.tech/neo
 images:
   - path: /images/robots/1x-neo.jpg
     license: "Kit presse 1X : reprise autorisée aux médias d'information pour un article sur 1X ou ses produits, hors publicité et usage commercial, avec la mention « Courtesy of 1X ». Conditions lues le 19 décembre 2026."
     credit: Courtesy of 1X
     license_url: https://www.1x.tech/press
-updated_at: 2026-12-08T18:00:00+01:00
-last_checked_at: 2026-12-28T07:42:00+01:00
+updated_at: 2026-12-29T19:53:00+01:00
+last_checked_at: 2026-12-29T19:53:00+01:00

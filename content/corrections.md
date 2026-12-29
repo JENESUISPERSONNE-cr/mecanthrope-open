@@ -13,6 +13,13 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 29 décembre 2026 — Fiche 1X NEO et guide « autonome ou téléopéré » mis à jour
+
+- **Contenus concernés** : fiche du robot 1X NEO et guide « Robot humanoïde : autonome ou téléopéré ? », publiés le 8 décembre 2026.
+- **Ce qui était écrit** : qu'un expert de 1X pouvait superviser NEO à distance (mode Expert), que le propriétaire pouvait piloter NEO à distance, que les livraisons aux États-Unis étaient annoncées à partir de 2026, qu'aucune livraison à un client n'était attestée dans notre base, et que la capacité de production annoncée était « visée, pas atteinte ».
+- **Ce qui est exact** : dans deux pages datées du 29 décembre 2026, 1X annonce le retrait du mode Expert et déclare de premières livraisons, en nombre limité non chiffré, à des proches de l'équipe ayant précommandé ; ces livraisons sont déclarées par le constructeur seul, sans client nommé. Les deux phrases sur le pilotage par le propriétaire et sur les livraisons aux États-Unis sont retirées : leur formulation d'origine n'a pas été reconfirmée, et les textes ne disent rien du pilotage par l'utilisateur. Le jugement « pas atteinte » sur la capacité de production est retiré : un second contrôle ne l'a pas confirmé. Le guide précise aussi que le test du HMND 01 Alpha chez Siemens porte sur la variante à roues.
+- **Source** : pages « 1X Delivery Update » et « 2026 Update » de 1X, datées du 29 décembre 2026 ; contrôle interne du même jour.
+
 ### 23 décembre 2026 — Audit qualité : cinq affirmations fausses corrigées, douze contenus retouchés
 
 L'audit du 23 décembre 2026 a revérifié 20 contenus et 1 213 affirmations. Cinq affirmations publiées étaient fausses ; elles sont corrigées ci-dessous. Des affirmations que l'audit n'a pas pu confirmer ou relire sont retirées. Dans notre base, 21 faits tirés du communiqué de X-Humanoid sur la norme des articulations portaient la date du 26 novembre 2026 au lieu du 25 ; ils sont remplacés.
