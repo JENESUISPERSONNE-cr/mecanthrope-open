@@ -7,6 +7,9 @@ target_use: [ recherche, education ]
 lifecycle: commercialise
 lifecycle_fact: f-20261208-sabtn2
 announced_on: { value: "2024-07-29", fact: f-20261208-saann1 }
+specs:
+  weight_kg: { value: "≈40 (version EDU)", unit: kg, fact: f-20261230-sawgt1 }
+  degrees_of_freedom: { value: "6 par jambe (version EDU)", fact: f-20261230-saleg1 }
 prices:
   - amount: 42000
     currency: CNY
@@ -14,5 +17,5 @@ prices:
     as_of: 2026-12-08
     fact: f-20261208-saprc1
 official_url: https://www.engineai.com.cn/product-sa01.html
-updated_at: 2026-12-08T17:43:00+01:00
-last_checked_at: 2026-12-28T07:42:00+01:00
+updated_at: "2026-12-30T08:11:00+01:00"
+last_checked_at: "2026-12-30T08:11:00+01:00"

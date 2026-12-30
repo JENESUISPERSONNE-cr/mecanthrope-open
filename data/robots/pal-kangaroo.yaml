@@ -9,13 +9,16 @@ lifecycle_fact: f-20261208-kgavl1
 announced_on: { value: "2021", fact: f-20261208-kglnc1 }
 prices:
   - { kind: sur-devis, as_of: "2026-12-08", fact: f-20261208-kgavl1 }
+deployments:
+  - { customer: TU Wien (Technische Universität Wien), site: "Vienne, Autriche", stage: livre, fact: f-20261230-kgcus1 }
 specs:
   height_cm: { value: 160, unit: cm, fact: f-20261208-kgsiz1 }
   weight_kg: { value: "50-65", unit: kg, fact: f-20261208-kgwgt1 }
   degrees_of_freedom: { value: "14-40", fact: f-20261208-kgdof1 }
+  payload_kg: { value: "3 à 7 kg bras tendu, 25 à 30 kg à deux bras, selon les bras", unit: "", fact: f-20261208-kgpl4a }
   battery_wh: { value: 976, unit: Wh, fact: f-20261208-kgbat1 }
   compute: { value: "Control PC: Intel i7, 32GB RAM, 1 TB SSD", fact: f-20261208-kgcmp1 }
   sensors: { value: 4x RGB-D Cameras, fact: f-20261208-kgsen1 }
 official_url: https://pal-robotics.com/robot/kangaroo/
-updated_at: 2026-12-08T18:30:00+01:00
-last_checked_at: 2026-12-28T07:43:00+01:00
+updated_at: "2026-12-30T08:11:00+01:00"
+last_checked_at: "2026-12-30T08:11:00+01:00"

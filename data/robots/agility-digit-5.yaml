@@ -35,10 +35,10 @@ specs:
     fact: f-20261208-g5r012
 europe:
   sold_in_eu:
-    value: "prévu pour « Digit », sans génération nommée dans la source, non encore en vente : « starting with the European Union and United Kingdom »"
-    fact: f-20261208-g5r018
+    value: "prévu, non encore en vente"
+    fact: f-20261230-g5eu01
   ce_marking:
-    value: "attendu, non obtenu : « expected to carry a CE mark »"
+    value: "attendu, non obtenu"
     fact: f-20261208-g5r019
 deployments:
   - customer: GXO Logistics
@@ -49,6 +49,6 @@ autonomy_notes:
   - value: "« will be capable of operating autonomously during normal work » (annoncé, au futur ; pendentif de supervision en recours manuel)"
     fact: f-20261208-g5r025
 official_url: https://www.agilityrobotics.com/solutions/digit-5
-updated_at: "2026-12-08T19:58:00+01:00"
-last_checked_at: "2026-12-08T19:58:00+01:00"
+updated_at: "2026-12-30T08:11:00+01:00"
+last_checked_at: "2026-12-30T08:11:00+01:00"
 completeness: 0.5

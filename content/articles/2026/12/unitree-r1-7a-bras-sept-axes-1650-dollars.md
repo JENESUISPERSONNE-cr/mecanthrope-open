@@ -4,7 +4,7 @@ slug: "unitree-r1-7a-bras-sept-axes-1650-dollars"
 type: actu
 description: "Unitree affiche sur son site le bras robotique R1-7a à partir de 1 650 dollars : sept axes, 5,5 kg, 3 à 5 kg de charge. Un composant, pas un robot humanoïde."
 published_at: 2026-12-24T08:06:00+01:00
-updated_at:
+updated_at: 2026-12-30
 robots: []
 companies: [unitree]
 signal: s-20261224-0002
@@ -31,7 +31,6 @@ facts:
   - f-20261224-raukm5
   - f-20261224-racvp3
   - f-20261224-raf8ku
-  - f-20261224-raadmb
   - f-20261224-ra8zue
   - f-20261224-rafmj4
   - f-20261224-rac5ej
@@ -67,7 +66,7 @@ La version chinoise de la page produit affiche un prix de départ de 9 900 CNY, 
 
 La page du bras sur la boutique officielle affiche aussi 1 650 USD[^f:f-20261224-raps8k]. Elle propose notamment une version standard sans pince[^f:f-20261224-raukm5], un kit avec la pince Dex1-1[^f:f-20261224-racvp3] et un kit avec une main robotique à tendons[^f:f-20261224-raf8ku]. Par défaut, Unitree expédie un bras droit[^f:f-20261224-rac5ej].
 
-Sur la page du bras, la boutique le présente comme prêt à être expédié[^f:f-20261224-raadmb]. Elle annonce une livraison environ 7 à 15 jours après l'expédition[^f:f-20261224-ra8zue]. Selon sa politique d'expédition, le coût du transport est calculé pour chaque commande[^f:f-20261224-rab9th].
+Sur la page du bras, la boutique annonce une livraison environ 7 à 15 jours après l'expédition[^f:f-20261224-ra8zue]. Selon sa politique d'expédition, le coût du transport est calculé pour chaque commande[^f:f-20261224-rab9th].
 
 ## Ce que la page annonce
 
@@ -99,6 +98,8 @@ Pages lues : les pages produit anglaise et chinoise, la page du bras sur la bout
 - Prix en euros, disponibilité propre à l'Europe et marquage CE : non trouvés dans les pages lues.
 - Robots compatibles : non trouvés dans les pages lues. Le nom R1-7a ne prouve aucun lien avec le R1.
 - Couple des articulations : une même ligne du tableau parle de couple en anglais et de plage en radians en chinois[^f:f-20261224-ra8bdn][^f:f-20261224-ra69y8]. Nous ne reprenons pas ces valeurs.
+
+Correction du 30/12/2026 : la phrase qui disait que la boutique présente le bras comme prêt à être expédié est retirée ; l'audit du 30 décembre 2026 ne l'a pas confirmée. Nous n'affirmons rien sur la disponibilité de ce bras.
 
 ## Sources
 

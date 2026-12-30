@@ -1,30 +1,30 @@
 id: livraisons
-updated_at: 2026-12-09
+updated_at: 2026-12-30
 searched:
   - company_id: unitree
     result: chiffres-trouves
-    note: "Lus : prospectus STAR Market du 2026-08-14 (tableaux de production, expéditions, ventes ; pages 1-1-33, 1-1-130, 1-1-141, 1-1-145), page Investor Relations (liste des documents), actualités, page À propos (anglais et chinois), rapport du 3e trimestre 2026 et document de cotation du 2026-08-18 (aucun chiffre d'unités). Seuls les robots humanoïdes sont repris en lignes ; le prospectus donne aussi des chiffres de quadrupèdes, non repris. Boutique et pages produit non relues pour cette extraction."
+    note: "Lus : prospectus STAR Market du 2026-08-14 (tableaux de production, expéditions, ventes ; pages 1-1-33, 1-1-130, 1-1-141, 1-1-145), page Investor Relations (liste des documents), actualités, page À propos (anglais et chinois), rapport du 3e trimestre 2026 et document de cotation du 2026-08-18. Seuls les robots humanoïdes sont repris en lignes ; le prospectus donne aussi des chiffres de quadrupèdes, non repris. Boutique et pages produit non relues pour cette extraction."
   - company_id: figure-ai
     result: chiffres-trouves
-    note: "Lus : liste des actualités et les articles Ramping Figure 03 Production, Introducing Figure 03, F.02 Contributed to the Production of 30,000 Cars at BMW, F.02 Decommission, F.03 Arrives at BMW, Catalyst Brands, Helix 2.5, Index, Series C. Seul chiffre d'unités : plus de 350 Figure 03 (usage interne). Aucune livraison à un client chiffrée. Figure n'a pas publié de document financier lu."
+    note: "Lus : liste des actualités et les articles Ramping Figure 03 Production, Introducing Figure 03, F.02 Contributed to the Production of 30,000 Cars at BMW, F.02 Decommission, F.03 Arrives at BMW, Catalyst Brands, Helix 2.5, Index, Series C. Chiffre repris de ces pages : plus de 350 Figure 03 (usage interne). Aucune livraison à un client chiffrée. Figure n'a pas publié de document financier lu."
   - company_id: wandercraft
     result: chiffres-trouves
-    note: "Lus : liste des actualités, communiqué Calvin-40 du 2026-09-04, SAPA, Renault Group (2025-06-06), Ekso Bionics. Page À propos et page produit Calvin-40 non relues pour cette extraction (chiffre 350 de la frise repris du fait existant f-20261208-wc4017). Aucune livraison de Calvin-40 chiffrée ; ce communiqué donne un nombre de clients, pas d'unités : non repris. Calvin-40 : première livraison de série annoncée pour le S1 2027 (f-20261208-wc4002). Les lignes retenues sont des plans (350 robots) et un parc d'exosquelettes médicaux."
+    note: "Lus : liste des actualités, communiqué Calvin-40 du 2026-09-04, SAPA, Renault Group (2025-06-06), Ekso Bionics. Page À propos et page produit Calvin-40 non relues pour cette extraction (chiffre 350 de la frise repris du fait existant f-20261208-wc4017). Aucune livraison de Calvin-40 chiffrée ; ce communiqué donne un nombre de clients, pas d'unités : non repris. Calvin-40 : première livraison de série annoncée pour le S1 2027 (f-20261208-wc4002). Les lignes retenues sont des plans (350 robots), un parc d'exosquelettes médicaux et une déclaration du dirigeant sur un parc de robots, sans modèle nommé."
   - company_id: agibot
     result: chiffres-trouves
-    note: "Lus : la liste des actualités (14 pages, titres seulement), le texte des communiqués sur les jalons de production (5 000, 10 000, 15 000e), Chimelong, ASD, Omdia 2025, Counterpoint T3 et S1 2026, IDC S1 2026, la frise des jalons de la page À propos ; les autres communiqués n'ont été lus que par leur titre. Pages produit A2 Ultra (anglais, chinois) non relues : lignes reprises des faits existants. Les chiffres de cabinets (Omdia, Counterpoint, IDC) sont lus dans les communiqués d'AGIBOT, pas dans les rapports. Rien d'audité ni de document de cotation lu."
+    note: "Lus : la liste des actualités (titres seulement), le texte des communiqués sur les jalons de production (5 000, 10 000, 15 000e), Chimelong, ASD, Omdia 2025, Counterpoint T3 et S1 2026, IDC S1 2026, la frise des jalons de la page À propos ; les autres communiqués n'ont été lus que par leur titre. Pages produit A2 Ultra (anglais, chinois) non relues : lignes reprises des faits existants. Les chiffres de cabinets (Omdia, Counterpoint, IDC) sont lus dans les communiqués d'AGIBOT, pas dans les rapports. Rien d'audité ni de document de cotation lu."
   - company_id: ubtech
     result: chiffres-trouves
     note: "Lus : liste des annonces HKEX hébergée par UBTECH, annonce des résultats annuels 2025 (2026-03-31), résultats semestriels 2026 (2026-08-28), annonce volontaire du 2025-04-27 (contrat d'approvisionnement, sans nombre d'unités), résultats semestriels 2025, résultats annuels 2024, liste des actualités du site (quatre articles listés, non rouverts : chiffres repris des faits existants) ; communiqué PR Newswire du 2025-11-17 repris des faits existants. Non repris : la capacité de production annualisée (résultats annuels 2025), les ventes 2025 hors humanoïdes full-size et les livraisons de robots logistiques."
   - company_id: xpeng
     result: source-inaccessible
-    note: "Lus sur xpeng.com : la liste des actualités, les huit communiqués de novembre 2026 (dont ceux du 2026-11-25 sur IRON) et la page produit IRON : aucun nombre d'unités (production en série prévue en janvier 2027, f-20261208-xpa3k7). Le site investisseurs https://ir.xiaopeng.com répond 403 (accès refusé, y compris robots.txt) : non lu, non contourné ; HKEXnews et la SEC non consultés."
+    note: "Lus sur xpeng.com : la liste des actualités, des communiqués de novembre 2026 (dont ceux du 2026-11-25 sur IRON) et la page produit IRON : aucun nombre d'unités (production en série prévue en janvier 2027, f-20261208-xpa3k7). Le site investisseurs https://ir.xiaopeng.com répond 403 (accès refusé, y compris robots.txt) : non lu, non contourné ; HKEXnews et la SEC non consultés."
   - company_id: noetix
     result: source-inaccessible
-    note: "Page À propos servie par script : texte non lisible par notre chaîne. Liste des actualités (/api/) et articles (/news/*) interdits par robots.txt : non lus."
+    note: "Liste des actualités (/api/) et articles (/news/*) interdits par robots.txt : non lus."
   - company_id: agility
     result: source-inaccessible
-    note: "Lus : liste des communiqués de agilityrobotics.com (8 communiqués dont résultats commerciaux du 2026-10-26, cotation du 2026-11-05, fusion avec Churchill Capital Corp XI), recherche des nombres d'unités : aucun nombre d'unités livrées ou expédiées (seulement une capacité de conception de l'usine RoboFab, non reprise). Le site investisseurs (HTTP 403) n'a pas été lu et les dépôts SEC n'ont pas été consultés (collecte scriptée en attente d'une décision humaine). Seul chiffre : environ 150 expéditions en 2025 selon le prospectus d'Unitree."
+    note: "Lus : liste des communiqués de agilityrobotics.com (8 communiqués dont résultats commerciaux du 2026-10-26, cotation du 2026-11-05, fusion avec Churchill Capital Corp XI), recherche des nombres d'unités : aucun nombre d'unités livrées ou expédiées (seulement une capacité de conception de l'usine RoboFab, non reprise). Le site investisseurs (HTTP 403) n'a pas été lu."
 rows:
   - company_id: "unitree"
     period: "2025"
@@ -187,7 +187,17 @@ rows:
     unit: "exosquelettes"
     scope: "exosquelettes médicaux Atalante « operating in hospitals across four continents » (pas Calvin-40, pas un humanoïde industriel)"
     fact: "f-20261208-wcatrl"
-    note: "Hors périmètre humanoïde industriel ; ligne conservée car c'est le seul parc d'unités publié par Wandercraft. Chiffre « 100 » sans « over » dans cette phrase."
+    note: "Hors périmètre humanoïde industriel ; une déclaration du dirigeant de Wandercraft sur un parc de robots figure sur une ligne distincte du tableau. Chiffre « 100 » sans « over » dans cette phrase."
+  - company_id: "wandercraft"
+    period: "2025-11-12"
+    measure: "deploiements"
+    nature: "declaration-dirigeant"
+    qualifier: "plus-de"
+    value: 100
+    unit: "robots"
+    scope: "« over 100 robots in the field », propos du CEO dans le communiqué Sapa ; modèle, clients et lieux non précisés"
+    fact: "f-20261230-wcrbf1"
+    note: "Pas un chiffre de Calvin-40 : la phrase ne nomme aucun modèle. Ne pas additionner avec la ligne des 100 exosquelettes Atalante : la source ne dit pas s'il s'agit du même parc."
   - company_id: "agibot"
     period: "cumul au 2025-12-08"
     measure: "production"

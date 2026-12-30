@@ -2,7 +2,7 @@
 title: "Humanoïdes en usine et ailleurs : les déploiements nommés"
 description: "Des déploiements de robots humanoïdes chez des organisations ou dans des lieux nommés : constructeur, modèle, lieu, stade attesté par la source, unités, date et nature du document. Puis les volumes revendiqués sans client nommé."
 published_at: 2026-12-08
-updated_at: 2026-12-23
+updated_at: 2026-12-30
 robots: [agibot-x2, agility-digit-5, boston-dynamics-atlas, engineai-t800, figure-03, humanoid-hmnd-01-alpha, pollen-reachy-2, ubtech-walker-s1, ubtech-walker-s2, wandercraft-calvin-40, xpeng-iron, galbot-g1]
 companies: [agibot, agility, apptronik, boston-dynamics, engineai, figure-ai, humanoid-uk, pollen, ubtech, wandercraft, xpeng, unitree, galbot, booster]
 facts: [f-20261208-x2asda, f-20261208-x2pkub, f-20261208-x2cdua, f-20261208-agchsu, f-20261208-g5c013, f-20261208-g5r026, f-20261208-zj8q7d, f-20261208-2f31iu, f-20261208-efigpo, f-20261208-bda001, f-20261208-bda036, f-20261208-bda004, f-20261208-bda005, f-20261208-bda007, f-20261208-bda008, f-20261208-t8lx00, f-20261208-t8lt00, f-20261208-t8fa00, f-20261208-t8vd00, f-20261208-m5d9je, f-20261208-w8c2rx, f-20261208-t2u6ci, f-20261208-rg09cr, f-20261208-0rlrrx, f-20261208-6meckw, f-20261208-r2cus3, f-20261208-r2cus4, f-20261208-ubs1by, f-20261208-ubs1zk, f-20261208-ubs1lk, f-20261208-ubs1fx, f-20261208-ubs2ro, f-20261208-ubs2h3, f-20261208-ubs2h1, f-20261208-ubs2h2, f-20261208-wc4018, f-20261208-wc4016, f-20261208-wc4017, f-20261208-wcrngi, f-20261208-wc4011, f-20261208-xf08n4, f-20261208-xf07n4, f-20261208-xf06n4, f-20261208-unprqs, f-20261208-unshpm, f-20261208-unsaw3, f-20261208-ub25xk, f-20261208-ub26ob, f-20261208-ubcode, f-20261208-ubs2p2, f-20261208-a2cprd, f-20261208-h3d4qm, f-20261208-bstdl2, f-20261208-gbg1d1, f-20261208-gbg1d2, f-20261208-gbg1sc]
@@ -19,7 +19,7 @@ Cette page présente des déploiements de robots humanoïdes chez des organisati
 
 **[AGIBOT](/entreprises/agibot/), [X2](/robots/agibot-x2/).** Le communiqué d'AGIBOT du 28 septembre 2026 annonce un déploiement : « to deploy 100 AGIBOT X2 humanoid robots across 100 retail stores in China » [^f:f-20261208-x2asda]. Une actualité du site chinois d'AGIBOT, datée du 22 octobre 2026, décrit un X2 qui reçoit le public à l'hôpital du peuple de l'université de Pékin (北京大学人民医院) [^f:f-20261208-x2pkub]. Une autre, du même jour, fait état de trois X2 dans le quartier de Kuanzhai Xiangzi, à Chengdu [^f:f-20261208-x2cdua]. Dans ces deux cas, le service est décrit par le seul constructeur. Le communiqué d'AGIBOT et de Chimelong du 24 septembre 2026 cite plus de 300 robots intégrés aux activités de divertissement, d'éducation et d'accueil, sans préciser les modèles [^f:f-20261208-agchsu].
 
-**[Agility Robotics](/entreprises/agility/), Digit.** Selon le communiqué d'Agility et de GXO du 26 octobre 2026, les deux sociétés ont signé en juin 2024 un accord pluriannuel de type Robots-as-a-Service [^f:f-20261208-g5c013]. Pour le [Digit 5](/robots/agility-digit-5/), le communiqué annonce que le déploiement chez GXO « will migrate to Digit 5 when it becomes commercially available » [^f:f-20261208-g5r026]. Stade : annoncé.
+**[Agility Robotics](/entreprises/agility/), Digit.** Selon le communiqué d'Agility et de GXO du 26 octobre 2026, les deux sociétés ont signé en juin 2024 un accord pluriannuel de type Robots-as-a-Service [^f:f-20261208-g5c013].
 
 **[Apptronik](/entreprises/apptronik/), Apollo.** Selon le communiqué d'Apptronik et de GXO du 12 novembre 2026, Apptronik a achevé un pilote avec GXO aux États-Unis, centré sur le prélèvement autonome de petits biens de consommation [^f:f-20261208-zj8q7d]. Les deux sociétés signent une lettre d'intention pour étendre les essais [^f:f-20261208-2f31iu] et envisagent jusqu'à 1 000 robots Apollo sur quatre ans [^f:f-20261208-efigpo] : une intention, pas une commande. Ce communiqué nomme Apollo sans version.
 
@@ -77,6 +77,8 @@ Correction du 23/12/2026 : l'introduction écrivait que cette page « recense le
 Correction du 23/12/2026 : pour Agility, la phrase « Le texte nomme Digit sans génération : l'accord vaut pour la gamme, pas pour le Digit 5 » est retirée. Elle était inexacte : le communiqué du 26 octobre 2026 nomme le Digit 5 pour la suite du déploiement chez GXO [^f:f-20261208-g5r026].
 
 Correction du 23/12/2026 : pour les AGIBOT X2 chez ASD, les mots « son intention » et « Stade : annoncé » sont retirés ; l'audit du 23 décembre 2026 ne les a pas confirmés. Dans la correction du 08/12/2026 sur Hitachi, les mots « la source ne lie pas Hitachi (China) Ltd. aux tests » sont retirés pour la même raison[^f:f-20261208-ubs2h3].
+
+Correction du 30/12/2026 : pour Agility, la phrase sur le passage du déploiement chez GXO au Digit 5, et la mention « Stade : annoncé » qui la suivait, sont retirées. Placée après l'accord de juin 2024 [^f:f-20261208-g5c013], elle se lisait comme visant le déploiement déjà en place ; l'audit du 30 décembre 2026 n'a pas confirmé cette lecture.
 
 ## Sources
 

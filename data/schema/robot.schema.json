@@ -109,7 +109,7 @@
           "customer": { "type": "string" },
           "site": { "type": "string" },
           "units": { "type": "number" },
-          "stage": { "enum": ["annonce", "pilote", "production"] },
+          "stage": { "enum": ["annonce", "pilote", "production", "livre"] },
           "fact": { "type": "string" }
         }
       }

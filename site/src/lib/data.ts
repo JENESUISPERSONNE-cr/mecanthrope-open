@@ -212,7 +212,7 @@ export const LABELS = {
     "introduction-en-cours": "introduction en bourse en cours",
     "filiale-de-cotee": "filiale d'une société cotée",
   },
-  stage: { annonce: "annonce", pilote: "pilote", production: "production" },
+  stage: { annonce: "annonce", pilote: "pilote", production: "production", livre: "robot remis, selon le constructeur" },
   metric: {
     "chiffre-affaires": "chiffre d'affaires",
     "resultat-net": "résultat net",

@@ -1,12 +1,12 @@
 id: financement
-updated_at: 2026-12-09
+updated_at: 2026-12-30
 searched:
   - company_id: figure-ai
     result: chiffres-trouves
     note: "Pages lues : figure.ai/news (liste), /news/series-c, /news/figure-announces-strategic-partnership-with-brookfield, /news/figure-and-nscale-sign-strategic-partnership, /news/notice-regarding-unauthorized-attempts-to-sell-figure-stock. Seule la série C (2025-09-16) y figure avec un montant et une valorisation. La liste des actualités est paginée et n'a pas été lue en entier : les tours antérieurs ne sont pas collectés."
   - company_id: wandercraft
     result: chiffres-trouves
-    note: "Pages lues : wandercraft.eu/news (liste), /articles/renault-group-finalises-a-strategic-partnership-with-wandercraft, /articles/medical-robotics-company-wandercraft-receives-eu25-million-in-financing-from-eib-..., /about-us (frise). Ces pages ne donnent ni le montant de la participation de Renault ni celui de la série D."
+    note: "Pages lues : wandercraft.eu/news (liste), /articles/renault-group-finalises-a-strategic-partnership-with-wandercraft, /articles/medical-robotics-company-wandercraft-receives-eu25-million-in-financing-from-eib-..., /about-us (frise). Relu le 2026-12-30 : liste des actualités et tous les articles du plan du site en version principale. Ces pages ne donnent ni le montant de la participation de Renault ni celui de la série D. Communiqué de la série D sur globenewswire.com : accès refusé (403), non lu."
   - company_id: ubtech
     result: chiffres-trouves
     note: "Pages lues : ubtrobot.com/en/about/company-profile (cotation), /en/about/news, /en/investor-relations et quatre annonces PDF de placement d'actions H hébergées sur le site UBTECH (2024-08-08, 2024-10-29, 2025-02-24, 2025-12-02). Un placement antérieur dit « Third Placing », mentionné dans l'annonce du 2025-02-24, n'est pas daté par la source lue : non repris. Annonces du 2025-02-20 et du 2025-11-25, offre initiale de décembre 2023 : non extraites. HKEXnews non ouvert."
@@ -60,7 +60,7 @@ rows:
     value_text: "non collecté"
     scope: "Series D round mentionnée dans la frise de la page About us ; cette page ne donne ni montant, ni investisseurs, ni date"
     fact: f-20261208-wcsrd1
-    note: "Année de la frise, pas date d'annonce. La frise associe la série D à l'entrée Renault Group ; le communiqué de Renault ne parle pas de série D."
+    note: "Année de la frise, pas date d'annonce. La frise associe la série D à l'entrée Renault Group ; le communiqué de Renault ne parle pas de série D. Montant non vérifié : le communiqué d'origine n'a pas pu être lu (globenewswire.com, 403)."
   - company_id: ubtech
     period: "2023-12-29"
     measure: cotation

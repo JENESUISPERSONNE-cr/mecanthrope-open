@@ -2,10 +2,10 @@
 title: "Robots humanoïdes : la filière française et européenne"
 description: "Les constructeurs de nos fiches qu'un fait de siège ou de nationalité situe en Europe, au Royaume-Uni ou en Israël : modèles, classement, prix publiés, clients nommés, financements. Puis ce que les autres constructeurs annoncent pour l'Europe."
 published_at: 2026-12-08
-updated_at: 2026-12-08
+updated_at: 2026-12-30
 robots: [wandercraft-calvin-40, pollen-reachy-2, neura-4ne1, neura-4ne1-mini, agile-one, pal-kangaroo, pal-talos, humanoid-hmnd-01-alpha, mentee-menteebot, agility-digit-5, agibot-x2, agibot-a3, ubtech-walker-s2, xpeng-iron, booster-k1]
 companies: [wandercraft, pollen, neura, agile-robots, pal, humanoid-uk, mentee, agility, agibot, ubtech, xpeng, booster]
-facts: [f-20261208-wc4104, f-20261208-wc4016, f-20261208-wc4018, f-20261208-wc4011, f-20261208-wc4009, f-20261208-wc4002, f-20261208-wc4003, f-20261208-wceib1, f-20261208-wc4102, f-20261208-wcsrd1, f-20261208-plhq01, f-20261208-plhf01, f-20261208-r2avl2, f-20261208-r2qte3, f-20261208-r2qte2, f-20261208-r2prc1, f-20261208-r2off1, f-20261208-r2cus3, f-20261208-r2cus4, f-20261208-plsd01, f-20261208-ncohq1, f-20261208-n4res1, f-20261208-n4fee1, f-20261208-n4prc1, f-20261208-n4exp1, f-20261208-n4gym1, f-20261208-gxrt0e, f-20261208-u6kvb9, f-20261208-g845iz, f-20261208-cle8c5, f-20261208-clikg8, f-20261208-rwsxy8, f-20261208-8sjcbs, f-20261208-dly3w6, f-20261208-iwf9xu, f-20261208-p4lzt0, f-20261208-9k2nec, f-20261208-gncx8q, f-20261208-pahq01, f-20261208-kgavl1, f-20261208-kglnc1, f-20261208-tlavl1, f-20261208-tlmkt1, f-20261208-40yf5v, f-20261208-7y8td6, f-20261208-rg09cr, f-20261208-0rlrrx, f-20261208-6meckw, f-20261208-ckmp08, f-20261208-phe7dh, f-20261208-ynxsnr, f-20261208-e9inkp, f-20261208-ki1ds5, f-20261208-da1zwo, f-20261208-aaajxc, f-20261208-mncc01, f-20261208-mncb01, f-20261208-mnco01, f-20261208-mncp01, f-20261208-mnbv01, f-20261208-g5r018, f-20261208-g5r019, f-20261208-x2mina, f-20261208-x2tuva, f-20261208-x2ukmk, f-20261208-ubcodi, f-20261208-ubs2ro, f-20261208-xf13n4, f-20261208-k1cus1]
+facts: [f-20261208-wc4104, f-20261208-wc4016, f-20261208-wc4018, f-20261208-wc4011, f-20261208-wc4009, f-20261208-wc4002, f-20261208-wc4003, f-20261208-wceib1, f-20261208-wc4102, f-20261208-wcsrd1, f-20261208-plhq01, f-20261208-plhf01, f-20261208-r2avl2, f-20261208-r2qte3, f-20261208-r2qte2, f-20261208-r2prc1, f-20261208-r2off1, f-20261208-r2cus3, f-20261208-r2cus4, f-20261208-plsd01, f-20261208-ncohq1, f-20261208-n4res1, f-20261208-n4fee1, f-20261208-n4prc1, f-20261208-n4exp1, f-20261208-n4gym1, f-20261208-gxrt0e, f-20261208-u6kvb9, f-20261208-g845iz, f-20261208-cle8c5, f-20261208-clikg8, f-20261208-rwsxy8, f-20261208-8sjcbs, f-20261208-dly3w6, f-20261208-iwf9xu, f-20261208-p4lzt0, f-20261208-9k2nec, f-20261208-gncx8q, f-20261208-pahq01, f-20261208-kgavl1, f-20261208-kglnc1, f-20261208-tlavl1, f-20261208-tlmkt1, f-20261230-kgcus1, f-20261230-tlcus1, f-20261230-tlcus2, f-20261230-tlcus3, f-20261208-40yf5v, f-20261208-7y8td6, f-20261208-rg09cr, f-20261208-0rlrrx, f-20261208-6meckw, f-20261208-ckmp08, f-20261208-phe7dh, f-20261208-ynxsnr, f-20261208-e9inkp, f-20261208-ki1ds5, f-20261208-da1zwo, f-20261208-aaajxc, f-20261208-mncc01, f-20261208-mncb01, f-20261208-mnco01, f-20261208-mncp01, f-20261208-mnbv01, f-20261208-g5r018, f-20261208-g5r019, f-20261208-x2mina, f-20261208-x2tuva, f-20261208-x2ukmk, f-20261208-ubcodi, f-20261208-ubs2ro, f-20261208-xf13n4, f-20261208-k1cus1]
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -39,7 +39,7 @@ Wandercraft décrit un « dual headquarters » à Paris et à New York [^f:f-202
 
 Clients nommés : la même page présente Renault Group comme premier client [^f:f-20261208-wc4018]. Un communiqué du 12 novembre 2025 annonce un partenariat de déploiement avec Sapa, équipementier automobile italien [^f:f-20261208-wc4011]. Un communiqué du 4 septembre 2026 annonce 12 clients pour le Calvin-40 [^f:f-20261208-wc4009] ; notre base n'en nomme pas d'autres. Première livraison de série annoncée au premier semestre 2027 [^f:f-20261208-wc4002].
 
-Financements : Wandercraft annonce en avril 2024 un prêt de 25 millions d'euros de la Banque européenne d'investissement [^f:f-20261208-wceib1]. Un communiqué du 6 juin 2025 annonce la finalisation d'une participation minoritaire de Renault Group, montant non communiqué [^f:f-20261208-wc4102]. La page À propos mentionne une série D en 2025, sans montant [^f:f-20261208-wcsrd1].
+Financements : Wandercraft annonce en avril 2024 un prêt de 25 millions d'euros de la Banque européenne d'investissement [^f:f-20261208-wceib1]. Un communiqué du 6 juin 2025 annonce la finalisation d'une participation minoritaire de Renault Group, montant non vérifié [^f:f-20261208-wc4102]. La page À propos mentionne une série D en 2025, montant non vérifié [^f:f-20261208-wcsrd1].
 
 ## Pollen Robotics : le Reachy 2
 
@@ -67,7 +67,9 @@ Financement : dans un communiqué de novembre 2026, Agile Robots annonce une sé
 
 PAL Robotics indique avoir son siège à Barcelone et des bureaux à Toulouse et à Bari [^f:f-20261208-pahq01]. Selon sa frise, KANGAROO est lancé en 2021 [^f:f-20261208-kglnc1] et TALOS est entré sur le marché en 2017 [^f:f-20261208-tlmkt1].
 
-Les deux pages produit proposent « Request a quote » [^f:f-20261208-kgavl1] [^f:f-20261208-tlavl1]. Nous classons donc les deux robots « commercialisés » au sens de notre grille, sur devis. Ni prix chiffré, ni client nommé, ni financement dans notre base.
+Les deux pages produit proposent « Request a quote » [^f:f-20261208-kgavl1] [^f:f-20261208-tlavl1]. Nous classons donc les deux robots « commercialisés » au sens de notre grille, sur devis. Ni prix chiffré ni financement dans notre base.
+
+Clients nommés : selon un billet de PAL du 9 août 2024, la TU Wien est la première organisation à recevoir le robot KANGAROO [^f:f-20261230-kgcus1]. Pour TALOS, une actualité de PAL du 15 juin 2026 cite une collaboration avec le LAAS-CNRS sur la fabrication et la livraison du robot [^f:f-20261230-tlcus1]. Des billets de PAL annoncent aussi l'arrivée de TALOS dans une équipe de l'University of Waterloo [^f:f-20261230-tlcus2] et de l'University of Edinburgh [^f:f-20261230-tlcus3] ; ils parlent d'une arrivée, pas d'un achat.
 
 ## Hors de l'Union européenne : Humanoid et Mentee Robotics
 
@@ -93,9 +95,9 @@ La base n'atteste pas le siège de ces constructeurs en Europe. Seuls leurs fait
 
 - Aucun modèle de ce guide n'a, dans notre base, de marquage CE ou de conformité européenne attestés par un document officiel, ni de prix toutes taxes comprises livré en France.
 - L'adresse du siège de Mentee Robotics : la base atteste sa nationalité, pas son adresse.
-- Wandercraft : les montants de la participation de Renault Group et de la série D, les autres clients du Calvin-40, le nombre d'unités en service à Douai.
+- Wandercraft : les autres clients du Calvin-40, le nombre d'unités en service à Douai.
 - NEURA : le prix de la 4NE1 Gen 4.
-- PAL Robotics : le montant des devis et les clients de KANGAROO et TALOS.
+- PAL Robotics : le montant des devis de KANGAROO et TALOS.
 - Pollen : la validité actuelle du prix de 70 000 USD [^f:f-20261208-r2prc1].
 - Humanoid : le modèle couvert par l'accord avec Schaeffler.
 
@@ -110,6 +112,10 @@ Correction du 08/12/2026 : la section Pollen présentait Cornell University et C
 Correction du 08/12/2026 : à la première publication, la section Agile Robots attribuait le propos du communiqué du 29 septembre 2026 à l'Agile ONE seul [^f:f-20261208-dly3w6]. La phrase du communiqué vise plusieurs produits, dont l'Agile ONE [^f:f-20261208-dly3w6]. La section a été corrigée lors du premier réexamen du 8 décembre 2026, sans que la correction soit signalée ; cette ligne la signale.
 
 Correction du 08/12/2026 : la liste « Ce que nous ne savons pas encore » présentait comme inconnu le pays du siège de Wandercraft et d'Agile Robots ; cette mention n'a pas été confirmée à la vérification, et la ligne est retirée.
+
+Correction du 30/12/2026 : pour Wandercraft, le guide présentait comme inconnus le montant de la série D et comme « non communiqué » celui de la participation de Renault Group. L'audit du 30 décembre 2026 n'a pas pu ouvrir les documents d'origine : ces montants sont désormais dits « non vérifiés », et ils sortent de la liste « Ce que nous ne savons pas encore ».
+
+Correction du 30/12/2026 : le guide présentait comme inconnus les clients de KANGAROO et de TALOS. C'était inexact : PAL nomme la TU Wien pour KANGAROO [^f:f-20261230-kgcus1] et le LAAS-CNRS pour TALOS [^f:f-20261230-tlcus1].
 
 ## Sources
 

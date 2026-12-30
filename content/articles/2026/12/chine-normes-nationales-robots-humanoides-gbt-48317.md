@@ -4,7 +4,7 @@ slug: "chine-normes-nationales-robots-humanoides-gbt-48317"
 type: actu
 description: "Publiées le 28 septembre 2026, six normes nationales recommandées sur les humanoïdes s'appliqueront en Chine le 1er avril 2027, selon le registre officiel."
 published_at: 2026-12-22T13:57:00+01:00
-updated_at:
+updated_at: 2026-12-30
 robots: []
 companies: []
 signal: s-20261222-0002
@@ -75,12 +75,12 @@ facts:
   - f-20261222-vqrtnh
   - f-20261222-0r8qzx
   - f-20261222-ys6s3n
-  - f-20261223-rgxpp6
-  - f-20261223-rg3po7
-  - f-20261223-rgmx5g
-  - f-20261223-rg1cib
-  - f-20261223-rgmqfg
-  - f-20261222-rgpd25
+  - f-20261230-rgxpp6
+  - f-20261230-rg3po7
+  - f-20261230-rgmx5g
+  - f-20261230-rg1cib
+  - f-20261230-rgmqfg
+  - f-20261230-rgpd23
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -121,7 +121,7 @@ DOBOT, dans une actualité du 27 octobre 2026, parle d'un premier lot de six nor
 
 ## Le contexte
 
-Ces textes sont distincts de la norme sur les articulations intégrées [annoncée par X-Humanoid dans un communiqué du 25 novembre 2026](/actu/2026/12/x-humanoid-norme-articulations-integrees/)[^f:f-20261222-rgpd25], dont l'entreprise dit aussi avoir mené la rédaction[^f:f-20261223-rgmx5g][^f:f-20261223-rg1cib]. Celle-ci fait partie de cinq normes sectorielles, et non nationales[^f:f-20261223-rgxpp6][^f:f-20261223-rgmqfg]. Selon X-Humanoid, elles relèvent d'un comité du ministère chinois de l'Industrie et des Technologies de l'information[^f:f-20261223-rg3po7].
+Ces textes sont distincts de la norme sur les articulations intégrées [annoncée par X-Humanoid dans un communiqué du 23 novembre 2026](/actu/2026/12/x-humanoid-norme-articulations-integrees/)[^f:f-20261230-rgpd23], dont l'entreprise dit aussi avoir mené la rédaction[^f:f-20261230-rgmx5g][^f:f-20261230-rg1cib]. Celle-ci fait partie de cinq normes sectorielles, et non nationales[^f:f-20261230-rgxpp6][^f:f-20261230-rgmqfg]. Selon X-Humanoid, elles relèvent d'un comité du ministère chinois de l'Industrie et des Technologies de l'information[^f:f-20261230-rg3po7].
 
 Une page de la SAC datée du 23 octobre 2026 annonce un lot de 515 documents, tous secteurs confondus[^f:f-20261222-csd5to]. Il comprend 16 normes nationales sur des sujets comme l'intelligence artificielle, les robots humanoïdes et les robots en environnement industriel[^f:f-20261222-od0a4y]. La page ne cite aucun numéro de norme et ne précise pas combien concernent les humanoïdes.
 
@@ -130,6 +130,8 @@ Une page de la SAC datée du 23 octobre 2026 annonce un lot de 515 documents, to
 - **Le contenu détaillé.** Le texte intégral des six normes n'a pas été lu. Leurs exigences chiffrées et leurs méthodes d'essai ne sont donc pas décrites ici.
 - **L'organisme gestionnaire.** Le registre indique la Fédération chinoise de l'industrie des machines[^f:f-20261222-h69jrt][^f:f-20261222-jhg1ta][^f:f-20261222-72bkc5][^f:f-20261222-59pew6][^f:f-20261222-08yn14][^f:f-20261222-pe9w35]. La page de Pékin nomme, pour la série GB/T 48317, le comité technique national de normalisation des robots[^f:f-20261222-ofgb7e]. Les pages lues n'expliquent pas cet écart.
 - **Les effets pratiques.** Une éventuelle certification, des sanctions ou un effet en Europe : non trouvés dans les pages lues.
+
+Mise à jour du 30/12/2026 : la page de X-Humanoid sur la norme des articulations intégrées a changé d'adresse. Elle affiche maintenant le 23 novembre 2026 comme date de publication, alors qu'elle affichait le 25 novembre 2026 à notre lecture du 22 décembre 2026[^f:f-20261230-rgpd23]. Nous ne savons pas expliquer cet écart. L'article suit la date affichée aujourd'hui.
 
 ## Sources
 

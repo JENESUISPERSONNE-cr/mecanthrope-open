@@ -45,8 +45,8 @@ facts:
   - f-20261218-mvbwch
   - f-20261218-2ytwur
   - f-20261218-jgdl3r
-  - f-20261223-rgmx5g
-  - f-20261223-rgxpp6
+  - f-20261230-rgmx5g
+  - f-20261230-rgxpp6
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -83,7 +83,7 @@ La page nomme des auteurs extérieurs pour plusieurs de ces benchmarks. Elle att
 
 La page dit Pelican-Sim 2.0 déjà open source[^f:f-20261218-4mw5mf] et renvoie vers un dépôt GitHub[^f:f-20261218-0vo69w].
 
-Dans un précédent communiqué, l'entreprise affirmait avoir mené la rédaction d'une norme sectorielle chinoise sur les articulations intégrées des humanoïdes[^f:f-20261223-rgmx5g][^f:f-20261223-rgxpp6].
+Dans un précédent communiqué, l'entreprise affirmait avoir mené la rédaction d'une norme sectorielle chinoise sur les articulations intégrées des humanoïdes[^f:f-20261230-rgmx5g][^f:f-20261230-rgxpp6].
 
 ## Ce qu'on ne sait pas encore
 
