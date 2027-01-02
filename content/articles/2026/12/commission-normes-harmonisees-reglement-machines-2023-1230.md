@@ -4,7 +4,7 @@ slug: "commission-normes-harmonisees-reglement-machines-2023-1230"
 type: actu
 description: "La Commission annonce une décision du 16 décembre 2026 sur environ 800 normes harmonisées du règlement machines, attendue au Journal officiel le 31 décembre."
 published_at: 2026-12-21T20:02:00+01:00
-updated_at:
+updated_at: 2027-01-02T13:40:00+01:00
 robots: []
 companies: []
 signal: s-20261221-0002
@@ -50,7 +50,11 @@ facts:
   - f-20261212-yf16un
   - f-20261212-g0dp6b
   - f-20261212-4wpkcg
-  - f-20261221-5invyw
+  - f-20261231-d28001
+  - f-20261231-d28003
+  - f-20261231-d28004
+  - f-20261231-d28005
+  - f-20261231-d28010
 sensitive: false
 sensitive_reasons: []
 affiliate: false
@@ -82,7 +86,7 @@ Sur sa page « Machinery (MR) », la Commission présente la décision comme un 
 
 La liste contient aussi des normes voisines : EN ISO 13849-1:2023, *Safety of machinery – Safety-related parts of control systems – Part 1: General principles for design (ISO 13849-1:2023)*[^f:f-20261221-4w9vso][^f:f-20261221-pitwqe] ; EN ISO 3691-4:2023, *Industrial trucks – Safety requirements and verification – Part 4: Driverless industrial trucks and their systems*[^f:f-20261221-pu80ut][^f:f-20261221-r94y29] ; EN 50742:2026[^f:f-20261221-zfv3rj].
 
-Ces entrées comportent des restrictions. Pour les quatre versions d'EN ISO 10218, pour EN ISO 13482:2014 et pour EN ISO 3691-4:2023, la liste indique que la norme ne confère pas de présomption de conformité avec le point 1.1.9 de l'annexe III du règlement (protection contre la corruption), ni avec le deuxième alinéa, point (f), du point 1.2.1 et ses exigences sur les systèmes de commande auto-évolutifs[^f:f-20261221-0ec98n][^f:f-20261221-ut66m3][^f:f-20261221-jxj5mk][^f:f-20261221-d48x3o][^f:f-20261221-dt8r0f][^f:f-20261221-v0simx]. Pour EN ISO 13849-1:2023, la restriction vise notamment le point 1.2.1 et le point 3.3, sur les systèmes de commande des machines mobiles autonomes[^f:f-20261221-7zznd6]. Pour EN ISO 13849-1:2023, EN ISO 3691-4:2023 et les versions 2011 d'EN ISO 10218, la liste écarte aussi les principes généraux sur les risques liés au comportement auto-évolutif des machines conçues pour fonctionner avec différents niveaux d'autonomie[^f:f-20261221-usrt8r][^f:f-20261221-kko16a][^f:f-20261221-ysvqn0][^f:f-20261221-fx5m2d].
+Pour les quatre versions d'EN ISO 10218, pour EN ISO 13482:2014 et pour EN ISO 3691-4:2023, la liste indique que la norme ne confère pas de présomption de conformité avec le point 1.1.9 de l'annexe III du règlement (protection contre la corruption), ni avec le deuxième alinéa, point (f), du point 1.2.1 et ses exigences sur les systèmes de commande auto-évolutifs[^f:f-20261221-0ec98n][^f:f-20261221-ut66m3][^f:f-20261221-jxj5mk][^f:f-20261221-d48x3o][^f:f-20261221-dt8r0f][^f:f-20261221-v0simx]. Pour EN ISO 13849-1:2023, la restriction vise notamment le point 1.2.1 et le point 3.3, sur les systèmes de commande des machines mobiles autonomes[^f:f-20261221-7zznd6]. Pour EN ISO 13849-1:2023, EN ISO 3691-4:2023 et les versions 2011 d'EN ISO 10218, la liste écarte aussi les principes généraux sur les risques liés au comportement auto-évolutif des machines conçues pour fonctionner avec différents niveaux d'autonomie[^f:f-20261221-usrt8r][^f:f-20261221-kko16a][^f:f-20261221-ysvqn0][^f:f-20261221-fx5m2d].
 
 ## Le contexte
 
@@ -92,11 +96,13 @@ Dans un billet du 11 décembre 2026, CEN-CENELEC avait présenté EN 50742:2026,
 
 ## Ce qu'on ne sait pas encore
 
-- Le contenu définitif : le texte publié au Journal officiel n'est pas encore disponible.
-- La référence de citation : la liste préliminaire indique OJ L, 2026/2813, 31.12.2026[^f:f-20261221-5invyw], à confirmer à la publication au Journal officiel.
 - Le nombre exact de normes : la Commission donne un ordre de grandeur.
 - Les exigences couvertes par l'entrée EN 50742:2026[^f:f-20261221-zfv3rj] : non relevées.
 - Les robots humanoïdes : aucun des faits relevés dans la liste ne les mentionne.
+
+Mise à jour du 02/01/2027 : la décision d'exécution (UE) 2026/2813 a été publiée au Journal officiel de l'Union européenne le 31 décembre 2026[^f:f-20261231-d28001][^f:f-20261231-d28004], sous la référence JO L, 2026/2813, 31.12.2026[^f:f-20261231-d28005]. Elle a été adoptée le 16 décembre 2026[^f:f-20261231-d28003]. Elle entre en vigueur le jour de sa publication[^f:f-20261231-d28010]. Le contenu du texte officiel est décrit dans [notre article sur ce texte](/actu/2026/12/ue-decision-2026-2813-normes-harmonisees-reglement-machines/).
+
+Correction du 02/01/2027 : la phrase « Ces entrées comportent des restrictions » est retirée. Elle était inexacte : elle s'étendait à l'entrée EN 50742:2026[^f:f-20261221-zfv3rj], pour laquelle nous n'avons relevé aucune restriction. Les restrictions relevées portent sur les normes que le paragraphe nomme.
 
 ## Sources
 

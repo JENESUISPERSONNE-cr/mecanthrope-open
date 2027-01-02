@@ -13,6 +13,15 @@ Pour signaler une erreur ou exercer un droit de réponse : [capstrat.contact@gma
 
 ## Liste des corrections
 
+### 2 janvier 2027 — Article sur les normes harmonisées du règlement machines : une phrase inexacte retirée
+
+- **Contenu concerné** : article « Règlement machines : décision sur environ 800 normes harmonisées », publié le 21 décembre 2026.
+- **Ce qui était écrit** : « Ces entrées comportent des restrictions », à propos de toutes les normes citées juste avant, dont EN 50742:2026.
+- **Ce qui est exact** : les restrictions que nous avons relevées portent sur les versions 2011 et 2025 d'EN ISO 10218-1 et d'EN ISO 10218-2, sur EN ISO 13482:2014, sur EN ISO 13849-1:2023 et sur EN ISO 3691-4:2023. Nous n'en avons relevé aucune pour EN 50742:2026. La phrase est retirée ; le détail des restrictions, norme par norme, ne change pas.
+- **Source** : [liste préliminaire des normes harmonisées du règlement (UE) 2023/1230, Commission européenne](https://single-market-economy.ec.europa.eu/document/download/d02869f2-2f4f-46c3-b75f-165b2af12f9d_en?filename=Preliminary%20first%20full%20list%20of%20harmonised%20standards%20under%20MR.pdf).
+
+L'article a aussi reçu une mise à jour datée du 2 janvier 2027, après la publication de la décision au Journal officiel le 31 décembre 2026.
+
 ### 30 décembre 2026 — Audit qualité : fiches, guides, articles et tracker Livraisons corrigés
 
 L'audit du 30 décembre 2026 a revérifié des contenus publiés. Des affirmations étaient fausses : elles sont corrigées ci-dessous. D'autres n'ont pas été confirmées, ou leur source a changé : elles sont retirées ou mises à jour. La même erreur a été cherchée et corrigée dans les fiches KANGAROO et TALOS, hors de l'échantillon de l'audit.
